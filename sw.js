@@ -1,5 +1,5 @@
 const CACHE = "kluzar-business-v1";
-const STATIC = ["/", "/manifest.webmanifest", "/logo-green.png", "/favicon-green.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og-image.png"];
+const STATIC = ["/", "/manifest.webmanifest", "/logo-green.png", "/favicon-green.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og-image-green.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(STATIC)).then(() => self.skipWaiting()));
 });
