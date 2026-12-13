@@ -13,7 +13,7 @@
 <meta property="og:title" content="Kluzar Business Map — Har business ki apni building">
 <meta property="og:description" content="Pakistan ka virtual business map. Apna sheher chuno, plot lo, building khari karo — customer seedha tum tak.">
 <meta property="og:url" content="https://business.kluzar.com/">
-<meta property="og:image" content="https://business.kluzar.com/og-image.png">
+<meta property="og:image" content="https://business.kluzar.com/og-image-green.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kluzar Business Map — Har business ki apni building, Pakistan map ke saath">
@@ -21,17 +21,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kluzar Business Map — Har business ki apni building">
 <meta name="twitter:description" content="Pakistan ka virtual business map. Apna sheher chuno, plot lo, building khari karo — customer seedha tum tak.">
-<meta name="twitter:image" content="https://business.kluzar.com/og-image.png">
+<meta name="twitter:image" content="https://business.kluzar.com/og-image-green.png">
 <meta name="twitter:image:alt" content="Kluzar Business Map — Har business ki apni building, Pakistan map ke saath">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://business.kluzar.com/#website","url":"https://business.kluzar.com/","name":"Kluzar Business Map","description":"Pakistan ka virtual business map — har business ki apni building.","inLanguage":"en-PK","publisher":{"@type":"Organization","name":"Kluzar","url":"https://kluzar.com/"}},{"@type":"WebApplication","@id":"https://business.kluzar.com/#app","url":"https://business.kluzar.com/","name":"Kluzar Business Map","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","description":"List your business on Pakistan's virtual business map. Choose your city, take your plot, pick your building, and let customers contact you directly.","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}}]}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%234ade80%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%2322c55e%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2315803d%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M14%2014h72L40%2060h46v26H14l46-46H14z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M62%2014h24L58%2042l-8-8z%27%20fill%3D%27%23bbf7d0%27%20opacity%3D%27.85%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" href="/favicon-green.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kluzar Business">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4ade80'/><stop offset='.55' stop-color='#22c55e'/><stop offset='1' stop-color='#15803d'/></linearGradient></defs><path d='M14 14h72L40 60h46v26H14l46-46H14z' fill='url(#g)'/><path d='M62 14h24L58 42l-8-8z' fill='#bbf7d0' opacity='.85'/></svg></span><span>Kluzar <strong>Business Map</strong></span></div>
+  <div class="brand"><img class="brand-logo" src="/logo-green.png" alt="Kluzar" width="76" height="38"><span>Kluzar <strong>Business Map</strong></span></div>
   <nav class="view-tabs" aria-label="Main views">
     <button class="view-tab" id="tabPosts" type="button">Posts</button>
     <button class="view-tab active" id="tabMap" type="button">Map</button>
@@ -43,6 +49,7 @@
     <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
   </div>
   <nav class="top-actions">
+    <button class="btn ghost" id="installBtn" type="button" hidden>Install app</button>
     <button class="btn ghost" id="loginBtn" type="button">Log in</button>
     <button class="profile-avatar-btn" id="profileBtn" type="button" aria-label="Meri profile kholo"><span class="avatar" id="headerAvatar">D</span></button>
     <button class="btn primary" id="addBtnTop" type="button">+ List business</button>
@@ -53,7 +60,7 @@
 <section id="authGate" class="auth-gate" aria-label="Login" hidden>
   <button class="icon-btn auth-close" id="authClose" type="button" aria-label="Close">×</button>
   <div class="auth-left">
-    <div class="brand auth-brand"><span class="brand-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4ade80'/><stop offset='.55' stop-color='#22c55e'/><stop offset='1' stop-color='#15803d'/></linearGradient></defs><path d='M14 14h72L40 60h46v26H14l46-46H14z' fill='url(#g)'/><path d='M62 14h24L58 42l-8-8z' fill='#bbf7d0' opacity='.85'/></svg></span><span>Kluzar <strong>Business Map</strong></span></div>
+    <div class="brand auth-brand"><img class="brand-logo" src="/logo-green.png" alt="Kluzar" width="76" height="38"><span>Kluzar <strong>Business Map</strong></span></div>
     <h1>Har business ki<br>apni building.</h1>
     <ul class="auth-points">
       <li><span class="auth-ico">⌖</span><span><strong>Har sheher mein plot</strong><small>Karachi se Sialkot tak, apna sheher chuno</small></span></li>
@@ -102,12 +109,29 @@
       <button class="text-link strong" id="authSwitchBtn" type="button">Create an account</button>
     </p>
     <button class="btn block ghost" id="guestBtn" type="button">Continue as guest</button>
-    <p class="form-note">Business Map ka account main Kluzar account se alag hai — apni APIs, apna system, zyada secure.</p>
+    <p class="form-note">Apna account banao aur apni building map par lagao.</p>
   </div>
 </section>
 
 <main id="mapView" class="map-full">
   <div id="stage" class="stage" aria-label="Virtual map"></div>
+
+  <div class="map-select-bar" role="group" aria-label="City aur area chuno">
+    <div class="map-select" id="citySelectWrap">
+      <span class="map-select-label">City</span>
+      <input id="citySelectInput" type="text" placeholder="City chuno…" aria-label="City chuno" role="combobox" aria-expanded="false" aria-controls="citySelectList" autocomplete="off">
+      <span class="map-select-arrow" aria-hidden="true">▾</span>
+      <div class="map-select-list" id="citySelectList" role="listbox" hidden></div>
+    </div>
+    <span class="map-select-sep" aria-hidden="true">›</span>
+    <div class="map-select" id="areaSelectWrap">
+      <span class="map-select-label">Area</span>
+      <input id="areaSelectInput" type="text" placeholder="Pehle city chuno" aria-label="Area chuno" role="combobox" aria-expanded="false" aria-controls="areaSelectList" autocomplete="off" disabled>
+      <span class="map-select-arrow" aria-hidden="true">▾</span>
+      <div class="map-select-list" id="areaSelectList" role="listbox" hidden></div>
+    </div>
+    <button class="map-select-reset" id="mapSelectReset" type="button" title="Poora Pakistan dekho">Pakistan</button>
+  </div>
 
   <div class="map-overlay overlay-top-left">
     <nav class="breadcrumb" id="breadcrumb" aria-label="Map location"></nav>
@@ -156,7 +180,7 @@
     <section class="cta-card">
       <h3>Website nahi hai?</h3>
       <p>Map par list ho jao WhatsApp ke saath — aur jab website chahiye ho, Kluzar bana dega.</p>
-      <a class="btn primary block" href="https://kluzar.com/ai-videos/" rel="noopener">Kluzar se baat karo</a>
+      <a class="btn primary block" href="https://kluzar.com/" target="_blank" rel="noopener noreferrer">Kluzar se baat karo</a>
     </section>
   </aside>
 

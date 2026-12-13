@@ -1,4 +1,4 @@
-const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, camX: 205, camY: 262, camK: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
+const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, camX: 205, camY: 262, camK: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: (() => { const q = new URLSearchParams(location.search).get("mode"); if (q === "day" || q === "night") return q; try { return localStorage.getItem("kb-mode") === "night" ? "night" : "day"; } catch { return "day"; } })(), orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const cityById = (id) => state.cities.find((c) => c.id === id);
@@ -124,6 +124,23 @@ function clampCam() {
   state.camY = Math.max(-30, Math.min(600, state.camY));
 }
 let camRaf = 0;
+let __moveTimer = 0;
+function scheduleCamera() {
+  const st = $("stage");
+  if (st && !st.classList.contains("moving")) st.classList.add("moving");
+  clearTimeout(__moveTimer);
+  __moveTimer = setTimeout(() => { const s2 = $("stage"); if (s2) s2.classList.remove("moving"); }, 160);
+  if (camRaf) return;
+  camRaf = requestAnimationFrame(() => { camRaf = 0; applyCamera(); });
+}
+let __nearCache = { x: 1e9, y: 1e9, val: null };
+function nearestCityCached() {
+  if (Math.abs(state.camX - __nearCache.x) < 0.4 && Math.abs(state.camY - __nearCache.y) < 0.4 && __nearCache.val) return __nearCache.val;
+  const v = nearestCity();
+  __nearCache = { x: state.camX, y: state.camY, val: v };
+  return v;
+}
+let __focusTimer = 0;
 function applyCamera() {
   const st = $("stage"); if (!st) return;
   if (!state.camK) { state.camK = kFit(); state.camX = 205; state.camY = 262; }
@@ -145,14 +162,32 @@ function applyCamera() {
   st.classList.toggle("zoomed", r > 1.05);
   // Counter-scaled labels/markers stay readable at every zoom (Google-Maps style).
   const inv = 1 / k;
+  const invKey = Math.round(inv * 4000);
   (window.__counterScaled || []).forEach((m) => {
-    m.g.setAttribute("transform", "translate(" + m.x + " " + m.y + ") scale(" + inv + ")" + (m.rot ? " rotate(" + m.rot + ")" : ""));
-    if (m.fade) m.g.style.opacity = String(m.fade(r));
+    if (m.fade) {
+      const op = m.fade(r);
+      if (op <= 0.01) { if (m._hidden !== true) { m._hidden = true; m.g.style.display = "none"; } return; }
+      if (m._hidden) { m._hidden = false; m.g.style.display = ""; }
+      const opKey = Math.round(op * 20);
+      if (m._opKey !== opKey) { m._opKey = opKey; m.g.style.opacity = String(op); }
+    }
+    if (m._invKey !== invKey) {
+      m._invKey = invKey;
+      m.g.setAttribute("transform", "translate(" + m.x + " " + m.y + ") scale(" + inv + ")" + (m.rot ? " rotate(" + m.rot + ")" : ""));
+    }
   });
   const hab = document.getElementById("habitationLayer");
-  if (hab) hab.style.opacity = String(r < 7 ? 1 : Math.max(0, 1 - (r - 7) / 6));
+  if (hab) {
+    const op = r < 7 ? 1 : Math.max(0, 1 - (r - 7) / 6);
+    hab.style.display = op <= 0.01 ? "none" : "";
+    if (op > 0.01) hab.style.opacity = String(op);
+  }
   const vil = document.getElementById("villageLayer");
-  if (vil) vil.style.opacity = String(r < 5 ? .85 : Math.max(0, .85 - (r - 5) / 5));
+  if (vil) {
+    const op = r < 5 ? .85 : Math.max(0, .85 - (r - 5) / 5);
+    vil.style.display = op <= 0.01 ? "none" : "";
+    if (op > 0.01) vil.style.opacity = String(op);
+  }
   const ownBtn = $("ownBuildingBtn");
   if (ownBtn) ownBtn.hidden = !(state.session && state.businesses.some((b) => b.ownerEmail === state.session.email));
   // City detail LOD: only when zoomed in and the city is near the viewport.
@@ -165,15 +200,16 @@ function applyCamera() {
   });
   // Focus city derives from camera position — roaming updates breadcrumb/title/feed.
   if (!state.__flying) {
-    const near = nearestCity();
+    const near = nearestCityCached();
     const focus = (r >= 6 && near && near.dist < 26) ? near.city.id : (r < 4 ? null : state.city);
     if (focus !== state.city) {
       state.city = focus;
       if (!focus) state.area = null;
-      renderMapOverlay(); renderCityList(); renderPopular(); renderFeed();
+      clearTimeout(__focusTimer);
+      __focusTimer = setTimeout(() => { renderMapOverlay(); renderCityList(); renderPopular(); renderFeed(); syncMapSelects(); }, 180);
     }
   }
-  const near0 = nearestCity();
+  const near0 = nearestCityCached();
   if (r >= 6 && near0 && near0.dist < 26 && !(window.__cityDetails || []).some((d) => d.city.id === near0.city.id) && !state.__buildingDetail) {
     state.__buildingDetail = true;
     requestAnimationFrame(() => { state.__buildingDetail = false; renderStage(); });
@@ -181,7 +217,7 @@ function applyCamera() {
   const showOv = !!(state.city && r >= 6);
   if (showOv !== state.__ovShown) renderMapOverlay();
   const ll = $("levelLabel");
-  if (ll) { const near = nearestCity(); ll.textContent = band + (r >= 6 && near ? " · " + near.city.name : "") + (r >= 16 ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); }
+  if (ll) { const near = nearestCityCached(); ll.textContent = band + (r >= 6 && near ? " · " + near.city.name : "") + (r >= 16 ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); }
   const lc = document.querySelector(".level-chip"); if (lc) lc.textContent = band;
   const cl = document.querySelector(".crumb-level"); if (cl) cl.textContent = band;
 }
@@ -203,7 +239,7 @@ function zoomAt(factor, sx, sy) {
   state.camK = Math.max(kFit() * 0.82, Math.min(kFit() * 100000, state.camK * factor));
   state.camX = wx - (sx - s.w / 2) / state.camK;
   state.camY = wy - (sy - s.h / 2) / state.camK;
-  applyCamera();
+  scheduleCamera();
 }
 function flyTo(x, y, ratio, dur) {
   const kf = kFit();
@@ -212,15 +248,16 @@ function flyTo(x, y, ratio, dur) {
   const t0 = performance.now(), D = dur || 1100;
   state.__flying = true;
   const token = (state.__flyToken = (state.__flyToken || 0) + 1);
+  const stEl = $("stage"); if (stEl) stEl.classList.add("moving");
   const step = (t) => {
-    if (token !== state.__flyToken) return;
+    if (token !== state.__flyToken) { if (stEl) stEl.classList.remove("moving"); return; }
     const q = Math.min(1, (t - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
     state.camX = from.x + (to.x - from.x) * e;
     state.camY = from.y + (to.y - from.y) * e;
     state.camK = Math.exp(from.lk + (to.lk - from.lk) * e);
     applyCamera();
     if (q < 1) requestAnimationFrame(step);
-    else { state.__flying = false; applyCamera(); }
+    else { state.__flying = false; if (stEl) stEl.classList.remove("moving"); applyCamera(); }
   };
   requestAnimationFrame(step);
 }
@@ -267,10 +304,12 @@ function renderUnified() {
   svgEl("rect", { x: -500, y: -400, width: 1400, height: 1200, fill: state.mode === "day" ? "#c9c6b8" : "#101214" }, world);
   const sea = svgEl("g", { class: "sea-layer" }, world);
   svgEl("path", { d: "M-500 448 L900 448 L900 800 L-500 800 Z", fill: state.mode === "day" ? "#7dd3fc" : "#0b2536" }, sea);
+  let wavePath = "";
   for (let i = 0; i < 26; i++) {
     const wx = -60 + (i * 53) % 560, wy = 462 + ((i * 37) % 70);
-    svgEl("path", { d: "M" + wx + " " + wy + " q10 -6 20 0 q10 6 20 0", class: "sea-wave" }, sea);
+    wavePath += "M" + wx + " " + wy + " q10 -6 20 0 q10 6 20 0 ";
   }
+  svgEl("path", { d: wavePath, class: "sea-wave" }, sea);
   const seaLabelG = counter(svgEl("g", null, sea), 150, 492, 0, fadeBetween(0, 0.1, 6, 10));
   const seaLabel = svgEl("text", { class: "sea-label", "text-anchor": "middle" }, seaLabelG);
   seaLabel.textContent = "ARABIAN SEA";
@@ -304,14 +343,19 @@ function renderUnified() {
       t.textContent = name;
     });
   const deco = svgEl("g", { class: "geo-deco" }, geo);
+  let mountainPath = "";
   for (let i = 0; i < 46; i++) {
     const mx = 58 + ((i * 61) % 250), my = 104 + ((i * 43) % 150);
     if (mx > 210 && my > 190) continue;
-    svgEl("path", { d: "M" + (mx - 9) + " " + (my + 7) + " L" + mx + " " + (my - 8) + " L" + (mx + 9) + " " + (my + 7) + " Z", class: "mountain" }, deco);
+    mountainPath += "M" + (mx - 9) + " " + (my + 7) + " L" + mx + " " + (my - 8) + " L" + (mx + 9) + " " + (my + 7) + " Z ";
   }
+  svgEl("path", { d: mountainPath, class: "mountain" }, deco);
+  let desertPath = "";
   for (let i = 0; i < 70; i++) {
-    svgEl("circle", { cx: 196 + ((i * 29) % 96), cy: 292 + ((i * 41) % 118), r: 1.5, class: "desert-dot" }, deco);
+    const dx = 196 + ((i * 29) % 96), dy = 292 + ((i * 41) % 118);
+    desertPath += "M" + (dx - 1.5) + " " + dy + " a1.5 1.5 0 1 0 3 0 a1.5 1.5 0 1 0 -3 0 ";
   }
+  svgEl("path", { d: desertPath, class: "desert-dot" }, deco);
   [["GILGIT-BALTISTAN", 318, 104], ["AJK", 356, 150], ["KHYBER PAKHTUNKHWA", 232, 146], ["PUNJAB", 272, 262], ["BALOCHISTAN", 122, 306], ["SINDH", 182, 362]]
     .forEach(([name, x, y]) => {
       const g = counter(svgEl("g", null, geo), x, y, 0, fadeBetween(0, 0.1, 3.2, 6));
@@ -389,17 +433,18 @@ function renderUnified() {
     vpath += "M" + vx.toFixed(1) + " " + vy.toFixed(1) + " l.55 .4 l-.55 .4 l-.55 -.4 Z ";
   }
   svgEl("path", { d: vpath, class: "village-dots" }, vil);
+  const townPaths = { l: "", r: "", t: "" };
+  const polyPath = (arr) => "M" + arr.map((pt) => pt[0].toFixed(2) + " " + pt[1].toFixed(2)).join(" L") + " Z ";
   TOWNS.forEach(([name, lat, lng, tier]) => {
     const [x, y] = ll(lat, lng);
-    const g = svgEl("g", { class: "town-cluster" }, hab);
     const rand = rng(hashSeed(name));
     const blocks = 4 + tier * 3;
     for (let i = 0; i < blocks; i++) {
       const bx = x + (rand() - .5) * (3.4 + tier * 1.8), by = y + (rand() - .5) * (2.2 + tier);
       const w = .55 + rand() * .5, h = .7 + rand() * (0.8 + tier * .55);
-      svgEl("polygon", { points: pts([[bx - w, by], [bx, by + w * .5], [bx, by + w * .5 - h], [bx - w, by - h]]), class: "town-block-l" }, g);
-      svgEl("polygon", { points: pts([[bx, by + w * .5], [bx + w, by], [bx + w, by - h], [bx, by + w * .5 - h]]), class: "town-block-r" }, g);
-      svgEl("polygon", { points: pts([[bx, by - w * .5 - h], [bx + w, by - h], [bx, by + w * .5 - h], [bx - w, by - h]]), class: "town-block-t" }, g);
+      townPaths.l += polyPath([[bx - w, by], [bx, by + w * .5], [bx, by + w * .5 - h], [bx - w, by - h]]);
+      townPaths.r += polyPath([[bx, by + w * .5], [bx + w, by], [bx + w, by - h], [bx, by + w * .5 - h]]);
+      townPaths.t += polyPath([[bx, by - w * .5 - h], [bx + w, by - h], [bx, by + w * .5 - h], [bx - w, by - h]]);
     }
     const lg = counter(svgEl("g", { class: "town-marker" }, world), x, y, 0,
       tier >= 2 ? fadeBetween(0.9, 1.5, 15, 24) : fadeBetween(2.2, 3.4, 15, 24));
@@ -408,10 +453,13 @@ function renderUnified() {
     t.textContent = name;
   });
 
+  svgEl("path", { d: townPaths.l, class: "town-block-l" }, hab);
+  svgEl("path", { d: townPaths.r, class: "town-block-r" }, hab);
+  svgEl("path", { d: townPaths.t, class: "town-block-t" }, hab);
+
   // City detail embedded in world space at each city's real location.
   state.cities.forEach((c) => {
-    const nearCam = Math.hypot(c.x - state.camX, c.y - state.camY) < 30;
-    if (c.id === state.city || (camRatio() >= 5 && nearCam)) drawCityDetail(world, c);
+    if (c.id === state.city) drawCityDetail(world, c);
   });
 
   // City markers on top, counter-scaled; click flies camera there (no scene switch).
@@ -917,13 +965,15 @@ function drawCityDetail(world, city) {
   svgEl("path", { d: minor, class: "street-centre" }, g);
   svgEl("path", { d: avenue, class: "avenue-centre" }, g);
   // Zebra crossings at avenue intersections.
+  let zebraPath = "";
   for (let col = 0; col <= cols; col += 3) for (let row = 0; row <= rows; row += 3) {
     const gx = gxMin - PLOT_STEP / 2 + col * PLOT_STEP, gy = gyMin - PLOT_STEP / 2 + row * PLOT_STEP;
     const c0 = iso(gx, gy);
     for (let i = -2; i <= 2; i++) {
-      svgEl("line", { x1: c0[0] + i * 17 - 26, y1: c0[1] - 13, x2: c0[0] + i * 17 + 26, y2: c0[1] + 13, class: "crosswalk" }, g);
+      zebraPath += "M" + (c0[0] + i * 17 - 26) + " " + (c0[1] - 13) + " L" + (c0[0] + i * 17 + 26) + " " + (c0[1] + 13) + " ";
     }
   }
+  svgEl("path", { d: zebraPath, class: "crosswalk" }, g);
 
   // Real main roads from city centre to each real area (approx positions).
   city.areas.forEach((area) => {
@@ -2304,7 +2354,7 @@ function updateCreateFab() {
   wrap.hidden = !show;
   if (!show) { const m = $("createMenu"); if (m) m.hidden = true; }
 }
-function renderAll() { updateCreateFab(); renderCountries(); renderStats(); renderCityList(); renderPopular(); renderCategories(); renderStage(); renderProfile(); renderFeed(); renderSuggest(); if (state.view === "posts") renderSocial(); }
+function renderAll() { syncMapSelects(); updateCreateFab(); renderCountries(); renderStats(); renderCityList(); renderPopular(); renderCategories(); renderStage(); renderProfile(); renderFeed(); renderSuggest(); if (state.view === "posts") renderSocial(); }
 function setExplore(open) {
   const d = $("exploreDrawer"), t = $("exploreToggle");
   if (d) d.classList.toggle("closed", !open);
@@ -2325,9 +2375,9 @@ function selectCity(id, area) {
   setExplore(false);
   if (area) {
     const pos = areaWorldPos(city, area);
-    flyTo(pos.x, pos.y, 95, 1300);
+    flyTo(pos.x, pos.y, 95, 1500);
   } else {
-    flyTo(city.x, city.y, 34, 1300);
+    flyTo(city.x, city.y, 34, 1500);
   }
 }
 function selectArea(area) {
@@ -2337,13 +2387,14 @@ function selectArea(area) {
   if (!city) return;
   if (area) {
     const pos = areaWorldPos(city, area);
-    flyTo(pos.x, pos.y, 95, 1000);
+    flyTo(pos.x, pos.y, 95, 1300);
   } else {
-    flyTo(city.x, city.y, 34, 1000);
+    flyTo(city.x, city.y, 34, 1300);
   }
 }
 function goCountry() {
   state.city = null; state.area = null; state.selected = null;
+  state.__flying = true;
   renderAll();
   flyTo(205, 262, 1, 1200);
   setExplore(true);
@@ -2766,7 +2817,7 @@ document.addEventListener("keydown", (e) => {
 $("zoomInBtn").addEventListener("click", () => { const st = $("stage"); zoomAt(1.6, st.clientWidth / 2, st.clientHeight / 2); });
 $("zoomOutBtn").addEventListener("click", () => { const st = $("stage"); zoomAt(1 / 1.6, st.clientWidth / 2, st.clientHeight / 2); });
 $("zoomResetBtn").addEventListener("click", resetZoom);
-window.addEventListener("resize", () => applyCamera());
+window.addEventListener("resize", () => scheduleCamera());
 
 (function wireStageGestures() {
   const stage = $("stage");
@@ -2824,7 +2875,7 @@ window.addEventListener("resize", () => applyCamera());
       vel = { x: (e.clientX - (vel.px ?? e.clientX)) / dt, y: (e.clientY - (vel.py ?? e.clientY)) / dt, t: now, px: e.clientX, py: e.clientY };
       state.camX = drag.camX - dx / state.camK;
       state.camY = drag.camY - dy / state.camK;
-      applyCamera();
+      scheduleCamera();
     }
   });
   const endPointer = (e) => {
@@ -3039,20 +3090,22 @@ document.addEventListener("click", (e) => {
 const closeCreate = () => { if (createMenu) createMenu.hidden = true; if (fab) { fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); } };
 $("createPostBtn").addEventListener("click", () => { closeCreate(); openModal("post", { city: state.city || undefined }); });
 $("createBusinessBtn").addEventListener("click", () => { closeCreate(); openModal("business"); });
-if (state.mode === "day") { document.body.classList.add("day-mode"); $("dayNightBtn").textContent = "☾ Night"; }
+if (state.mode === "day") { document.body.classList.add("day-mode"); $("dayNightBtn").textContent = "☾ Night"; $("dayNightBtn").setAttribute("aria-pressed", "true"); }
 $("dayNightBtn").addEventListener("click", () => {
   state.mode = state.mode === "day" ? "night" : "day";
   document.body.classList.toggle("day-mode", state.mode === "day");
   const btn = $("dayNightBtn");
   btn.textContent = state.mode === "day" ? "☾ Night" : "☀ Day";
   btn.setAttribute("aria-pressed", state.mode === "day" ? "true" : "false");
+  try { localStorage.setItem("kb-mode", state.mode); } catch {}
   renderStage();
 });
 let orbitAnim = null;
+let __orbitRaf = 0;
 function setOrbit(deg) {
   state.orbit = ((deg % 360) + 360) % 360;
   const ll = $("levelLabel"); if (ll && camRatio() >= 14) ll.textContent = zoomLevelName() + " · 360° " + Math.round(state.orbit) + "°";
-  renderStage();
+  if (!__orbitRaf) __orbitRaf = requestAnimationFrame(() => { __orbitRaf = 0; renderStage(); });
   const sel = state.selected ? businessById(state.selected) : null;
   if (sel && camRatio() >= 55) { const pos = businessWorldPos(sel); if (pos) { state.camX = pos.x; state.camY = pos.y - 0.32; applyCamera(); } }
 }
@@ -3101,5 +3154,83 @@ wireUpload($("profileLogoInput"), "logo", $("profileLogoPreview"), $("profileLog
     biz.logo = result.url;
     renderAll();
   });
+
+function syncMapSelects() {
+  const ci = $("citySelectInput"), ai = $("areaSelectInput");
+  if (!ci || !ai) return;
+  const city = state.city ? cityById(state.city) : null;
+  if (document.activeElement !== ci) ci.value = city ? city.name : "";
+  ai.disabled = !city;
+  ai.placeholder = city ? "Area chuno…" : "Pehle city chuno";
+  if (document.activeElement !== ai) ai.value = state.area || "";
+}
+function wireMapSelect(inputId, listId, getItems, onPick) {
+  const input = $(inputId), list = $(listId);
+  if (!input || !list) return;
+  let items = [], active = -1;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; };
+  const open = () => {
+    const q = input.value.trim().toLowerCase();
+    const all = getItems();
+    items = q ? all.filter((it) => it.label.toLowerCase().includes(q)) : all;
+    list.textContent = "";
+    if (!items.length) list.appendChild(el("div", "map-select-empty", "Kuch nahi mila"));
+    items.forEach((it, i) => {
+      const b = el("button", "map-select-option" + (i === active ? " active" : ""));
+      b.type = "button"; b.setAttribute("role", "option");
+      b.appendChild(el("span", null, it.label));
+      if (it.sub) b.appendChild(el("small", null, it.sub));
+      b.addEventListener("mousedown", (e) => { e.preventDefault(); close(); input.blur(); onPick(it); syncMapSelects(); });
+      list.appendChild(b);
+    });
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+  input.addEventListener("focus", () => { input.select(); open(); });
+  input.addEventListener("click", open);
+  input.addEventListener("input", () => { active = -1; open(); });
+  input.addEventListener("blur", () => setTimeout(() => { close(); syncMapSelects(); }, 140));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (list.hidden) { open(); return; }
+      active = Math.max(0, Math.min(items.length - 1, active + (e.key === "ArrowDown" ? 1 : -1)));
+      [...list.children].forEach((n, i) => n.classList && n.classList.toggle("active", i === active));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const it = items[active >= 0 ? active : 0];
+      if (it) { close(); input.blur(); onPick(it); }
+    } else if (e.key === "Escape") { close(); input.blur(); }
+  });
+}
+wireMapSelect("citySelectInput", "citySelectList",
+  () => state.cities.map((c) => ({ value: c.id, label: c.name, sub: countFor(c.id) + " buildings" })),
+  (it) => { setView("map"); selectCity(it.value); });
+wireMapSelect("areaSelectInput", "areaSelectList",
+  () => { const c = state.city ? cityById(state.city) : null; return c ? c.areas.map((a) => ({ value: a, label: a, sub: c.name })) : []; },
+  (it) => { setView("map"); selectArea(it.value); });
+const __resetBtn = $("mapSelectReset");
+if (__resetBtn) __resetBtn.addEventListener("click", () => { setView("map"); goCountry(); });
+
+
+let __installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  __installPrompt = e;
+  const b = $("installBtn"); if (b) b.hidden = false;
+});
+const __installBtn = $("installBtn");
+if (__installBtn) __installBtn.addEventListener("click", async () => {
+  if (!__installPrompt) return;
+  __installPrompt.prompt();
+  await __installPrompt.userChoice;
+  __installPrompt = null;
+  __installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", () => { const b = $("installBtn"); if (b) b.hidden = true; });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
+}
+
 setAuthMode("login");
 applySession(Api.getSession());
