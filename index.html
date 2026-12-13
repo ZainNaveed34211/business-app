@@ -1,44 +1,509 @@
-<!doctype html>
-<html lang="en-PK">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Kluzar Business — Har business ki apni building</title>
-<meta name="description" content="Pakistan ke virtual business map par apna business list karo. Apni building, apna board, apna sheher — posts, map aur business profiles ek jagah." />
-<link rel="canonical" href="https://business.kluzar.com/" />
-<meta name="robots" content="index,follow" />
-<meta name="theme-color" content="#0a140e" />
-
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://business-api.kluzar.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'" />
-<link rel="icon" type="image/png" href="/favicon-green.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Kluzar Business" />
-<meta name="mobile-web-app-capable" content="yes" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Kluzar Business" />
-<meta property="og:title" content="Kluzar Business — Har business ki apni building" />
-<meta property="og:description" content="Pakistan ke virtual business map par apna business list karo — apni building, apna board, apna sheher." />
-<meta property="og:url" content="https://business.kluzar.com/" />
-<meta property="og:image" content="https://business.kluzar.com/og-image-green.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Kluzar Business — Har business ki apni building" />
-<meta property="og:locale" content="en_PK" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Kluzar Business — Har business ki apni building" />
-<meta name="twitter:description" content="Pakistan ke virtual business map par apna business list karo — apni building, apna board, apna sheher." />
-<meta name="twitter:image" content="https://business.kluzar.com/og-image-green.png" />
-<meta name="twitter:image:alt" content="Kluzar Business — Har business ki apni building" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kluzar Business Map — Pakistan ke businesses, ek map par</title>
+<meta name="description" content="List your business on Pakistan's virtual business map. Choose your city, take your plot, pick your building, and let customers contact you directly.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0b0b">
+<link rel="canonical" href="https://business.kluzar.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kluzar Business Map">
+<meta property="og:title" content="Kluzar Business Map — Har business ki apni building">
+<meta property="og:description" content="Pakistan ka virtual business map. Apna sheher chuno, plot lo, building khari karo — customer seedha tum tak.">
+<meta property="og:url" content="https://business.kluzar.com/">
+<meta property="og:image" content="https://business.kluzar.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kluzar Business Map — Har business ki apni building, Pakistan map ke saath">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kluzar Business Map — Har business ki apni building">
+<meta name="twitter:description" content="Pakistan ka virtual business map. Apna sheher chuno, plot lo, building khari karo — customer seedha tum tak.">
+<meta name="twitter:image" content="https://business.kluzar.com/og-image.png">
+<meta name="twitter:image:alt" content="Kluzar Business Map — Har business ki apni building, Pakistan map ke saath">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Kluzar Business","url":"https://business.kluzar.com/"},{"@type":"WebApplication","name":"Kluzar Business","url":"https://business.kluzar.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"publisher":{"@type":"Organization","name":"Kluzar","url":"https://kluzar.com/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://business.kluzar.com/#website","url":"https://business.kluzar.com/","name":"Kluzar Business Map","description":"Pakistan ka virtual business map — har business ki apni building.","inLanguage":"en-PK","publisher":{"@type":"Organization","name":"Kluzar","url":"https://kluzar.com/"}},{"@type":"WebApplication","@id":"https://business.kluzar.com/#app","url":"https://business.kluzar.com/","name":"Kluzar Business Map","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","description":"List your business on Pakistan's virtual business map. Choose your city, take your plot, pick your building, and let customers contact you directly.","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"}}]}
 </script>
-  <script type="module" crossorigin src="/assets/index-COZ7N_w9.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ai-APLfa.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%234ade80%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%2322c55e%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2315803d%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M14%2014h72L40%2060h46v26H14l46-46H14z%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M62%2014h24L58%2042l-8-8z%27%20fill%3D%27%23bbf7d0%27%20opacity%3D%27.85%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="root"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4ade80'/><stop offset='.55' stop-color='#22c55e'/><stop offset='1' stop-color='#15803d'/></linearGradient></defs><path d='M14 14h72L40 60h46v26H14l46-46H14z' fill='url(#g)'/><path d='M62 14h24L58 42l-8-8z' fill='#bbf7d0' opacity='.85'/></svg></span><span>Kluzar <strong>Business Map</strong></span></div>
+  <nav class="view-tabs" aria-label="Main views">
+    <button class="view-tab" id="tabPosts" type="button">Posts</button>
+    <button class="view-tab active" id="tabMap" type="button">Map</button>
+  </nav>
+  <div class="top-search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="searchInput" type="search" placeholder="Search city, area, business…" aria-label="Search cities, areas, businesses and categories" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" autocomplete="off">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <nav class="top-actions">
+    <button class="btn ghost" id="loginBtn" type="button">Log in</button>
+    <button class="profile-avatar-btn" id="profileBtn" type="button" aria-label="Meri profile kholo"><span class="avatar" id="headerAvatar">D</span></button>
+    <button class="btn primary" id="addBtnTop" type="button">+ List business</button>
+  </nav>
+</header>
+
+
+<section id="authGate" class="auth-gate" aria-label="Login" hidden>
+  <button class="icon-btn auth-close" id="authClose" type="button" aria-label="Close">×</button>
+  <div class="auth-left">
+    <div class="brand auth-brand"><span class="brand-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4ade80'/><stop offset='.55' stop-color='#22c55e'/><stop offset='1' stop-color='#15803d'/></linearGradient></defs><path d='M14 14h72L40 60h46v26H14l46-46H14z' fill='url(#g)'/><path d='M62 14h24L58 42l-8-8z' fill='#bbf7d0' opacity='.85'/></svg></span><span>Kluzar <strong>Business Map</strong></span></div>
+    <h1>Har business ki<br>apni building.</h1>
+    <ul class="auth-points">
+      <li><span class="auth-ico">⌖</span><span><strong>Har sheher mein plot</strong><small>Karachi se Sialkot tak, apna sheher chuno</small></span></li>
+      <li><span class="auth-ico">▦</span><span><strong>Board par naam</strong><small>Tumhari building, tumhara signboard</small></span></li>
+      <li><span class="auth-ico">✉</span><span><strong>Direct customer contact</strong><small>Website, WhatsApp — seedha tum tak</small></span></li>
+    </ul>
+    <p class="auth-foot">Pakistan ke businesses ke liye, Pakistan se.</p>
+  </div>
+  <div class="auth-card">
+    <h2 id="authTitle">Wapas khush aamdeed</h2>
+    <p class="sub" id="authSub">Login karo, wahi se shuru karo jahan chhoda tha.</p>
+    <button class="google-btn-official" id="googleBtn" type="button" aria-label="Sign in with Google">
+      <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span>Sign in with Google</span>
+    </button>
+    <div class="auth-divider"><span>or</span></div>
+    <form id="gateForm" novalidate>
+      <label id="gateNameWrap" hidden>Apna naam *
+        <input name="name" maxlength="60" placeholder="e.g. Ahmed Raza" autocomplete="name">
+      </label>
+      <label id="gateUsernameWrap" hidden>Username * <span class="field-hint">unique hoga, dobara nahi mil sakta</span>
+        <span class="username-wrap"><span class="at-sign">@</span><input name="username" id="gateUsername" maxlength="20" placeholder="e.g. ahmedelectronics" autocomplete="username" autocapitalize="none" spellcheck="false"></span>
+        <span class="username-status" id="usernameStatus" role="status"></span>
+        <span class="username-suggestions" id="usernameSuggestions"></span>
+      </label>
+      <label>Email *
+        <input name="email" type="email" required placeholder="you@business.pk" autocomplete="email">
+      </label>
+      <label>Password *
+        <span class="password-wrap">
+          <input name="password" id="gatePassword" type="password" required minlength="10" placeholder="Kam az kam 10 characters" autocomplete="current-password">
+          <button class="show-pass eye-btn" id="showPassBtn" type="button" aria-label="Password dikhao" aria-pressed="false" title="Password dikhao">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.2 3.1M6.6 6.6C3.6 8.6 2 12 2 12s3.5 8 10 8c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+          </button>
+        </span>
+      </label>
+      <div class="auth-row">
+        <button class="text-link" id="forgotBtn" type="button">Forgot password?</button>
+      </div>
+      <p class="form-error" id="gateError" role="alert"></p>
+      <p class="auth-note" id="authNote" role="status"></p>
+      <button class="btn primary block auth-submit" id="gateSubmit" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch"><span id="authSwitchText">Account nahi hai?</span>
+      <button class="text-link strong" id="authSwitchBtn" type="button">Create an account</button>
+    </p>
+    <button class="btn block ghost" id="guestBtn" type="button">Continue as guest</button>
+    <p class="form-note">Business Map ka account main Kluzar account se alag hai — apni APIs, apna system, zyada secure.</p>
+  </div>
+</section>
+
+<main id="mapView" class="map-full">
+  <div id="stage" class="stage" aria-label="Virtual map"></div>
+
+  <div class="map-overlay overlay-top-left">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Map location"></nav>
+    <div class="stage-title-row">
+      <h1 id="stageTitle">Pakistan</h1>
+      <span class="live-pill"><span class="dot"></span><span id="liveCount">0</span> buildings live</span>
+    </div>
+    <p id="stageSub">Kisi sheher par click karo — poora sheher khul jayega</p>
+    <div class="city-progress" id="cityProgress" hidden><div class="city-progress-bar"><span id="cityProgressFill"></span></div><span id="cityProgressText"></span></div>
+  </div>
+
+  <button class="btn overlay-btn explore-toggle" id="exploreToggle" type="button" aria-expanded="true">Explore</button>
+
+  <aside class="explore-drawer" id="exploreDrawer">
+    <section class="hero">
+      <button class="btn primary block sidebar-login" id="sidebarLoginBtn" type="button">Log in or sign up</button>
+      <p class="eyebrow">Virtual Business Map</p>
+      <div class="country-row" id="countryRow" role="group" aria-label="Country chuno"></div>
+      <h2>Apna plot lo. <span>Building tumhari, board tumhara.</span></h2>
+      <p class="sub">Sheher chuno, khaali plot par click karo, apni building style chuno — aur tumhari building khari ho jayegi. Bahir ke log bhi listings dekh sakte hain.</p>
+      <div class="stats">
+        <div><strong id="statBusinesses">0</strong><span>Businesses</span></div>
+        <div><strong id="statCities">0</strong><span>Roshan sheher</span></div>
+        <div><strong id="statPosts">0</strong><span>Posts</span></div>
+      </div>
+    </section>
+    <section>
+      <h2 class="panel-title">Explore — Sheher chuno</h2>
+      <div id="cityList" class="city-list"></div>
+    </section>
+    <section class="popular-card">
+      <h2 class="panel-title">Popular places</h2>
+      <div id="popularPlaces" class="popular-list"></div>
+    </section>
+    <section>
+      <h2 class="panel-title">Category</h2>
+      <div id="categoryList" class="chip-row"></div>
+    </section>
+    <section>
+      <div class="row-between">
+        <h2 class="panel-title" id="feedTitle">City feed</h2>
+        
+      </div>
+      <div id="feed" class="feed"></div>
+    </section>
+    <section class="cta-card">
+      <h3>Website nahi hai?</h3>
+      <p>Map par list ho jao WhatsApp ke saath — aur jab website chahiye ho, Kluzar bana dega.</p>
+      <a class="btn primary block" href="https://kluzar.com/ai-videos/" rel="noopener">Kluzar se baat karo</a>
+    </section>
+  </aside>
+
+  <section id="profileCard" class="profile-card floating-profile" hidden></section>
+
+  <div class="map-tools" role="group" aria-label="Map tools">
+    <button class="tool-btn" id="dayNightBtn" type="button" aria-pressed="false" title="Day / Night">☀ Day</button>
+    <button class="tool-btn" id="orbitLeftBtn" type="button" aria-label="Rotate view left" title="Building ko doosri taraf se dekho">⟲</button>
+    <button class="tool-btn" id="orbitRightBtn" type="button" aria-label="Rotate view right" title="Building ko doosri taraf se dekho">⟳</button>
+    <button class="tool-btn own-building-btn" id="ownBuildingBtn" type="button" hidden title="Apni building par zoom karo">🏢 Meri building</button>
+    <span class="level-label" id="levelLabel">Country</span>
+  </div>
+  <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+    <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+    <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+    <button class="zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+    <button class="zoom-btn zoom-reset" id="zoomResetBtn" type="button" aria-label="Reset zoom" title="Reset zoom">⌂</button>
+  </div>
+  <p class="map-hint">Drag karke ghoomo · Shift+drag ya ⟲⟳ se 360° view · scroll/pinch se zoom · khaali plot par click karke apni building lagao</p>
+</main>
+
+<main class="posts-layout" id="postsView" hidden>
+  <section class="posts-main">
+    <div class="posts-head">
+      <div class="feed-tabs" role="tablist" aria-label="Feed">
+        <button class="feed-tab active" id="feedForYou" type="button" role="tab" aria-selected="true">For You</button>
+        <button class="feed-tab" id="feedFollowing" type="button" role="tab" aria-selected="false">Following</button>
+      </div>
+      <button class="btn primary small" id="addBtnPosts" type="button">+ List business</button>
+    </div>
+    <div class="post-city-filter" id="postCityFilter" role="group" aria-label="City posts filter"></div>
+    <div class="stories" id="storiesRow" aria-label="Businesses"></div>
+    <form class="composer" id="composerForm" novalidate hidden>
+      <div class="composer-top">
+        <span class="avatar" id="composerAvatar" aria-hidden="true">K</span>
+        <div class="composer-fields">
+          <input name="title" maxlength="80" placeholder="Post ka title — masalan: Aaj ki deal, 20% off" aria-label="Post title">
+          <textarea name="body" rows="2" maxlength="500" placeholder="Caption likho…" aria-label="Post details"></textarea>
+        </div>
+      </div>
+      <div class="composer-meta">
+        <label>Post as
+          <select name="business" aria-label="Post as business"></select>
+        </label>
+        <label>City
+          <select name="city" aria-label="Post city"></select>
+        </label>
+        <label>Area
+          <select name="area" aria-label="Post area"></select>
+        </label>
+        <label>Category
+          <select name="category" aria-label="Post category"></select>
+        </label>
+        <label class="custom-category" hidden>Apni category
+          <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+        </label>
+        <button class="btn primary" type="submit">Post karo</button>
+      </div>
+      <div class="composer-upload">
+        <label class="upload-label">🖼 Post image (optional) <span class="field-hint">max 8MB — compress karke 1080px, 180KB se kam</span>
+          <input name="image" id="composerImage" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="logo-preview" id="composerImagePreview" hidden><img id="composerImagePreviewImg" alt="Post image preview"><span>Ye photo post mein lagegi<br><small class="upload-info" id="composerImageInfo"></small></span></div>
+      </div>
+      <p class="form-error" id="composerError" role="alert"></p>
+    </form>
+    <div id="postsFeed" class="posts-feed"></div>
+  </section>
+  <aside class="panel posts-side">
+    <section class="popular-card">
+      <h2 class="panel-title">Follow karne layak</h2>
+      <div id="suggestList" class="suggest-list"></div>
+    </section>
+    <section class="cta-card">
+      <h3>Apna business bhi yahan lao</h3>
+      <p>Map par apna plot, apni building, board par naam — aur posts se seedha customer tak.</p>
+      <button class="btn primary block" id="addBtnPosts2" type="button">+ List your business</button>
+    </section>
+  </aside>
+</main>
+
+
+<main class="profile-layout" id="profileView" hidden>
+  <aside class="profile-sidebar" aria-label="Profile navigation">
+    <button class="side-nav-item" type="button" data-nav="map"><span class="side-ico">⌂</span>Home</button>
+    <button class="side-nav-item" type="button" data-nav="explore"><span class="side-ico">⌖</span>Explore places</button>
+    <button class="side-nav-item" type="button" data-nav="posts"><span class="side-ico">▦</span>Posts</button>
+    <button class="side-nav-item" type="button" data-nav="following"><span class="side-ico">♥</span>Following</button>
+    <button class="side-nav-item active" type="button" data-nav="profile"><span class="side-ico">◉</span>Profile</button>
+    <button class="side-nav-item" type="button" data-nav="settings"><span class="side-ico">⚙</span>Settings</button>
+    <div class="side-joined">
+      <p class="side-joined-label">Joined</p>
+      <div class="side-joined-item"><span class="city-badge small" style="background:#14532d">K</span><span>Kluzar Business Map</span></div>
+    </div>
+    <p class="side-foot">About · Privacy · Terms<br>© 2026 Kluzar</p>
+  </aside>
+
+  <section class="my-profile">
+    <div class="profile-header-card">
+      <div class="my-profile-head">
+        <div class="dp-box"><span class="avatar dp-avatar" id="myAvatar">D</span></div>
+        <div class="my-profile-who">
+          <div class="profile-name-row"><h1 id="myName">Tumhara naam</h1><span id="myBadges"></span></div>
+          <p class="profile-handle" id="myHandle">@username</p>
+          <div class="my-stats" aria-label="Profile stats">
+            <div><strong id="myPostCount">0</strong><span>posts</span></div>
+            <div><strong id="myCommentCount">0</strong><span>comments</span></div>
+            <div><strong id="myFollowerCount">0</strong><span>followers</span></div>
+            <div><strong id="myFollowingCount">0</strong><span>following</span></div>
+            <div><strong id="myBuildingCount">0</strong><span id="myBizCount" hidden>0</span><span>buildings</span></div>
+          </div>
+        </div>
+        <button class="icon-btn profile-more" id="profileMoreBtn" type="button" aria-label="Profile settings">⚙</button>
+      </div>
+      <p class="profile-bio" id="myBio">Apni building, apna board — Pakistan ke business map par.</p>
+      <div class="profile-chips">
+        <span class="city-chip" id="myCityChip">⌂ Sialkot mein hai</span>
+        <span class="city-chip muted-chip" id="myEmail"></span>
+      </div>
+      <div class="profile-actions">
+        <button class="btn profile-action" id="editProfileBtn" type="button">Edit profile</button>
+        <button class="btn profile-action" id="shareProfileBtn" type="button">Share profile</button>
+      </div>
+      <p class="share-status" id="shareStatus" role="status"></p>
+      <button class="invite-card" id="inviteBtn" type="button">
+        <span class="invite-ico">✉</span>
+        <span class="invite-mid"><strong>Invite your friends</strong><small>Ambassador badge kamao — dost ko map par lao</small></span>
+        <span class="invite-go">›</span>
+      </button>
+    </div>
+
+    <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+      <button class="profile-tab active" type="button" role="tab" aria-selected="true" data-ptab="posts" title="Posts">▦</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="comments" title="Comments">◯</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="saved" title="Saved">⚑</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="about" title="About">ⓘ</button>
+    </div>
+
+    <section class="profile-panel" id="ptab-posts" role="tabpanel">
+      <div id="myPosts" class="profile-post-grid"></div>
+    </section>
+    <section class="profile-panel" id="ptab-comments" role="tabpanel" hidden>
+      <div id="myComments" class="profile-comments"></div>
+    </section>
+    <section class="profile-panel" id="ptab-saved" role="tabpanel" hidden>
+      <div id="mySaved" class="profile-post-grid"></div>
+    </section>
+    <section class="profile-panel" id="ptab-about" role="tabpanel" hidden>
+      <h2 class="panel-title">Mere businesses</h2>
+      <div id="myBusinesses" class="my-businesses"></div>
+      <button class="btn primary block" id="editListBtn" type="button">+ Business list karo</button>
+
+      <section class="settings-card" id="profileSettings" aria-label="Profile settings">
+        <h2 class="panel-title">Edit profile</h2>
+        <div class="settings-form">
+          <label>Naam
+            <input id="profileNameInput" maxlength="60" placeholder="Apna naam">
+          </label>
+          <label>Bio
+            <textarea id="profileBioInput" rows="2" maxlength="160" placeholder="Apne baray mein ek line…"></textarea>
+          </label>
+          <label>Sheher
+            <select id="profileCitySelect" aria-label="Apna sheher"></select>
+          </label>
+          <button class="btn primary" id="saveProfileBtn" type="button">Save profile</button>
+          <p class="share-status" id="profileSaveStatus" role="status"></p>
+        </div>
+        <h3 class="settings-sub">Achievements — saaray badges</h3>
+        <div id="achievementsList" class="achievements"></div>
+        <h3 class="settings-sub">Naam ke saath konsa badge dikhe?</h3>
+        <p class="sub">Ek hi badge chuno — posts, comments, profile aur board par sirf yehi dikhega. Saaray badges upar achievements mein rahenge.</p>
+        <div id="badgeChoice" class="badge-choice" role="radiogroup" aria-label="Display badge chuno"></div>
+        <h3 class="settings-sub">DP aur logo</h3>
+        <p class="sub">Photo hum compress karke chhoti kar dete hain — storage ka kharcha kam, load tez. Asli bari photo save nahi hoti.</p>
+        <div class="settings-uploads">
+          <label>Apni DP badlo <span class="field-hint">256px, 30KB se kam</span>
+            <input id="dpInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="logo-preview" id="dpPreview" hidden><img id="dpPreviewImg" alt="DP preview"><span>Nayi DP lag gayi<br><small class="upload-info" id="dpInfo"></small></span></div>
+          <label>Business logo <span class="field-hint">board par lagega, 256px, 30KB se kam</span>
+            <select id="logoBizSelect" aria-label="Logo kis business ka hai"></select>
+            <input id="profileLogoInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="logo-preview" id="profileLogoPreview" hidden><img id="profileLogoPreviewImg" alt="Logo preview"><span>Logo board par lag gaya<br><small class="upload-info" id="profileLogoInfo"></small></span></div>
+        </div>
+        <p class="form-error" id="settingsError" role="alert"></p>
+      </section>
+
+      <section class="logout-card">
+        <div>
+          <h3>Account</h3>
+          <div id="accountBadges"></div>
+          <p class="sub">Business Map ka account alag system par hai.</p>
+          <label class="toggle two-factor"><input type="checkbox" id="twoFactorToggle"> 2FA on karo <span class="field-hint">email OTP se extra hifazat (Brevo)</span></label>
+          <p class="share-status" id="twoFactorStatus" role="status"></p>
+        </div>
+        <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+      </section>
+    </section>
+  </section>
+
+  <aside class="profile-rail" aria-label="Trending and popular places">
+    <section class="popular-card rail-card">
+      <h2 class="panel-title">Popular places</h2>
+      <div id="profilePopular" class="popular-list"></div>
+    </section>
+    <section class="cta-card rail-card">
+      <h3>Apna plot abhi khaali hai?</h3>
+      <p>Map par apni building khari karo — board par naam, seedha customer.</p>
+      <button class="btn primary block" id="railListBtn" type="button">+ List your business</button>
+    </section>
+  </aside>
+</main>
+
+<div class="create-fab-wrap" hidden>
+  <div class="create-menu" id="createMenu" hidden>
+    <button type="button" id="createPostBtn">▦ Post karo</button>
+    <button type="button" id="createBusinessBtn">⌂ Add business / plot lo</button>
+  </div>
+  <button class="create-fab" id="createFab" type="button" aria-label="Create" aria-expanded="false">+</button>
+</div>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button class="bottom-tab active" id="bottomMap" type="button">⌖<span>Map</span></button>
+  <button class="bottom-tab" id="bottomPosts" type="button">▦<span>Posts</span></button>
+  <button class="bottom-tab" id="bottomAdd" type="button">＋<span>List</span></button>
+</nav>
+
+<div class="public-profile-overlay" id="publicProfile" hidden></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="row-between">
+      <h2 id="modalTitle">List your business</h2>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="businessForm" novalidate>
+      <p class="plot-note" id="plotNote" hidden></p>
+      <label>Business name *
+        <input name="name" required maxlength="60" placeholder="e.g. Ahmed Electronics">
+      </label>
+      <label>Board par naam (optional) <span class="field-hint">building ke board par yehi dikhega</span>
+        <input name="boardName" maxlength="32" placeholder="e.g. AHMED ELECTRONICS">
+      </label>
+      <label>Building logo (optional) <span class="field-hint">PNG/JPG/WebP, max 8MB — hum compress karke 256px, 30KB se kam kar denge</span>
+        <input name="logo" id="logoInput" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div class="logo-preview" id="logoPreview" hidden><img id="logoPreviewImg" alt="Logo preview"><span>Ye logo tumhari building ke board par lagega<br><small class="upload-info" id="logoInfo"></small></span></div>
+      <div class="form-grid">
+        <label>City *
+          <select name="city" required></select>
+        </label>
+        <label>Area *
+          <select name="area" required></select>
+        </label>
+      </div>
+      <label>Category *
+        <select name="category" required></select>
+      </label>
+      <label class="custom-category" hidden>Apni category likho *
+        <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+      </label>
+
+      <fieldset class="picker-fieldset">
+        <legend>Apni building chuno *</legend>
+        <div class="building-picker" id="buildingPicker" role="radiogroup" aria-label="Building style"></div>
+        <div class="picker-row">
+          <span class="picker-label">Height</span>
+          <div class="segmented" id="heightPicker" role="radiogroup" aria-label="Building height">
+            <button type="button" data-height="84">Chhoti</button>
+            <button type="button" data-height="124" class="active">Medium</button>
+            <button type="button" data-height="168">Unchi</button>
+          </div>
+        </div>
+        <div class="picker-row">
+          <span class="picker-label">Board / awning rang</span>
+          <div class="accent-row" id="accentPicker" role="radiogroup" aria-label="Accent colour"></div>
+        </div>
+      </fieldset>
+
+      <label>Website (optional)
+        <input name="website" type="url" placeholder="https://yourbusiness.pk">
+      </label>
+      <label>WhatsApp number *
+        <input name="whatsapp" required inputmode="tel" placeholder="+92 3xx xxxxxxx">
+      </label>
+      <label>Phone (optional)
+        <input name="phone" inputmode="tel" placeholder="+92 xxx xxxxxxx">
+      </label>
+      <fieldset class="toggles">
+        <legend>Kya public dikhayein? Tumhare haath mein hai.</legend>
+        <label class="toggle"><input type="checkbox" name="showWebsite" checked> Website</label>
+        <label class="toggle"><input type="checkbox" name="showWhatsapp" checked> WhatsApp</label>
+        <label class="toggle"><input type="checkbox" name="showPhone"> Phone</label>
+      </fieldset>
+      <fieldset class="multi-biz" id="multiBizWrap" hidden>
+        <legend>You have multiple businesses?</legend>
+        <p class="multi-biz-text" id="multiBizText"></p>
+        <label class="toggle multi-agree"><input type="checkbox" name="multiAgree"> Haan, ye mera additional business hai — main agree karta hoon ke ye alag listing hogi.</label>
+      </fieldset>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn primary block" type="submit">Building khari karo</button>
+      <p class="form-note">Account alag system par banta hai — main Kluzar account se alag, zyada secure. Listing pehle review hogi, phir board lagega.</p>
+    </form>
+
+    <form id="postForm" novalidate hidden>
+      <label>Post title *
+        <input name="title" required maxlength="80" placeholder="e.g. Aaj ki deal — 20% off">
+      </label>
+      <label>Details
+        <textarea name="body" rows="4" maxlength="500" placeholder="Apne sheher walon ko batao kya khaas hai…"></textarea>
+      </label>
+      <div class="form-grid">
+        <label>City
+          <select name="city"></select>
+        </label>
+        <label>Area
+          <select name="area"></select>
+        </label>
+      </div>
+      <label>Category tag
+        <select name="category"></select>
+      </label>
+      <label class="custom-category" hidden>Apni category
+        <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+      </label>
+      <label>Post image (optional) <span class="field-hint">max 8MB — compress karke 1080px, 180KB se kam</span>
+        <input name="image" id="postImage" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div class="logo-preview" id="postImagePreview" hidden><img id="postImagePreviewImg" alt="Post image preview"><span>Ye photo post mein lagegi<br><small class="upload-info" id="postImageInfo"></small></span></div>
+      <p class="form-error" id="postError" role="alert"></p>
+      <button class="btn primary block" type="submit">Post karo</button>
+    </form>
+
+    <form id="authForm" novalidate hidden>
+      <p class="form-note">Business Map ka account alag hai — main Kluzar account se juda, apni APIs ke saath.</p>
+      <label>Email *
+        <input name="email" type="email" required placeholder="you@business.pk">
+      </label>
+      <label>Password *
+        <input name="password" type="password" required minlength="10" placeholder="Kam az kam 10 characters">
+      </label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn primary block" type="submit">Log in / Account banao</button>
+    </form>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
