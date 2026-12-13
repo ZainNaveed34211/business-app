@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kluzar Business Map — Pakistan ke businesses, ek map par</title>
+<meta name="description" content="List your business on Pakistan's virtual business map. Choose your city, take your plot, pick your building, and let customers contact you directly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316a34a'/%3E%3Ctext x='50' y='70' font-size='60' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">Z</span><span>Kluzar <strong>Business Map</strong></span></div>
+  <nav class="view-tabs" aria-label="Main views">
+    <button class="view-tab active" id="tabMap" type="button">Map</button>
+    <button class="view-tab" id="tabPosts" type="button">Posts</button>
+  </nav>
+  <div class="top-search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="searchInput" type="search" placeholder="Search city, area, business…" aria-label="Search cities, areas, businesses and categories" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" autocomplete="off">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div id="searchResults" class="search-results" role="listbox" aria-label="Search results" hidden></div>
+  </div>
+  <nav class="top-actions">
+    <button class="btn ghost" id="loginBtn" type="button">Log in</button>
+    <button class="profile-avatar-btn" id="profileBtn" type="button" aria-label="Meri profile kholo"><span class="avatar" id="headerAvatar">D</span></button>
+    <button class="btn primary" id="addBtnTop" type="button">+ List business</button>
+  </nav>
+</header>
+
+
+<section id="authGate" class="auth-gate" aria-label="Login" hidden>
+  <button class="icon-btn auth-close" id="authClose" type="button" aria-label="Close">×</button>
+  <div class="auth-left">
+    <div class="brand auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><span>Kluzar <strong>Business Map</strong></span></div>
+    <h1>Har business ki<br>apni building.</h1>
+    <ul class="auth-points">
+      <li><span class="auth-ico">⌖</span><span><strong>Har sheher mein plot</strong><small>Karachi se Sialkot tak, apna sheher chuno</small></span></li>
+      <li><span class="auth-ico">▦</span><span><strong>Board par naam</strong><small>Tumhari building, tumhara signboard</small></span></li>
+      <li><span class="auth-ico">✉</span><span><strong>Direct customer contact</strong><small>Website, WhatsApp — seedha tum tak</small></span></li>
+    </ul>
+    <p class="auth-foot">Pakistan ke businesses ke liye, Pakistan se.</p>
+  </div>
+  <div class="auth-card">
+    <h2 id="authTitle">Wapas khush aamdeed</h2>
+    <p class="sub" id="authSub">Login karo, wahi se shuru karo jahan chhoda tha.</p>
+    <button class="btn google-btn" id="googleBtn" type="button"><span class="g-mark" aria-hidden="true">G</span> Continue with Google</button>
+    <div class="auth-divider"><span>or</span></div>
+    <form id="gateForm" novalidate>
+      <label id="gateNameWrap" hidden>Apna naam *
+        <input name="name" maxlength="60" placeholder="e.g. Ahmed Raza" autocomplete="name">
+      </label>
+      <label id="gateUsernameWrap" hidden>Username * <span class="field-hint">unique hoga, dobara nahi mil sakta</span>
+        <span class="username-wrap"><span class="at-sign">@</span><input name="username" id="gateUsername" maxlength="20" placeholder="e.g. ahmedelectronics" autocomplete="username" autocapitalize="none" spellcheck="false"></span>
+        <span class="username-status" id="usernameStatus" role="status"></span>
+        <span class="username-suggestions" id="usernameSuggestions"></span>
+      </label>
+      <label>Email *
+        <input name="email" type="email" required placeholder="you@business.pk" autocomplete="email">
+      </label>
+      <label>Password *
+        <span class="password-wrap">
+          <input name="password" id="gatePassword" type="password" required minlength="10" placeholder="Kam az kam 10 characters" autocomplete="current-password">
+          <button class="show-pass" id="showPassBtn" type="button">Show</button>
+        </span>
+      </label>
+      <div class="auth-row">
+        <button class="text-link" id="forgotBtn" type="button">Forgot password?</button>
+      </div>
+      <p class="form-error" id="gateError" role="alert"></p>
+      <p class="auth-note" id="authNote" role="status"></p>
+      <button class="btn primary block auth-submit" id="gateSubmit" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch"><span id="authSwitchText">Account nahi hai?</span>
+      <button class="text-link strong" id="authSwitchBtn" type="button">Create an account</button>
+    </p>
+    <button class="btn block ghost" id="guestBtn" type="button">Continue as guest</button>
+    <button class="btn block demo-btn" id="demoLoginBtn" type="button">Demo login — foran andar jao</button>
+    <p class="form-note">Business Map ka account main Kluzar account se alag hai — apni APIs, apna system, zyada secure.</p>
+  </div>
+</section>
+
+<main id="mapView" class="map-full">
+  <div id="stage" class="stage" aria-label="Virtual map"></div>
+
+  <div class="map-overlay overlay-top-left">
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Map location"></nav>
+    <div class="stage-title-row">
+      <h1 id="stageTitle">Pakistan</h1>
+      <span class="live-pill"><span class="dot"></span><span id="liveCount">0</span> buildings live</span>
+    </div>
+    <p id="stageSub">Kisi sheher par click karo — poora sheher khul jayega</p>
+    <div class="city-progress" id="cityProgress" hidden><div class="city-progress-bar"><span id="cityProgressFill"></span></div><span id="cityProgressText"></span></div>
+  </div>
+
+  <button class="btn overlay-btn explore-toggle" id="exploreToggle" type="button" aria-expanded="true">Explore</button>
+
+  <aside class="explore-drawer" id="exploreDrawer">
+    <section class="hero">
+      <button class="btn primary block sidebar-login" id="sidebarLoginBtn" type="button">Log in or sign up</button>
+      <p class="eyebrow">Virtual Business Map</p>
+      <div class="country-row" id="countryRow" role="group" aria-label="Country chuno"></div>
+      <h2>Apna plot lo. <span>Building tumhari, board tumhara.</span></h2>
+      <p class="sub">Sheher chuno, khaali plot par click karo, apni building style chuno — aur tumhari building khari ho jayegi. Bahir ke log bhi listings dekh sakte hain.</p>
+      <div class="stats">
+        <div><strong id="statBusinesses">0</strong><span>Businesses</span></div>
+        <div><strong id="statCities">0</strong><span>Roshan sheher</span></div>
+        <div><strong id="statPosts">0</strong><span>Posts</span></div>
+      </div>
+    </section>
+    <section>
+      <h2 class="panel-title">Explore — Sheher chuno</h2>
+      <div id="cityList" class="city-list"></div>
+    </section>
+    <section class="popular-card">
+      <h2 class="panel-title">Popular places</h2>
+      <div id="popularPlaces" class="popular-list"></div>
+    </section>
+    <section>
+      <h2 class="panel-title">Category</h2>
+      <div id="categoryList" class="chip-row"></div>
+    </section>
+    <section>
+      <div class="row-between">
+        <h2 class="panel-title" id="feedTitle">City feed</h2>
+        
+      </div>
+      <div id="feed" class="feed"></div>
+    </section>
+    <section class="cta-card">
+      <h3>Website nahi hai?</h3>
+      <p>Map par list ho jao WhatsApp ke saath — aur jab website chahiye ho, Kluzar bana dega.</p>
+      <a class="btn primary block" href="https://kluzar.com/ai-videos/" rel="noopener">Kluzar se baat karo</a>
+    </section>
+  </aside>
+
+  <section id="profileCard" class="profile-card floating-profile" hidden></section>
+
+  <div class="map-tools" role="group" aria-label="Map tools">
+    <button class="tool-btn" id="dayNightBtn" type="button" aria-pressed="false" title="Day / Night">☀ Day</button>
+    <button class="tool-btn" id="orbitLeftBtn" type="button" aria-label="Rotate view left" title="Building ko doosri taraf se dekho">⟲</button>
+    <button class="tool-btn" id="orbitRightBtn" type="button" aria-label="Rotate view right" title="Building ko doosri taraf se dekho">⟳</button>
+    <span class="level-label" id="levelLabel">Country</span>
+  </div>
+  <div class="zoom-controls" role="group" aria-label="Map zoom controls">
+    <button class="zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+    <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+    <button class="zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+    <button class="zoom-btn zoom-reset" id="zoomResetBtn" type="button" aria-label="Reset zoom" title="Reset zoom">⌂</button>
+  </div>
+  <p class="map-hint">Drag karke ghoomo · Shift+drag ya ⟲⟳ se 360° view · scroll/pinch se zoom · khaali plot par click karke apni building lagao</p>
+</main>
+
+<main class="posts-layout" id="postsView" hidden>
+  <section class="posts-main">
+    <div class="posts-head">
+      <div class="feed-tabs" role="tablist" aria-label="Feed">
+        <button class="feed-tab active" id="feedForYou" type="button" role="tab" aria-selected="true">For You</button>
+        <button class="feed-tab" id="feedFollowing" type="button" role="tab" aria-selected="false">Following</button>
+      </div>
+      <button class="btn primary small" id="addBtnPosts" type="button">+ List business</button>
+    </div>
+    <div class="post-city-filter" id="postCityFilter" role="group" aria-label="City posts filter"></div>
+    <div class="stories" id="storiesRow" aria-label="Businesses"></div>
+    <form class="composer" id="composerForm" novalidate hidden>
+      <div class="composer-top">
+        <span class="avatar" id="composerAvatar" aria-hidden="true">K</span>
+        <div class="composer-fields">
+          <input name="title" maxlength="80" placeholder="Post ka title — masalan: Aaj ki deal, 20% off" aria-label="Post title">
+          <textarea name="body" rows="2" maxlength="500" placeholder="Caption likho…" aria-label="Post details"></textarea>
+        </div>
+      </div>
+      <div class="composer-meta">
+        <label>Post as
+          <select name="business" aria-label="Post as business"></select>
+        </label>
+        <label>City
+          <select name="city" aria-label="Post city"></select>
+        </label>
+        <label>Area
+          <select name="area" aria-label="Post area"></select>
+        </label>
+        <label>Category
+          <select name="category" aria-label="Post category"></select>
+        </label>
+        <label class="custom-category" hidden>Apni category
+          <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+        </label>
+        <button class="btn primary" type="submit">Post karo</button>
+      </div>
+      <p class="form-error" id="composerError" role="alert"></p>
+    </form>
+    <div id="postsFeed" class="posts-feed"></div>
+  </section>
+  <aside class="panel posts-side">
+    <section class="popular-card">
+      <h2 class="panel-title">Follow karne layak</h2>
+      <div id="suggestList" class="suggest-list"></div>
+    </section>
+    <section class="cta-card">
+      <h3>Apna business bhi yahan lao</h3>
+      <p>Map par apna plot, apni building, board par naam — aur posts se seedha customer tak.</p>
+      <button class="btn primary block" id="addBtnPosts2" type="button">+ List your business</button>
+    </section>
+  </aside>
+</main>
+
+
+<main class="profile-layout" id="profileView" hidden>
+  <section class="my-profile">
+    <div class="my-profile-head">
+      <span class="story-ring big-ring"><span class="avatar" id="myAvatar">D</span></span>
+      <div class="my-profile-who">
+        <h1 id="myName">Demo Business</h1>
+        <div id="myBadges"></div>
+        <p class="sub" id="myEmail">demo@kluzar.pk</p>
+      </div>
+      <button class="btn" id="editListBtn" type="button">+ Business list karo</button>
+    </div>
+    <div class="my-stats">
+      <div><strong id="myBizCount">0</strong><span>Businesses</span></div>
+      <div><strong id="myPostCount">0</strong><span>Posts</span></div>
+      <div><strong id="myFollowerCount">0</strong><span>Followers</span></div>
+      <div><strong id="myFollowingCount">0</strong><span>Following</span></div>
+    </div>
+    <h2 class="panel-title">Mere businesses</h2>
+    <div id="myBusinesses" class="my-businesses"></div>
+    <h2 class="panel-title">Meri posts</h2>
+    <div id="myPosts" class="posts-feed"></div>
+    <section class="logout-card">
+      <div>
+        <h3>Account</h3>
+        <div id="accountBadges"></div>
+        <p class="sub">Business Map ka account alag system par hai. Logout karne se map band ho jayega, dobara login karna hoga.</p>
+      </div>
+      <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+    </section>
+  </section>
+</main>
+
+<div class="create-fab-wrap" hidden>
+  <div class="create-menu" id="createMenu" hidden>
+    <button type="button" id="createPostBtn">▦ Post karo</button>
+    <button type="button" id="createBusinessBtn">⌂ Add business / plot lo</button>
+  </div>
+  <button class="create-fab" id="createFab" type="button" aria-label="Create" aria-expanded="false">+</button>
+</div>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button class="bottom-tab active" id="bottomMap" type="button">⌖<span>Map</span></button>
+  <button class="bottom-tab" id="bottomPosts" type="button">▦<span>Posts</span></button>
+  <button class="bottom-tab" id="bottomAdd" type="button">＋<span>List</span></button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="row-between">
+      <h2 id="modalTitle">List your business</h2>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="Close">×</button>
+    </div>
+    <form id="businessForm" novalidate>
+      <p class="plot-note" id="plotNote" hidden></p>
+      <label>Business name *
+        <input name="name" required maxlength="60" placeholder="e.g. Ahmed Electronics">
+      </label>
+      <label>Board par naam (optional) <span class="field-hint">building ke board par yehi dikhega</span>
+        <input name="boardName" maxlength="32" placeholder="e.g. AHMED ELECTRONICS">
+      </label>
+      <label>Building logo (optional) <span class="field-hint">PNG/JPG/WebP, max 512KB — board par lagega</span>
+        <input name="logo" id="logoInput" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div class="logo-preview" id="logoPreview" hidden><img id="logoPreviewImg" alt="Logo preview"><span>Ye logo tumhari building ke board par lagega</span></div>
+      <div class="form-grid">
+        <label>City *
+          <select name="city" required></select>
+        </label>
+        <label>Area *
+          <select name="area" required></select>
+        </label>
+      </div>
+      <label>Category *
+        <select name="category" required></select>
+      </label>
+      <label class="custom-category" hidden>Apni category likho *
+        <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+      </label>
+
+      <fieldset class="picker-fieldset">
+        <legend>Apni building chuno *</legend>
+        <div class="building-picker" id="buildingPicker" role="radiogroup" aria-label="Building style"></div>
+        <div class="picker-row">
+          <span class="picker-label">Height</span>
+          <div class="segmented" id="heightPicker" role="radiogroup" aria-label="Building height">
+            <button type="button" data-height="84">Chhoti</button>
+            <button type="button" data-height="124" class="active">Medium</button>
+            <button type="button" data-height="168">Unchi</button>
+          </div>
+        </div>
+        <div class="picker-row">
+          <span class="picker-label">Board / awning rang</span>
+          <div class="accent-row" id="accentPicker" role="radiogroup" aria-label="Accent colour"></div>
+        </div>
+      </fieldset>
+
+      <label>Website (optional)
+        <input name="website" type="url" placeholder="https://yourbusiness.pk">
+      </label>
+      <label>WhatsApp number *
+        <input name="whatsapp" required inputmode="tel" placeholder="+92 3xx xxxxxxx">
+      </label>
+      <label>Phone (optional)
+        <input name="phone" inputmode="tel" placeholder="+92 xxx xxxxxxx">
+      </label>
+      <fieldset class="toggles">
+        <legend>Kya public dikhayein? Tumhare haath mein hai.</legend>
+        <label class="toggle"><input type="checkbox" name="showWebsite" checked> Website</label>
+        <label class="toggle"><input type="checkbox" name="showWhatsapp" checked> WhatsApp</label>
+        <label class="toggle"><input type="checkbox" name="showPhone"> Phone</label>
+      </fieldset>
+      <fieldset class="multi-biz" id="multiBizWrap" hidden>
+        <legend>You have multiple businesses?</legend>
+        <p class="multi-biz-text" id="multiBizText"></p>
+        <label class="toggle multi-agree"><input type="checkbox" name="multiAgree"> Haan, ye mera additional business hai — main agree karta hoon ke ye alag listing hogi.</label>
+      </fieldset>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn primary block" type="submit">Building khari karo</button>
+      <p class="form-note">Account alag system par banta hai — main Kluzar account se alag, zyada secure. Listing pehle review hogi, phir board lagega.</p>
+    </form>
+
+    <form id="postForm" novalidate hidden>
+      <label>Post title *
+        <input name="title" required maxlength="80" placeholder="e.g. Aaj ki deal — 20% off">
+      </label>
+      <label>Details
+        <textarea name="body" rows="4" maxlength="500" placeholder="Apne sheher walon ko batao kya khaas hai…"></textarea>
+      </label>
+      <div class="form-grid">
+        <label>City
+          <select name="city"></select>
+        </label>
+        <label>Area
+          <select name="area"></select>
+        </label>
+      </div>
+      <label>Category tag
+        <select name="category"></select>
+      </label>
+      <label class="custom-category" hidden>Apni category
+        <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
+      </label>
+      <p class="form-error" id="postError" role="alert"></p>
+      <button class="btn primary block" type="submit">Post karo</button>
+    </form>
+
+    <form id="authForm" novalidate hidden>
+      <p class="form-note">Business Map ka account alag hai — main Kluzar account se juda, apni APIs ke saath.</p>
+      <label>Email *
+        <input name="email" type="email" required placeholder="you@business.pk">
+      </label>
+      <label>Password *
+        <input name="password" type="password" required minlength="10" placeholder="Kam az kam 10 characters">
+      </label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button class="btn primary block" type="submit">Log in / Account banao</button>
+    </form>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

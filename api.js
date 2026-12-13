@@ -1,0 +1,161 @@
+const COUNTRIES = [
+  { id:"pakistan", name:"Pakistan", active:true },
+  { id:"uae", name:"UAE", active:false },
+  { id:"saudi-arabia", name:"Saudi Arabia", active:false },
+  { id:"uk", name:"UK", active:false },
+  { id:"usa", name:"USA", active:false }
+];
+const CITIES = [
+  { country:"pakistan", id:"karachi", name:"Karachi", x:118, y:438, color:"#26282a", areas:["Clifton","Gulshan-e-Iqbal","North Nazimabad","Saddar","DHA","Korangi"] },
+  { country:"pakistan", id:"lahore", name:"Lahore", x:292, y:192, color:"#2e3033", areas:["Gulberg","DHA","Johar Town","Model Town","Walled City","Bahria Town"], dx:12, anchor:"start" },
+  { country:"pakistan", id:"islamabad", name:"Islamabad", x:268, y:104, color:"#232527", areas:["F-7","F-10","G-9","Blue Area","I-8","DHA Phase 2"], dx:12, anchor:"start" },
+  { country:"pakistan", id:"rawalpindi", name:"Rawalpindi", x:256, y:122, color:"#2a2c2e", areas:["Saddar","Bahria Town","Chaklala","Satellite Town","Adiala Road"], dx:-12, anchor:"end" },
+  { country:"pakistan", id:"faisalabad", name:"Faisalabad", x:238, y:212, color:"#26282a", areas:["D Ground","Kohinoor City","Madina Town","Jinnah Colony"], dx:-12, anchor:"end" },
+  { country:"pakistan", id:"multan", name:"Multan", x:196, y:288, color:"#2e3033", areas:["Cantt","Gulgasht","Bosan Road","Shah Rukn-e-Alam"] },
+  { country:"pakistan", id:"peshawar", name:"Peshawar", x:202, y:94, color:"#232527", areas:["University Town","Hayatabad","Saddar","Ring Road"], dx:-12, anchor:"end" },
+  { country:"pakistan", id:"quetta", name:"Quetta", x:78, y:302, color:"#2a2c2e", areas:["Cantt","Jinnah Road","Brewery Road","Sariab Road"] },
+  { country:"pakistan", id:"sialkot", name:"Sialkot", x:306, y:146, color:"#26282a", areas:["Cantt","Paris Road","Kashmir Road","Daska Road"], dx:12, anchor:"start" },
+  { country:"pakistan", id:"gujranwala", name:"Gujranwala", x:288, y:164, color:"#2e3033", areas:["Satellite Town","GT Road","Model Town","Wapda Town"], dx:-12, anchor:"end" }
+];
+const BUILDING_STYLES = [
+  { id:"shop", name:"Shop", urdu:"Dukaan", desc:"Glass front + awning" },
+  { id:"restaurant", name:"Restaurant", urdu:"Khana", desc:"Terrace + warm lights" },
+  { id:"salon", name:"Salon", urdu:"Salon", desc:"Sleek glass studio" },
+  { id:"clinic", name:"Clinic", urdu:"Clinic", desc:"Saaf, cross board" },
+  { id:"office", name:"Office Tower", urdu:"Office", desc:"Unchi glass building" },
+  { id:"warehouse", name:"Warehouse", urdu:"Godam", desc:"Wide, shutter door" }
+];
+const BUILDING_ACCENTS = ["#d97706","#2563eb","#be5a6b","#0f766e","#c2410c","#475569"];
+const CATEGORIES = ["Restaurant/Food","Salon/Beauty","Clinic/Health","Retail/Shop","Electronics","Clothing","Grocery","Pharmacy","Education","Real Estate","Automotive","Construction","IT/Software","Marketing","Hotel/Travel","Gym/Fitness","Jewellery","Furniture","Agriculture","Manufacturing","Services","Other"];
+const CATEGORY_ICONS = {"Restaurant/Food":"☕","Salon/Beauty":"✂","Clinic/Health":"⚕","Retail/Shop":"▦","Electronics":"⚡","Clothing":"♟","Grocery":"▤","Pharmacy":"✚","Education":"✎","Real Estate":"⌂","Automotive":"⬢","Construction":"▲","IT/Software":"</>","Marketing":"➤","Hotel/Travel":"✈","Gym/Fitness":"◆","Jewellery":"◇","Furniture":"▭","Agriculture":"♣","Manufacturing":"⚙","Services":"⚒","Other":"✦"};
+const categoryIcon = (c) => CATEGORY_ICONS[c] || "✦";
+
+const BADGES = {
+  founder: { id:"founder", label:"Founder", icon:"★", title:"Kluzar Business Map ke founder" },
+  first10: { id:"first10", label:"First 10", icon:"◆", title:"Pehle 10 users mein se ek — early member" },
+  website: { id:"website", label:"Website", icon:"🌐", title:"Is business ki apni website hai" }
+};
+const seedBusinesses = [
+  { country:"pakistan", id:"b0", name:"Kluzar HQ", username:"zain", dp:"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316a34a'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E", ownerName:"Zain", ownerEmail:"zain@kluzar.com", userNumber:1, badges:["founder"], city:"sialkot", area:"Cantt", category:"Services", website:"https://kluzar.com", whatsapp:"+92 328 5049744", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"office", accent:"#16a34a", height:150, followers:999 },
+  { country:"pakistan", id:"b1", userNumber:2, name:"Ahmed Electronics", username:"ahmedelectronics", city:"sialkot", area:"Paris Road", category:"Electronics", website:"https://example.pk", whatsapp:"+92 300 1234567", phone:"+92 52 1234567", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#d97706", height:150, followers:128 },
+  { country:"pakistan", id:"b2", userNumber:3, name:"Sialkot Sports House", username:"sialkotsportshouse", city:"sialkot", area:"Cantt", category:"Clothing", website:"https://example.pk", whatsapp:"+92 321 7654321", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#2563eb", height:118, followers:86 },
+  { country:"pakistan", id:"b3", userNumber:4, name:"Chai Wala Café", username:"chaiwalacafe", city:"lahore", area:"Gulberg", category:"Restaurant/Food", website:"", whatsapp:"+92 333 1112233", phone:"", showWebsite:false, showWhatsapp:true, showPhone:false, buildingStyle:"restaurant", accent:"#b45309", height:104, followers:214 },
+  { country:"pakistan", id:"b4", userNumber:11, name:"Gulberg Salon Studio", username:"gulbergsalon", city:"lahore", area:"DHA", category:"Salon/Beauty", website:"https://example.pk", whatsapp:"+92 345 9988776", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"salon", accent:"#be5a6b", height:132, followers:167 },
+  { country:"pakistan", id:"b5", userNumber:5, name:"Karachi Biryani Point", username:"karachibiryani", city:"karachi", area:"Saddar", category:"Restaurant/Food", website:"https://example.pk", whatsapp:"+92 300 5556677", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"restaurant", accent:"#c2410c", height:96, followers:342 },
+  { country:"pakistan", id:"b6", userNumber:12, name:"Clifton Dental Clinic", username:"cliftondental", city:"karachi", area:"Clifton", category:"Clinic/Health", website:"https://example.pk", whatsapp:"+92 312 4445566", phone:"+92 21 1234567", showWebsite:true, showWhatsapp:true, showPhone:true, buildingStyle:"clinic", accent:"#0f766e", height:142, followers:98 },
+  { country:"pakistan", id:"b7", userNumber:13, name:"F-7 Book Store", username:"f7bookstore", city:"islamabad", area:"F-7", category:"Education", website:"", whatsapp:"+92 334 7778899", phone:"", showWebsite:false, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#475569", height:88, followers:57 },
+  { country:"pakistan", id:"b8", userNumber:6, name:"Multan Mango Traders", username:"multanmango", city:"multan", area:"Cantt", category:"Grocery", website:"https://example.pk", whatsapp:"+92 300 9990011", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"warehouse", accent:"#78716c", height:110, followers:73 }
+];
+const seedPosts = [
+  { country:"pakistan", id:"p0", businessId:"b0", city:"sialkot", area:"Cantt", category:"Services", business:"Kluzar HQ", title:"Business Map khul gaya hai", body:"Apna sheher chuno, khaali plot lo, apni building khari karo. Pehle 10 users ko First 10 badge milega.", when:"abhi", likes:256, shares:41, image:true, comments:[{name:"Zain", text:"Sawal ho to yahin pooch lo, main khud jawab dunga.", when:"abhi", badges:["founder","first10"]}] },
+  { country:"pakistan", id:"p1", businessId:"b1", city:"sialkot", area:"Paris Road", category:"Electronics", business:"Ahmed Electronics", title:"LED TV par Eid offer — 15% off", body:"Paris Road wali branch par is haftay saaray LED models par discount. WhatsApp par order karo, ghar delivery free.", when:"2 ghantay pehle", likes:48, shares:9, image:true, comments:[{name:"Bilal S.", text:"55 inch wala available hai?", when:"1 ghanta pehle"},{name:"Ahmed Electronics", badges:["first10","website"], text:"Ji bilal bhai, stock mein hai. WhatsApp kar dein.", when:"45 min pehle"}] },
+  { country:"pakistan", id:"p2", businessId:"b3", city:"lahore", area:"Gulberg", category:"Restaurant/Food", business:"Chai Wala Café", title:"Subah ka nashta ab Gulberg mein", body:"Halwa puri aur doodh patti, roz subah 7 se 12. Doston ko tag karo.", when:"5 ghantay pehle", likes:132, shares:21, image:true, comments:[{name:"Fatima K.", text:"Kal subah aa rahi hoon doston ke saath!", when:"3 ghantay pehle"}] },
+  { country:"pakistan", id:"p3", businessId:"b5", city:"karachi", area:"Saddar", category:"Restaurant/Food", business:"Karachi Biryani Point", title:"Friday special degh order open", body:"Office lunch ke liye degh booking shuru. Pehle 10 orders par raita free.", when:"kal", likes:210, shares:44, image:false, comments:[{name:"Usman R.", text:"Hamari office ki har Friday yahin se aati hai, best hai.", when:"kal"}] },
+  { country:"pakistan", id:"p4", businessId:"b7", city:"islamabad", area:"F-7", category:"Education", business:"F-7 Book Store", title:"Nayi Urdu adab ki kitabein aa gayi", body:"Is haftay nayi collection shelf par hai. Students ke liye 10% riayat.", when:"kal", likes:67, shares:12, image:false, comments:[] },
+  { country:"pakistan", id:"p5", businessId:"b4", city:"lahore", area:"DHA", category:"Salon/Beauty", business:"Gulberg Salon Studio", title:"Bridal season booking open hai", body:"December ki dates jaldi bhar rahi hain. Trial makeup bilkul free, pehle aa kar dekh lo.", when:"2 din pehle", likes:94, shares:18, image:true, comments:[{name:"Ayesha M.", text:"Meri behan ki booking confirm ho gayi, shukriya!", when:"2 din pehle"}] },
+  { country:"pakistan", id:"p6", businessId:"b2", city:"sialkot", area:"Cantt", category:"Clothing", business:"Sialkot Sports House", title:"Football season — team kits tayyar", body:"Apni mohalla team ke liye custom kit banwao, naam aur number ke saath. 10 kits par 1 free.", when:"2 din pehle", likes:58, shares:7, image:false, comments:[] },
+  { country:"pakistan", id:"p7", businessId:"b6", city:"karachi", area:"Clifton", category:"Clinic/Health", business:"Clifton Dental Clinic", title:"Muft dental checkup camp — Sunday", body:"Is Sunday subah 10 se 2 tak muft checkup. Appointment WhatsApp par le lo, line se bacho.", when:"3 din pehle", likes:176, shares:63, image:false, comments:[{name:"Hassan A.", text:"Bohat achi khidmat hai, Allah ajar de.", when:"3 din pehle"}] },
+  { country:"pakistan", id:"p8", businessId:"b8", city:"multan", area:"Cantt", category:"Grocery", business:"Multan Mango Traders", title:"Chaunsa ki pehli khep aa gayi", body:"Multan ke mashhoor chaunsa aam, peti ghar tak. Bahir mulk bhejna ho to packing bhi ho jayegi.", when:"4 din pehle", likes:143, shares:29, image:true, comments:[] }
+];
+
+const Api = (() => {
+  let businesses = seedBusinesses.map((b) => Object.assign({}, b));
+  let posts = seedPosts.map((p) => Object.assign({}, p, { comments: (p.comments || []).slice() }));
+  const liked = new Set();
+  const following = new Set(["b3"]);
+  const delay = (v) => new Promise((r) => setTimeout(() => r(v), 60));
+  const RESERVED_USERNAMES = new Set(["admin","kluzar","founder","support","help","official","business","map","pakistan","moderator","system","root","api","login","signup","guest","demo","info","contact","kluzarhq","kluzarofficial"]);
+  const normalizeUsername = (u) => String(u || "").trim().toLowerCase().replace(/^@+/, "");
+  function takenUsernames() {
+    const taken = new Set(RESERVED_USERNAMES);
+    seedBusinesses.forEach((b) => { if (b.username) taken.add(b.username); });
+    businesses.forEach((b) => { if (b.username) taken.add(normalizeUsername(b.username)); });
+    try { JSON.parse(localStorage.getItem("kluzar-business-usernames") || "[]").forEach((u) => taken.add(normalizeUsername(u))); } catch {}
+    return taken;
+  }
+  function checkUsernameSync(raw) {
+    const username = normalizeUsername(raw);
+    if (!/^[a-z][a-z0-9_.]{2,19}$/.test(username)) return { username, available:false, reason:"Username 3–20 harf ka ho, angrezi chhote harf se shuru, sirf a-z, 0-9, dot ya underscore.", suggestions:[] };
+    if (RESERVED_USERNAMES.has(username)) return { username, available:false, reason:"Ye username reserved hai, koi aur chuno.", suggestions:[username + ".pk", username + "_official1", "the" + username].filter((s) => !takenUsernames().has(s)) };
+    if (takenUsernames().has(username)) {
+      const taken = takenUsernames();
+      const suggestions = [username + "1", username + ".pk", username + "_pk", "the" + username, username + "official"].filter((s) => /^[a-z][a-z0-9_.]{2,19}$/.test(s) && !taken.has(s)).slice(0, 3);
+      return { username, available:false, reason:"@" + username + " pehle se liya hua hai — username dobara istemal nahi ho sakta.", suggestions };
+    }
+    return { username, available:true, reason:"@" + username + " available hai ✓", suggestions:[] };
+  }
+  return {
+    checkUsername: (u) => delay(checkUsernameSync(u)),
+    listCountries: () => delay(COUNTRIES),
+    listCities: () => delay(CITIES),
+    listBusinesses: () => delay(businesses.slice()),
+    listPosts: () => delay(posts.slice()),
+    createBusiness: (data) => {
+      const b = Object.assign({ country:"pakistan", id:"b" + Date.now(), height: 110, followers: 0, buildingStyle:"shop", accent:"#d97706" }, data);
+      businesses = [b].concat(businesses);
+      return delay(b);
+    },
+    createPost: (data) => {
+      const p = Object.assign({ country:"pakistan", id:"p" + Date.now(), when:"abhi", likes:0, shares:0, image:false, comments:[] }, data);
+      posts = [p].concat(posts);
+      return delay(Object.assign({}, p));
+    },
+    toggleLike: (postId) => {
+      const p = posts.find((x) => x.id === postId);
+      if (!p) return delay(null);
+      if (liked.has(postId)) { liked.delete(postId); p.likes = Math.max(0, p.likes - 1); }
+      else { liked.add(postId); p.likes += 1; }
+      return delay({ id: p.id, likes: p.likes, liked: liked.has(postId) });
+    },
+    addComment: (postId, data) => {
+      const p = posts.find((x) => x.id === postId);
+      if (!p) return delay(null);
+      const c = { name: data.name || "Mehmaan", text: data.text, when: "abhi" };
+      p.comments = p.comments.concat([c]);
+      return delay({ id: p.id, comments: p.comments.slice() });
+    },
+    sharePost: (postId) => {
+      const p = posts.find((x) => x.id === postId);
+      if (!p) return delay(null);
+      p.shares += 1;
+      return delay({ id: p.id, shares: p.shares });
+    },
+    toggleFollow: (businessId) => {
+      const b = businesses.find((x) => x.id === businessId);
+      if (!b) return delay(null);
+      if (following.has(businessId)) { following.delete(businessId); b.followers = Math.max(0, (b.followers || 0) - 1); }
+      else { following.add(businessId); b.followers = (b.followers || 0) + 1; }
+      return delay({ id: b.id, followers: b.followers, following: following.has(businessId) });
+    },
+    listFollowing: () => delay([...following]),
+    listLiked: () => delay([...liked]),
+    auth: (email) => delay({ email, token:"mock-session" }),
+    getSession: () => {
+      try { const raw = localStorage.getItem("kluzar-business-session"); return raw ? JSON.parse(raw) : null; }
+      catch { return null; }
+    },
+    login: (email, password) => {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "")) return Promise.reject(new Error("Email theek likho."));
+      if (!password || password.length < 10) return Promise.reject(new Error("Password kam az kam 10 characters ka ho."));
+      const isFounder = /zain/i.test(email); const isDemo = email === "demo@kluzar.pk"; const session = { email, username: isFounder ? "zain" : isDemo ? "demo_business" : email.split("@")[0].replace(/[^a-z0-9_.]/g, ""), name: isFounder ? "Zain" : email.split("@")[0], userNumber: isFounder ? 1 : isDemo ? 7 : 14, badges: isFounder ? ["founder"] : isDemo ? ["first10"] : [], token: "mock-session", at: Date.now() };
+      try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
+      return delay(session);
+    },
+    signup: (name, username, email, password) => {
+      if (!name || name.trim().length < 2) return Promise.reject(new Error("Apna naam likho."));
+      const check = checkUsernameSync(username);
+      if (!check.available) return Promise.reject(new Error(check.reason + (check.suggestions.length ? " Ye try karo: " + check.suggestions.map((s) => "@" + s).join(", ") : "")));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "")) return Promise.reject(new Error("Email theek likho."));
+      if (!password || password.length < 10) return Promise.reject(new Error("Password kam az kam 10 characters ka ho."));
+      let nextNumber = 14; try { nextNumber = Number(localStorage.getItem("kluzar-business-user-count") || 13) + 1; localStorage.setItem("kluzar-business-user-count", String(nextNumber)); } catch {}
+      try { const reg = JSON.parse(localStorage.getItem("kluzar-business-usernames") || "[]"); reg.push(check.username); localStorage.setItem("kluzar-business-usernames", JSON.stringify(reg)); } catch {}
+      const session = { email, username: check.username, name: name.trim(), userNumber: nextNumber, badges: nextNumber <= 10 ? ["first10"] : [], token: "mock-session", at: Date.now() };
+      try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
+      return delay(session);
+    },
+    logout: () => {
+      try { localStorage.removeItem("kluzar-business-session"); } catch {}
+      return delay(true);
+    }
+  };
+})();
