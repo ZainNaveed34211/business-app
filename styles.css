@@ -161,7 +161,7 @@ a{color:var(--mint)}
 .zoom-btn:hover{background:rgba(34,197,94,.16);color:var(--mint)}
 .zoom-btn.zoom-reset{font-size:15px}
 .zoom-level{min-width:46px;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.zoom-viewport{transition:transform .45s cubic-bezier(.2,.8,.25,1);transform-origin:50% 50%;will-change:transform}
+.zoom-viewport{transition:transform .28s cubic-bezier(.2,.8,.25,1);transform-origin:50% 50%;will-change:transform}
 .stage.zoomed{cursor:grab;touch-action:none}
 .stage.panning{cursor:grabbing}
 .stage.panning .zoom-viewport{transition:none}
@@ -763,3 +763,71 @@ body.sheet-open{overflow:hidden}
 .post-media.has-photo{padding:0;background:#000}
 .post-media-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .post-media .photo-label{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+
+/* Facebook-style full DP box in profile */
+.my-profile-head{align-items:flex-start}
+.dp-box{width:176px;height:176px;flex:none;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.45);background:linear-gradient(150deg,#27272a,#18181b)}
+.dp-box .dp-avatar{width:100%;height:100%;border-radius:0;border:none;display:grid;place-items:center;font-size:84px;font-weight:900;color:#fff;background:linear-gradient(150deg,#3f3f46,#18181b)}
+.dp-box .avatar-img{width:100%;height:100%;object-fit:cover;border-radius:0;display:block}
+.my-profile-who{padding-top:10px}
+.my-profile-who h1{font-size:32px}
+@media(max-width:760px){.dp-box{width:128px;height:128px;border-radius:18px}.dp-box .dp-avatar{font-size:60px}.my-profile-who h1{font-size:25px}}
+/* Crisp round avatars in posts/comments */
+.post-head .avatar{width:42px;height:42px}
+.sheet-comment .avatar{width:38px;height:38px}
+.avatar-img{image-rendering:auto}
+/* Rich country map */
+.province-label{fill:rgba(244,244,245,.62);font-size:12.5px;font-weight:900;letter-spacing:.24em;text-anchor:middle;font-family:var(--font);paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px;transition:opacity .3s}
+.province-label-long{font-size:10px;letter-spacing:.16em}
+.province-boundary{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.1;stroke-dasharray:5 4}
+.river{fill:none;stroke:rgba(96,165,250,.55);stroke-width:1.7;stroke-linecap:round}
+.river-main{stroke:rgba(96,165,250,.8);stroke-width:2.6}
+.river-label{fill:rgba(147,197,253,.85);font-size:10px;font-weight:700;font-style:italic;font-family:var(--font)}
+.mountain{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.22);stroke-width:.7}
+.desert-dot{fill:rgba(217,180,120,.35)}
+.sea-wave{fill:none;stroke:rgba(186,230,253,.4);stroke-width:1.6;stroke-linecap:round}
+.sea-label{fill:rgba(186,230,253,.75);font-size:15px;font-weight:900;letter-spacing:.42em;font-family:var(--font)}
+.neighbour-label{fill:rgba(244,244,245,.30);font-size:15px;font-weight:900;letter-spacing:.34em;text-anchor:middle;font-family:var(--font)}
+.highway-casing{fill:none;stroke:rgba(0,0,0,.45);stroke-width:3.6;stroke-linecap:round}
+.highway{fill:none;stroke:rgba(253,230,138,.75);stroke-width:1.7;stroke-dasharray:6 4;stroke-linecap:round}
+.highway-shield rect{fill:#14532d;stroke:rgba(255,255,255,.65);stroke-width:1}
+.highway-shield text{fill:#fff;font-size:9px;font-weight:900;text-anchor:middle;font-family:var(--font)}
+body.day-mode .province-label{fill:rgba(30,41,59,.66);stroke:rgba(255,255,255,.5)}
+body.day-mode .neighbour-label{fill:rgba(30,41,59,.34)}
+body.day-mode .sea-label{fill:rgba(3,105,161,.8)}
+#stage.lvl-province .province-label{opacity:.35}
+#stage.lvl-province .town-label{font-size:12px}
+#stage.lvl-country .town-label{opacity:.85}
+/* Area districts + semantic zoom */
+.area-district{cursor:pointer}
+.area-district-fill{stroke:rgba(255,255,255,.20);stroke-width:1.4;stroke-dasharray:7 5;transition:opacity .3s}
+.area-district.active .area-district-fill{stroke:var(--emerald);stroke-width:2.4;stroke-dasharray:none}
+.area-district-label{fill:rgba(244,244,245,.88);font-size:21px;font-weight:900;letter-spacing:.14em;font-family:var(--font);paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:5px;transition:opacity .3s}
+.area-district-sub{fill:rgba(212,212,216,.85);font-size:14px;font-weight:700;font-family:var(--font);paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:4px;transition:opacity .3s}
+.area-avenue{stroke:rgba(253,230,138,.35);stroke-width:3;stroke-dasharray:10 7;stroke-linecap:round}
+body.day-mode .area-district-label{fill:rgba(15,23,42,.85);stroke:rgba(255,255,255,.65)}
+body.day-mode .area-district-sub{fill:rgba(51,65,85,.9);stroke:rgba(255,255,255,.6)}
+#stage.lvl-city .area-district-label{opacity:.95}
+#stage.lvl-city .area-district-sub{opacity:.9}
+#stage.lvl-area .area-district-label{opacity:1;font-size:24px}
+#stage.lvl-area .area-district-sub{opacity:1}
+#stage.lvl-street .area-district-label{opacity:.38}
+#stage.lvl-street .area-district-sub{opacity:.3}
+#stage.lvl-street .area-district-fill{opacity:.45}
+
+/* Performance: transform/opacity only, label virtualisation by zoom level */
+.zoom-viewport{will-change:transform;contain:layout style}
+.stage{contain:layout paint}
+#stage.lvl-country .town-label{opacity:.75}
+#stage.lvl-country .highway-shield{opacity:.9}
+#stage.lvl-province .province-label{opacity:.3}
+#stage.lvl-province .town-label{opacity:1}
+img{content-visibility:auto}
+.post-media-img,.avatar-img{loading:lazy}
+@media(prefers-reduced-motion:reduce){.zoom-viewport{transition:none}}
+
+/* Green Kluzar Z logo — this app only (Zain approved) */
+.brand-mark{background:transparent!important;width:38px;height:38px;border-radius:0}
+.brand-mark svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 10px rgba(34,197,94,.35))}
+.auth-left .brand-mark{background:transparent!important}
+.auth-left .brand-mark svg{filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}

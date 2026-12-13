@@ -103,9 +103,9 @@ function renderCategories() {
 const PK_PATH = "M356.3 109.3 L357.0 114.8 L354.5 117.8 L355.0 119.9 L358.7 121.3 L360.4 125.7 L369.0 123.3 L369.4 127.1 L374.0 129.8 L380.0 143.5 L379.2 146.7 L373.5 148.5 L373.2 151.0 L370.9 153.0 L366.4 152.4 L360.1 155.0 L357.2 154.6 L351.7 159.1 L342.2 157.7 L339.2 155.5 L334.9 155.8 L318.6 152.3 L310.5 155.5 L310.6 157.5 L307.4 161.8 L312.1 166.4 L309.9 169.1 L310.4 171.3 L317.3 171.7 L318.3 173.0 L311.5 178.8 L311.7 181.0 L315.8 185.0 L314.4 189.2 L312.1 191.2 L312.3 193.1 L315.7 196.6 L319.2 197.8 L320.0 203.6 L325.0 204.0 L327.5 202.0 L326.3 208.2 L327.6 211.2 L335.0 211.3 L342.5 216.6 L341.0 219.5 L330.7 222.6 L324.3 228.2 L323.1 230.7 L326.0 237.2 L323.5 244.5 L326.9 246.8 L321.2 251.7 L319.4 251.7 L313.5 261.0 L309.0 265.0 L311.0 269.8 L306.5 273.4 L298.3 276.5 L295.2 286.5 L288.5 299.0 L275.7 306.2 L271.2 316.8 L265.8 322.4 L265.0 326.9 L250.6 329.9 L241.9 333.6 L239.2 332.6 L235.3 325.5 L231.0 325.6 L225.7 330.7 L223.3 336.9 L213.1 348.3 L211.5 356.5 L212.4 358.4 L219.3 362.3 L224.6 362.1 L226.9 363.6 L226.7 371.6 L224.8 377.7 L228.9 384.7 L237.9 385.6 L237.9 392.7 L242.3 398.7 L247.0 411.0 L244.6 413.5 L245.1 416.6 L247.2 418.2 L240.2 422.6 L236.4 421.9 L236.2 418.3 L235.0 417.6 L225.8 420.7 L222.8 424.3 L217.1 424.2 L213.7 421.4 L200.4 421.9 L199.1 420.3 L197.6 422.5 L195.6 420.0 L195.1 429.4 L186.3 429.4 L183.0 432.6 L182.5 431.0 L182.3 436.4 L180.4 435.6 L181.2 433.3 L179.3 430.1 L180.2 432.9 L179.3 434.5 L175.8 430.8 L175.2 433.4 L170.9 433.6 L171.2 430.2 L170.4 432.4 L167.4 431.3 L168.8 430.1 L166.8 428.8 L168.6 426.7 L164.6 426.7 L163.4 423.7 L163.1 420.1 L164.8 419.7 L162.8 419.1 L160.8 413.4 L162.4 413.4 L160.1 412.2 L162.4 409.3 L156.0 406.9 L149.1 407.0 L150.9 398.2 L146.7 393.5 L147.7 392.6 L146.3 389.6 L142.9 386.8 L139.1 387.7 L136.6 390.7 L142.0 388.7 L145.5 390.5 L145.6 392.6 L140.1 390.7 L126.8 394.0 L121.1 392.8 L117.5 393.4 L115.8 395.3 L106.6 394.6 L105.0 396.3 L105.9 398.3 L104.7 398.6 L102.7 395.9 L99.9 396.9 L92.2 394.3 L92.0 391.9 L93.6 391.4 L91.1 391.3 L89.6 392.3 L91.2 392.2 L91.4 394.0 L80.6 393.5 L78.3 395.5 L79.0 397.9 L71.1 396.2 L68.5 397.2 L57.4 396.1 L53.3 398.9 L54.1 400.6 L51.4 400.3 L52.3 398.1 L48.9 397.3 L47.0 398.7 L47.8 400.1 L43.0 400.2 L42.3 401.9 L39.7 402.3 L40.9 398.0 L36.5 397.7 L38.1 383.1 L40.2 381.8 L42.0 371.4 L48.4 367.6 L51.6 368.0 L52.2 364.4 L55.0 362.8 L62.4 360.7 L71.0 361.2 L72.1 355.5 L73.7 354.9 L73.0 349.9 L75.0 348.6 L71.8 344.9 L65.5 346.1 L62.2 344.7 L63.8 338.9 L62.0 326.0 L62.6 319.6 L58.5 320.0 L53.7 315.2 L43.3 312.0 L36.0 303.6 L30.9 293.2 L31.0 290.7 L20.0 278.2 L56.3 289.8 L80.5 287.5 L92.0 290.3 L93.9 287.8 L100.7 285.6 L113.1 286.4 L138.9 278.8 L142.1 275.7 L139.4 273.1 L141.3 268.3 L140.5 259.2 L142.7 250.9 L146.8 249.5 L150.0 243.9 L155.5 240.9 L157.1 241.0 L157.5 242.9 L164.4 243.6 L173.7 240.4 L173.9 238.8 L170.3 238.4 L169.4 235.4 L172.2 235.6 L178.2 232.6 L182.0 227.8 L190.0 230.3 L191.0 229.4 L188.3 228.9 L190.2 227.9 L194.0 229.1 L196.8 233.5 L202.1 231.7 L207.8 224.9 L206.4 211.4 L210.6 206.5 L209.5 203.5 L211.8 201.3 L212.0 196.9 L223.3 194.4 L229.9 189.5 L226.8 184.7 L227.3 181.4 L226.0 179.3 L222.5 178.3 L220.0 173.9 L220.6 171.6 L223.5 170.9 L235.0 173.6 L242.6 172.9 L247.0 170.6 L248.3 162.8 L244.7 158.3 L247.1 157.7 L247.4 154.7 L252.0 149.5 L256.0 147.6 L259.8 141.5 L257.4 138.6 L259.4 135.3 L258.6 131.9 L256.4 130.3 L257.2 128.8 L255.9 126.0 L249.3 119.5 L258.0 112.3 L259.2 108.9 L263.0 110.5 L262.8 108.4 L271.6 103.9 L271.6 102.4 L280.4 99.6 L304.3 97.7 L313.0 99.8 L315.1 97.6 L321.9 95.0 L324.2 96.0 L324.3 94.5 L327.0 93.6 L330.6 95.2 L331.6 97.4 L332.8 95.8 L336.7 95.2 L342.3 97.2 L344.1 102.1 L347.2 101.0 L350.7 102.1 L356.3 109.3 Z"; // Natural Earth boundary, simplified
 
 function zoomLevelName() {
-  if (!state.city) return "Country";
-  if (state.zoom >= 1.9) return "Street";
-  if (state.zoom >= 1.25) return "Area";
+  if (!state.city) return state.zoom >= 1.7 ? "Province" : "Country";
+  if (state.zoom >= 2.05) return "Street";
+  if (state.zoom >= 1.35) return "Area";
   return "City";
 }
 function applyZoom() {
@@ -116,7 +116,8 @@ function applyZoom() {
   if (lvl) lvl.textContent = Math.round(state.zoom * 100) + "%";
   const st = $("stage");
   if (st) st.style.setProperty("--mz", String(Math.min(1.6, 0.75 + state.zoom * 0.35)));
-  if (st) { st.classList.toggle("zoomed", state.zoom > 1); st.classList.toggle("detail", state.zoom >= 1.45); }
+  if (st) { st.classList.toggle("zoomed", state.zoom > 1); st.classList.toggle("detail", state.zoom >= 1.45);
+    ["country","province","city","area","street"].forEach((l) => st.classList.toggle("lvl-" + l, zoomLevelName().toLowerCase() === l)); }
 }
 function clampPan() {
   const st = $("stage"); if (!st) return;
@@ -153,9 +154,9 @@ function setZoom(z, keepPan, cx, cy) {
       } catch (e) {}
     }
     if (!target) target = state.cities[0];
-    setTimeout(() => { selectCity(target.id); setZoom(1.5, true, st2 ? st2.clientWidth/2 : null, st2 ? st2.clientHeight/2 : null); state.__zoomingCity = false; }, 60);
+    setTimeout(() => { selectCity(target.id); setZoom(1.18, true, st2 ? st2.clientWidth/2 : null, st2 ? st2.clientHeight/2 : null); state.__zoomingCity = false; }, 60);
   }
-  if (state.city && z < 0.98) { goCountry(); setZoom(2.3, true); animateZoomTo(1); }
+  if (state.city && z < 0.95 && old <= 1.08) { goCountry(); setZoom(2.3, true); animateZoomTo(1); }
 }
 function animateZoomTo(target) {
   const from = state.zoom, t0 = performance.now();
@@ -214,7 +215,7 @@ function renderMap() {
   terrain.setAttribute("width", "2200"); terrain.setAttribute("height", "1600");
   terrain.setAttribute("fill", state.mode === "day" ? "#c9c6b8" : "#101214");
   svg.appendChild(terrain);
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 110; i++) {
     const d = document.createElementNS(svgNS, "circle");
     d.setAttribute("cx", String(-700 + ((i * 173) % 1800)));
     d.setAttribute("cy", String(-380 + ((i * 211) % 1280)));
@@ -222,10 +223,10 @@ function renderMap() {
     d.setAttribute("fill", state.mode === "day" ? "rgba(60,60,50,.18)" : "rgba(255,255,255,.10)");
     svg.appendChild(d);
   }
-  for (let i = 14; i >= 1; i--) {
+  for (let i = 8; i >= 1; i--) {
     const side = document.createElementNS(svgNS, "path");
     side.setAttribute("d", PK_PATH);
-    side.setAttribute("transform", "translate(0 " + i * 2.2 + ")");
+    side.setAttribute("transform", "translate(0 " + i * 3.6 + ")");
     side.setAttribute("fill", i > 4 ? "#0c2e1a" : "#14532d");
     side.setAttribute("stroke", "none");
     svg.appendChild(side);
@@ -244,7 +245,7 @@ function renderMap() {
   land.setAttribute("stroke-linejoin", "round");
   svg.appendChild(land);
 
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 40; i++) {
     const d = document.createElementNS(svgNS, "circle");
     d.setAttribute("cx", String(50 + ((i * 37) % 290)));
     d.setAttribute("cy", String(50 + ((i * 53) % 420)));
@@ -259,20 +260,65 @@ function renderMap() {
   const shade = document.createElementNS(svgNS, "g"); shade.setAttribute("clip-path", "url(#pkClip)");
   [[120,300,150,"rgba(217,180,120,.13)"],[300,210,110,"rgba(74,222,128,.10)"],[290,150,90,"rgba(255,255,255,.10)"],[190,390,100,"rgba(217,180,120,.10)"]].forEach(([x,y,r,c])=>{const e=document.createElementNS(svgNS,"ellipse");e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",r);e.setAttribute("ry",r*.62);e.setAttribute("fill",c);shade.appendChild(e);});
   svg.appendChild(shade);
-  const towns = [["Hyderabad",187,393],["Sukkur",198,333],["Bahawalpur",261,290],["Sargodha",283,221],["Abbottabad",295,168],["Gilgit",319,123],["Gwadar",53,400],["Dera Ghazi Khan",243,228,1]];
+  const sea = document.createElementNS(svgNS, "g"); sea.setAttribute("class", "sea-layer");
+  const seaRect = document.createElementNS(svgNS, "path");
+  seaRect.setAttribute("d", "M-900 448 L1300 448 L1300 1100 L-900 1100 Z");
+  seaRect.setAttribute("fill", state.mode === "day" ? "#7dd3fc" : "#0b2536"); sea.appendChild(seaRect);
+  for (let i = 0; i < 26; i++) { const w = document.createElementNS(svgNS, "path");
+    const wx = -60 + (i * 53) % 560, wy = 462 + ((i * 37) % 70);
+    w.setAttribute("d", "M" + wx + " " + wy + " q10 -6 20 0 q10 6 20 0");
+    w.setAttribute("class", "sea-wave"); sea.appendChild(w); }
+  const seaLabel = document.createElementNS(svgNS, "text");
+  seaLabel.setAttribute("x", "150"); seaLabel.setAttribute("y", "492"); seaLabel.setAttribute("class", "sea-label");
+  seaLabel.textContent = "ARABIAN SEA"; sea.appendChild(seaLabel); svg.appendChild(sea);
+  [["AFGHANISTAN", 52, 196, -58], ["IRAN", 30, 338, -32], ["INDIA", 428, 286, 62], ["CHINA", 352, 66, 18]].forEach(([name, x, y, rot]) => {
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", "neighbour-label");
+    t.setAttribute("transform", "rotate(" + rot + " " + x + " " + y + ")"); t.textContent = name; svg.appendChild(t);
+  });
+  const geo = document.createElementNS(svgNS, "g"); geo.setAttribute("clip-path", "url(#pkClip)"); geo.setAttribute("class", "geo-layer");
+  const provBounds = ["M238 150 L268 196 L252 252 L232 300 L206 352", "M268 196 L306 214 L300 268 L272 316 L238 352", "M206 352 L238 352 L272 316", "M300 150 L316 196 L306 214", "M252 252 L196 268 L150 292"];
+  provBounds.forEach((d) => { const b = document.createElementNS(svgNS, "path"); b.setAttribute("d", d); b.setAttribute("class", "province-boundary"); geo.appendChild(b); });
+  const rivers = ["M322 118 C300 160 288 196 272 238 C258 276 232 318 206 356 C192 376 178 396 168 414",
+    "M300 168 C292 200 284 228 272 252", "M322 196 C306 224 292 244 274 260", "M330 228 C312 244 296 254 278 264", "M316 262 C298 276 282 288 264 300"];
+  rivers.forEach((d, i) => { const r = document.createElementNS(svgNS, "path"); r.setAttribute("d", d); r.setAttribute("class", "river" + (i === 0 ? " river-main" : "")); geo.appendChild(r); });
+  const riverLabel = document.createElementNS(svgNS, "text");
+  riverLabel.setAttribute("x", "226"); riverLabel.setAttribute("y", "322"); riverLabel.setAttribute("class", "river-label");
+  riverLabel.setAttribute("transform", "rotate(58 226 322)"); riverLabel.textContent = "River Indus"; geo.appendChild(riverLabel);
+  for (let i = 0; i < 46; i++) { const mx = 58 + ((i * 61) % 250), my = 104 + ((i * 43) % 150);
+    if (mx > 210 && my > 190) continue;
+    const m = document.createElementNS(svgNS, "path");
+    m.setAttribute("d", "M" + (mx - 9) + " " + (my + 7) + " L" + mx + " " + (my - 8) + " L" + (mx + 9) + " " + (my + 7) + " Z");
+    m.setAttribute("class", "mountain"); geo.appendChild(m); }
+  for (let i = 0; i < 70; i++) { const d = document.createElementNS(svgNS, "circle");
+    d.setAttribute("cx", String(196 + ((i * 29) % 96))); d.setAttribute("cy", String(292 + ((i * 41) % 118)));
+    d.setAttribute("r", "1.5"); d.setAttribute("class", "desert-dot"); geo.appendChild(d); }
+  [["GILGIT-BALTISTAN", 318, 104], ["AJK", 356, 150], ["KHYBER PAKHTUNKHWA", 232, 146], ["PUNJAB", 272, 262], ["BALOCHISTAN", 122, 306], ["SINDH", 182, 362]].forEach(([name, x, y]) => {
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", "province-label" + (name.length > 12 ? " province-label-long" : ""));
+    t.textContent = name; geo.appendChild(t);
+  });
+  svg.appendChild(geo);
+  const towns = [["Hyderabad",187,393],["Sukkur",198,333],["Bahawalpur",261,290],["Sargodha",283,221],["Abbottabad",295,168],["Gilgit",319,123],["Gwadar",53,400],["Dera Ghazi Khan",243,228],["Khuzdar",118,338],["Turbat",72,372],["Mardan",272,164],["Mingora",282,142],["Muzaffarabad",330,158],["Skardu",342,108],["Rahim Yar Khan",238,306],["Nawabshah",196,366]];
   towns.forEach(([name,x,y,hide])=>{const g=document.createElementNS(svgNS,"g");g.setAttribute("class","town-marker");const c=document.createElementNS(svgNS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","3");c.setAttribute("class","town-core");const t=document.createElementNS(svgNS,"text");t.setAttribute("x",x+7);t.setAttribute("y",y+3);t.setAttribute("class","town-label");t.textContent=hide?"":name;g.append(c,t);svg.appendChild(g);});
   const roadPairs = [["karachi","multan"],["multan","lahore"],["lahore","gujranwala"],["gujranwala","sialkot"],["gujranwala","islamabad"],["islamabad","rawalpindi"],["islamabad","peshawar"],["lahore","faisalabad"],["faisalabad","multan"],["quetta","multan"],["quetta","karachi"],["peshawar","islamabad"],["karachi","multan"],["quetta","sukkur"]];
   roadPairs.forEach(([a, b]) => {
     const ca = state.cities.find((c) => c.id === a), cb = state.cities.find((c) => c.id === b);
     if (!ca || !cb) return;
-    const ln = document.createElementNS(svgNS, "line");
-    ln.setAttribute("x1", ca.x); ln.setAttribute("y1", ca.y);
-    ln.setAttribute("x2", cb.x); ln.setAttribute("y2", cb.y);
-    ln.setAttribute("stroke", "rgba(253,230,138,.4)");
-    ln.setAttribute("stroke-width", "1.6");
-    ln.setAttribute("stroke-dasharray", "5 5");
-    ln.setAttribute("stroke-linecap", "round");
-    svg.appendChild(ln);
+    const mx = (ca.x + cb.x) / 2 + (cb.y - ca.y) * .12, my = (ca.y + cb.y) / 2 - (cb.x - ca.x) * .12;
+    const d = "M" + ca.x + " " + ca.y + " Q" + mx + " " + my + " " + cb.x + " " + cb.y;
+    const casing = document.createElementNS(svgNS, "path");
+    casing.setAttribute("d", d); casing.setAttribute("class", "highway-casing"); svg.appendChild(casing);
+    const ln = document.createElementNS(svgNS, "path");
+    ln.setAttribute("d", d); ln.setAttribute("class", "highway"); svg.appendChild(ln);
+  });
+  [["M-2", 306, 212], ["N-5", 238, 322], ["M-9", 140, 392], ["N-25", 112, 348], ["KKH", 306, 140], ["M-3", 292, 252]].forEach(([name, x, y]) => {
+    const g = document.createElementNS(svgNS, "g"); g.setAttribute("class", "highway-shield");
+    const r = document.createElementNS(svgNS, "rect");
+    r.setAttribute("x", x - 13); r.setAttribute("y", y - 8); r.setAttribute("width", "26"); r.setAttribute("height", "15"); r.setAttribute("rx", "4");
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y + 3.5); t.textContent = name;
+    g.append(r, t); svg.appendChild(g);
   });
   state.cities.forEach((c) => {
     const g = document.createElementNS(svgNS, "g");
@@ -767,14 +813,32 @@ function renderCityScene() {
     }, cityLayer);
   });
 
-  city.areas.forEach((area, i) => {
-    const pos = [iso(1.18, -1.18), iso(5.88, -1.18), iso(10.58, -1.18), iso(-1.18, 3.53), iso(12.93, 3.53), iso(5.88, 8.23)][i % 6];
-    const t = svgEl("text", {
-      x: pos[0], y: pos[1], "text-anchor": "middle",
-      class: "area-ground-label" + (state.area === area ? " active" : "")
-    }, cityLayer);
-    t.textContent = area.toUpperCase();
-  });
+  const areaCenters = [];
+  {
+    const n = city.areas.length;
+    const cols = n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
+    const gx0 = -2.1, gy0 = -2.1, gw = 15.95 / cols, gh = 11.25 / rows;
+    const tints = ["rgba(34,197,94,.07)","rgba(245,158,11,.07)","rgba(56,189,248,.07)","rgba(244,114,182,.06)","rgba(167,139,250,.06)","rgba(45,212,191,.07)"];
+    city.areas.forEach((area, i) => {
+      const cx0 = gx0 + (i % cols) * gw, cy0 = gy0 + Math.floor(i / cols) * gh;
+      const corners = [iso(cx0, cy0), iso(cx0 + gw, cy0), iso(cx0 + gw, cy0 + gh), iso(cx0, cy0 + gh)];
+      const dg = svgEl("g", { class: "area-district" + (state.area === area ? " active" : ""), "data-area": area, tabindex: "0", role: "button", "aria-label": area + " area dekho" }, cityLayer);
+      svgEl("polygon", { points: pts(corners), fill: tints[i % tints.length], class: "area-district-fill" }, dg);
+      const center = iso(cx0 + gw / 2, cy0 + gh / 2);
+      areaCenters.push(center);
+      const cnt = state.businesses.filter((b) => b.city === city.id && b.area === area).length;
+      const label = svgEl("text", { x: center[0], y: center[1] - 86, "text-anchor": "middle", class: "area-district-label" }, dg);
+      label.textContent = area.toUpperCase();
+      const sub = svgEl("text", { x: center[0], y: center[1] - 62, "text-anchor": "middle", class: "area-district-sub" }, dg);
+      sub.textContent = cnt ? cnt + (cnt === 1 ? " building" : " buildings") : "khaali plots";
+      dg.addEventListener("click", () => selectArea(state.area === area ? null : area));
+      dg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectArea(state.area === area ? null : area); } });
+    });
+    for (let i = 0; i + 1 < areaCenters.length; i++) {
+      const a = areaCenters[i], b = areaCenters[i + 1];
+      svgEl("line", { x1: a[0], y1: a[1] + 26, x2: b[0], y2: b[1] + 26, class: "area-avenue" }, cityLayer);
+    }
+  }
 
   const bizSlots = businessSlotMap(city, list);
   const parkKeys = new Set(["0,0", "11.75,7.05"]);
@@ -1537,6 +1601,7 @@ function renderSuggest() {
   const wrap = $("suggestList");
   if (!wrap) return;
   wrap.textContent = "";
+  if (!state.businesses.length) wrap.appendChild(el("p", "sub", "Abhi koi business list nahi hua. Pehli building tumhari ho sakti hai — map par khaali plot lo."));
   state.businesses.slice().sort((a, b) => (b.followers || 0) - (a.followers || 0)).slice(0, 5).forEach((b) => {
     const row = el("div", "suggest-item");
     row.append(avatarFor(b.name, b.dp));
@@ -1793,14 +1858,14 @@ function selectCity(id, area) {
   setExplore(false);
   const mine = state.session ? state.businesses.find((b) => b.city === id && b.ownerEmail === state.session.email) : null;
   const first = mine || state.businesses.find((b) => b.city === id);
-  if (first && !area) { state.selected = first.id; renderProfile(); focusBusiness(first, 1.9); }
-  else if (area) { resetZoom(); setZoom(1.45, true); }
+  if (first && !area) { state.selected = first.id; renderProfile(); focusBusiness(first, 2.25); }
+  else if (area) { resetZoom(); setZoom(1.6, true); }
   else resetZoom();
 }
 function selectArea(area) {
   state.area = area;
   renderAll();
-  if (area) setZoom(1.45, true); else resetZoom();
+  if (area) setZoom(1.6, true); else resetZoom();
 }
 function goCountry() {
   state.city = null; state.area = null; state.selected = null;
@@ -1811,7 +1876,7 @@ function goCountry() {
 function selectBusiness(id, focus) {
   state.selected = id;
   renderProfile();
-  if (focus) focusBusiness(businessById(id), Math.max(state.zoom, 1.65));
+  if (focus) focusBusiness(businessById(id), Math.max(state.zoom, 2.1));
 }
 
 function fillSelect(select, values) {
@@ -2207,8 +2272,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-$("zoomInBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom * 1.35, true, st.clientWidth / 2, st.clientHeight / 2); });
-$("zoomOutBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom / 1.35, true, st.clientWidth / 2, st.clientHeight / 2); });
+$("zoomInBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom * 1.22, true, st.clientWidth / 2, st.clientHeight / 2); });
+$("zoomOutBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom / 1.22, true, st.clientWidth / 2, st.clientHeight / 2); });
 $("zoomResetBtn").addEventListener("click", resetZoom);
 
 (function wireStageGestures() {
@@ -2219,7 +2284,7 @@ $("zoomResetBtn").addEventListener("click", resetZoom);
   stage.addEventListener("wheel", (e) => {
     e.preventDefault();
     const r = stage.getBoundingClientRect();
-    setZoom(state.zoom * (e.deltaY < 0 ? 1.13 : 1 / 1.13), true, e.clientX - r.left, e.clientY - r.top);
+    setZoom(state.zoom * (e.deltaY < 0 ? 1.09 : 1 / 1.09), true, e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
   stage.addEventListener("pointerdown", (e) => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2288,7 +2353,13 @@ $("businessForm").addEventListener("submit", async (e) => {
     return;
   }
   err.textContent = "";
+  const regCity = cityById(f.city.value);
+  const areaIdx = regCity ? Math.max(0, regCity.areas.indexOf(f.area.value)) : 0;
+  const plotParts = state.pendingPlot ? state.pendingPlot.split(",").map(Number) : [5.875, 3.525];
+  const regLat = regCity && typeof regCity.lat === "number" ? +(regCity.lat + Math.cos(areaIdx * 1.047) * 0.018 + (3.525 - plotParts[1]) * 0.0016).toFixed(6) : undefined;
+  const regLng = regCity && typeof regCity.lng === "number" ? +(regCity.lng + Math.sin(areaIdx * 1.047) * 0.018 + (plotParts[0] - 5.875) * 0.0016).toFixed(6) : undefined;
   const b = await Api.createBusiness({
+    lat: regLat, lng: regLng,
     name, country: state.country, city: f.city.value, area: f.area.value, category: resolveCategory(f, err), username: state.session ? state.session.username : undefined, dp: state.session ? state.session.dp : undefined,
     website, whatsapp, phone: f.phone.value.trim(),
     showWebsite: f.showWebsite.checked, showWhatsapp: f.showWhatsapp.checked, showPhone: f.showPhone.checked,

@@ -6,16 +6,16 @@ const COUNTRIES = [
   { id:"usa", name:"USA", active:false }
 ];
 const CITIES = [
-  { country:"pakistan", id:"karachi", name:"Karachi", x:157, y:406, color:"#26282a", areas:["Clifton","Gulshan-e-Iqbal","North Nazimabad","Saddar","DHA","Korangi"], dy:4 },
-  { country:"pakistan", id:"lahore", name:"Lahore", x:320, y:235, color:"#2e3033", areas:["Gulberg","DHA","Johar Town","Model Town","Walled City","Bahria Town"], dx:12, anchor:"start", dy:24 },
-  { country:"pakistan", id:"islamabad", name:"Islamabad", x:292, y:179, color:"#232527", areas:["F-7","F-10","G-9","Blue Area","I-8","DHA Phase 2"], dx:12, anchor:"start", dy:-6 },
-  { country:"pakistan", id:"rawalpindi", name:"Rawalpindi", x:291, y:182, color:"#2a2c2e", areas:["Saddar","Bahria Town","Chaklala","Satellite Town","Adiala Road"], dx:-12, anchor:"end", dy:-16 },
-  { country:"pakistan", id:"faisalabad", name:"Faisalabad", x:293, y:237, color:"#26282a", areas:["D Ground","Kohinoor City","Madina Town","Jinnah Colony"], dx:-12, anchor:"end", dy:-4 },
-  { country:"pakistan", id:"multan", name:"Multan", x:257, y:271, color:"#2e3033", areas:["Cantt","Gulgasht","Bosan Road","Shah Rukn-e-Alam"], dy:2 },
-  { country:"pakistan", id:"peshawar", name:"Peshawar", x:259, y:172, color:"#232527", areas:["University Town","Hayatabad","Saddar","Ring Road"], dx:-12, anchor:"end", dy:-10 },
-  { country:"pakistan", id:"quetta", name:"Quetta", x:157, y:270, color:"#2a2c2e", areas:["Cantt","Jinnah Road","Brewery Road","Sariab Road"], dy:2 },
-  { country:"pakistan", id:"sialkot", name:"Sialkot", x:324, y:211, color:"#26282a", areas:["Cantt","Paris Road","Kashmir Road","Daska Road"], dx:12, anchor:"start", dy:-4 },
-  { country:"pakistan", id:"gujranwala", name:"Gujranwala", x:316, y:219, color:"#2e3033", areas:["Satellite Town","GT Road","Model Town","Wapda Town"], dx:-12, anchor:"end", dy:8 }
+  { country:"pakistan", id:"karachi", name:"Karachi", x:157, y:406, lat:24.8608, lng:67.0011, color:"#26282a", areas:["Clifton","Gulshan-e-Iqbal","North Nazimabad","Saddar","DHA","Korangi"], dy:4 },
+  { country:"pakistan", id:"lahore", name:"Lahore", x:320, y:235, lat:31.5204, lng:74.3587, color:"#2e3033", areas:["Gulberg","DHA","Johar Town","Model Town","Walled City","Bahria Town"], dx:12, anchor:"start", dy:24 },
+  { country:"pakistan", id:"islamabad", name:"Islamabad", x:292, y:179, lat:33.7294, lng:73.0931, color:"#232527", areas:["F-7","F-10","G-9","Blue Area","I-8","DHA Phase 2"], dx:12, anchor:"start", dy:-6 },
+  { country:"pakistan", id:"rawalpindi", name:"Rawalpindi", x:291, y:182, lat:33.5651, lng:73.0169, color:"#2a2c2e", areas:["Saddar","Bahria Town","Chaklala","Satellite Town","Adiala Road"], dx:-12, anchor:"end", dy:-16 },
+  { country:"pakistan", id:"faisalabad", name:"Faisalabad", x:293, y:237, dx:-12, anchor:"end", dy:14, lat:31.4504, lng:73.135, color:"#26282a", areas:["D Ground","Kohinoor City","Madina Town","Jinnah Colony"] },
+  { country:"pakistan", id:"multan", name:"Multan", x:257, y:271, lat:30.1575, lng:71.5249, color:"#2e3033", areas:["Cantt","Gulgasht","Bosan Road","Shah Rukn-e-Alam"], dy:2 },
+  { country:"pakistan", id:"peshawar", name:"Peshawar", x:259, y:172, dx:-12, anchor:"end", dy:-8, lat:34.0151, lng:71.5249, color:"#232527", areas:["University Town","Hayatabad","Saddar","Ring Road"] },
+  { country:"pakistan", id:"quetta", name:"Quetta", x:157, y:270, lat:30.1798, lng:66.975, color:"#2a2c2e", areas:["Cantt","Jinnah Road","Brewery Road","Sariab Road"], dy:2 },
+  { country:"pakistan", id:"sialkot", name:"Sialkot", x:324, y:211, lat:32.4945, lng:74.5229, color:"#26282a", areas:["Cantt","Paris Road","Kashmir Road","Daska Road"], dx:12, anchor:"start", dy:-4 },
+  { country:"pakistan", id:"gujranwala", name:"Gujranwala", x:316, y:219, lat:32.1877, lng:74.1945, color:"#2e3033", areas:["Satellite Town","GT Road","Model Town","Wapda Town"], dx:-12, anchor:"end", dy:8 }
 ];
 const BUILDING_STYLES = [
   { id:"shop", name:"Shop", urdu:"Dukaan", desc:"Glass front + awning" },
@@ -35,35 +35,15 @@ const BADGES = {
   first10: { id:"first10", label:"First 10", icon:"◆", title:"Pehle 10 users mein se ek — early member" },
   website: { id:"website", label:"Website", icon:"🌐", title:"Is business ki apni website hai" }
 };
-const seedBusinesses = [
-  { country:"pakistan", id:"b0", name:"Kluzar HQ", username:"zain", dp:"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316a34a'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E", ownerName:"Zain", ownerEmail:"zain@kluzar.com", userNumber:1, badges:["founder"], city:"sialkot", area:"Cantt", category:"Services", website:"https://kluzar.com", whatsapp:"+92 328 5049744", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"office", accent:"#16a34a", height:150, followers:999 },
-  { country:"pakistan", id:"b1", userNumber:2, name:"Ahmed Electronics", username:"ahmedelectronics", displayBadge:"website", city:"sialkot", area:"Paris Road", category:"Electronics", website:"https://example.pk", whatsapp:"+92 300 1234567", phone:"+92 52 1234567", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#d97706", height:150, followers:128 },
-  { country:"pakistan", id:"b2", userNumber:3, name:"Sialkot Sports House", username:"sialkotsportshouse", city:"sialkot", area:"Cantt", category:"Clothing", website:"https://example.pk", whatsapp:"+92 321 7654321", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#2563eb", height:118, followers:86 },
-  { country:"pakistan", id:"b3", userNumber:4, name:"Chai Wala Café", username:"chaiwalacafe", city:"lahore", area:"Gulberg", category:"Restaurant/Food", website:"", whatsapp:"+92 333 1112233", phone:"", showWebsite:false, showWhatsapp:true, showPhone:false, buildingStyle:"restaurant", accent:"#b45309", height:104, followers:214 },
-  { country:"pakistan", id:"b4", userNumber:11, name:"Gulberg Salon Studio", username:"gulbergsalon", city:"lahore", area:"DHA", category:"Salon/Beauty", website:"https://example.pk", whatsapp:"+92 345 9988776", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"salon", accent:"#be5a6b", height:132, followers:167 },
-  { country:"pakistan", id:"b5", userNumber:5, name:"Karachi Biryani Point", username:"karachibiryani", city:"karachi", area:"Saddar", category:"Restaurant/Food", website:"https://example.pk", whatsapp:"+92 300 5556677", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"restaurant", accent:"#c2410c", height:96, followers:342 },
-  { country:"pakistan", id:"b6", userNumber:12, name:"Clifton Dental Clinic", username:"cliftondental", city:"karachi", area:"Clifton", category:"Clinic/Health", website:"https://example.pk", whatsapp:"+92 312 4445566", phone:"+92 21 1234567", showWebsite:true, showWhatsapp:true, showPhone:true, buildingStyle:"clinic", accent:"#0f766e", height:142, followers:98 },
-  { country:"pakistan", id:"b7", userNumber:13, name:"F-7 Book Store", username:"f7bookstore", city:"islamabad", area:"F-7", category:"Education", website:"", whatsapp:"+92 334 7778899", phone:"", showWebsite:false, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#475569", height:88, followers:57 },
-  { country:"pakistan", id:"b8", userNumber:6, name:"Multan Mango Traders", username:"multanmango", city:"multan", area:"Cantt", category:"Grocery", website:"https://example.pk", whatsapp:"+92 300 9990011", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"warehouse", accent:"#78716c", height:110, followers:73 }
-];
-const seedPosts = [
-  { country:"pakistan", id:"p0", businessId:"b0", city:"sialkot", area:"Cantt", category:"Services", business:"Kluzar HQ", title:"Business Map khul gaya hai", body:"Apna sheher chuno, khaali plot lo, apni building khari karo. Pehle 10 users ko First 10 badge milega.", when:"abhi", likes:256, shares:41, image:true, comments:[{id:"c01", name:"Zain", username:"zain", userNumber:1, text:"Sawal ho to yahin pooch lo, main khud jawab dunga. @ahmedelectronics tum bhi apni building dikhao!", when:"abhi", mins:4, likes:38, pinned:true, badges:["founder","first10"], replies:[{id:"c01r1", name:"Bilal S.", username:"bilalsialkot", userNumber:8, text:"Zain bhai, Sialkot mein plot mil gaya, shukriya!", when:"abhi", mins:2, likes:5, badges:["first10"]}]}] },
-  { country:"pakistan", id:"p1", businessId:"b1", city:"sialkot", area:"Paris Road", category:"Electronics", business:"Ahmed Electronics", title:"LED TV par Eid offer — 15% off", body:"Paris Road wali branch par is haftay saaray LED models par discount. WhatsApp par order karo, ghar delivery free.", when:"2 ghantay pehle", likes:48, shares:9, image:true, comments:[{id:"c11", name:"Bilal S.", username:"bilalsialkot", userNumber:8, text:"55 inch wala available hai?", when:"1 ghanta pehle", mins:62, likes:3, replies:[{id:"c11r1", name:"Ahmed Electronics", username:"ahmedelectronics", userNumber:2, badges:["first10","website"], text:"@bilalsialkot ji bhai, stock mein hai. WhatsApp kar dein.", when:"45 min pehle", mins:45, likes:7}]},{id:"c12", name:"Zain", username:"zain", userNumber:1, badges:["founder","first10"], text:"Board bohat saaf lag raha hai, mashallah.", when:"30 min pehle", mins:30, likes:12, pinned:true}] },
-  { country:"pakistan", id:"p2", businessId:"b3", city:"lahore", area:"Gulberg", category:"Restaurant/Food", business:"Chai Wala Café", title:"Subah ka nashta ab Gulberg mein", body:"Halwa puri aur doodh patti, roz subah 7 se 12. Doston ko tag karo.", when:"5 ghantay pehle", likes:132, shares:21, image:true, comments:[{id:"c21", name:"Fatima K.", username:"fatimalahore", userNumber:9, text:"Kal subah aa rahi hoon doston ke saath! @chaiwalacafe table book kar dein?", when:"3 ghantay pehle", mins:180, likes:14, badges:["first10"], replies:[{id:"c21r1", name:"Chai Wala Café", username:"chaiwalacafe", userNumber:4, text:"@fatimalahore zaroor, khirki wali table aap ki!", when:"2 ghantay pehle", mins:125, likes:9}]}] },
-  { country:"pakistan", id:"p3", businessId:"b5", city:"karachi", area:"Saddar", category:"Restaurant/Food", business:"Karachi Biryani Point", title:"Friday special degh order open", body:"Office lunch ke liye degh booking shuru. Pehle 10 orders par raita free.", when:"kal", likes:210, shares:44, image:false, comments:[{id:"c31", name:"Usman R.", username:"usmankarachi", userNumber:15, text:"Hamari office ki har Friday yahin se aati hai, best hai.", when:"kal", mins:1500, likes:22}] },
-  { country:"pakistan", id:"p4", businessId:"b7", city:"islamabad", area:"F-7", category:"Education", business:"F-7 Book Store", title:"Nayi Urdu adab ki kitabein aa gayi", body:"Is haftay nayi collection shelf par hai. Students ke liye 10% riayat.", when:"kal", likes:67, shares:12, image:false, comments:[] },
-  { country:"pakistan", id:"p5", businessId:"b4", city:"lahore", area:"DHA", category:"Salon/Beauty", business:"Gulberg Salon Studio", title:"Bridal season booking open hai", body:"December ki dates jaldi bhar rahi hain. Trial makeup bilkul free, pehle aa kar dekh lo.", when:"2 din pehle", likes:94, shares:18, image:true, comments:[{id:"c51", name:"Ayesha M.", username:"ayeshadha", userNumber:16, text:"Meri behan ki booking confirm ho gayi, shukriya!", when:"2 din pehle", mins:2900, likes:11}] },
-  { country:"pakistan", id:"p6", businessId:"b2", city:"sialkot", area:"Cantt", category:"Clothing", business:"Sialkot Sports House", title:"Football season — team kits tayyar", body:"Apni mohalla team ke liye custom kit banwao, naam aur number ke saath. 10 kits par 1 free.", when:"2 din pehle", likes:58, shares:7, image:false, comments:[] },
-  { country:"pakistan", id:"p7", businessId:"b6", city:"karachi", area:"Clifton", category:"Clinic/Health", business:"Clifton Dental Clinic", title:"Muft dental checkup camp — Sunday", body:"Is Sunday subah 10 se 2 tak muft checkup. Appointment WhatsApp par le lo, line se bacho.", when:"3 din pehle", likes:176, shares:63, image:false, comments:[{id:"c71", name:"Hassan A.", username:"hassanclifton", userNumber:17, text:"Bohat achi khidmat hai, Allah ajar de.", when:"3 din pehle", mins:4300, likes:19}] },
-  { country:"pakistan", id:"p8", businessId:"b8", city:"multan", area:"Cantt", category:"Grocery", business:"Multan Mango Traders", title:"Chaunsa ki pehli khep aa gayi", body:"Multan ke mashhoor chaunsa aam, peti ghar tak. Bahir mulk bhejna ho to packing bhi ho jayegi.", when:"4 din pehle", likes:143, shares:29, image:true, comments:[] }
-];
+const seedBusinesses = []; // No demo buildings — Zain (Kluzar admin/founder) will add the first building himself.
+const seedPosts = []; // No demo posts — feed starts empty with a friendly empty state.
 
 const Api = (() => {
   let businesses = seedBusinesses.map((b) => Object.assign({}, b));
   let posts = seedPosts.map((p) => Object.assign({}, p, { comments: (p.comments || []).map((c) => Object.assign({}, c, { replies: (c.replies || []).map((r) => Object.assign({}, r)) })) }));
   const liked = new Set();
   const likedComments = new Set();
-  const following = new Set(["b3"]);
+  const following = new Set();
   const delay = (v) => new Promise((r) => setTimeout(() => r(v), 60));
   const RESERVED_USERNAMES = new Set(["admin","kluzar","founder","support","help","official","business","map","pakistan","moderator","system","root","api","login","signup","guest","demo","info","contact","kluzarhq","kluzarofficial"]);
   const normalizeUsername = (u) => String(u || "").trim().toLowerCase().replace(/^@+/, "");
@@ -93,6 +73,15 @@ const Api = (() => {
     listPosts: () => delay(posts.slice()),
     createBusiness: (data) => {
       const b = Object.assign({ country:"pakistan", id:"b" + Date.now(), height: 110, followers: 0, buildingStyle:"shop", accent:"#d97706" }, data);
+      if (typeof b.lat !== "number" || typeof b.lng !== "number") {
+        const c = CITIES.find((x) => x.id === b.city);
+        if (c && typeof c.lat === "number") {
+          const ai = Math.max(0, c.areas.indexOf(b.area));
+          const ang = ai * 1.047, r = 0.018 + ai * 0.004;
+          b.lat = +(c.lat + Math.cos(ang) * r).toFixed(6);
+          b.lng = +(c.lng + Math.sin(ang) * r).toFixed(6);
+        }
+      }
       businesses = [b].concat(businesses);
       return delay(b);
     },
