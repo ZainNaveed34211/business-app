@@ -1,4 +1,4 @@
-const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: "night", orbit: 0, boardLogo: null };
+const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null };
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const cityById = (id) => state.cities.find((c) => c.id === id);
@@ -100,7 +100,7 @@ function renderCategories() {
   });
 }
 
-const PK_PATH = "M202 28 L238 52 L262 44 L292 78 L318 92 L330 128 L352 168 L338 214 L356 258 L330 302 L338 352 L306 402 L262 448 L214 478 L168 470 L132 492 L96 470 L66 478 L48 438 L70 402 L44 366 L58 318 L34 282 L52 238 L38 196 L66 158 L58 116 L92 92 L118 58 L156 66 L178 40 Z";
+const PK_PATH = "M356.3 109.3 L357.0 114.8 L354.5 117.8 L355.0 119.9 L358.7 121.3 L360.4 125.7 L369.0 123.3 L369.4 127.1 L374.0 129.8 L380.0 143.5 L379.2 146.7 L373.5 148.5 L373.2 151.0 L370.9 153.0 L366.4 152.4 L360.1 155.0 L357.2 154.6 L351.7 159.1 L342.2 157.7 L339.2 155.5 L334.9 155.8 L318.6 152.3 L310.5 155.5 L310.6 157.5 L307.4 161.8 L312.1 166.4 L309.9 169.1 L310.4 171.3 L317.3 171.7 L318.3 173.0 L311.5 178.8 L311.7 181.0 L315.8 185.0 L314.4 189.2 L312.1 191.2 L312.3 193.1 L315.7 196.6 L319.2 197.8 L320.0 203.6 L325.0 204.0 L327.5 202.0 L326.3 208.2 L327.6 211.2 L335.0 211.3 L342.5 216.6 L341.0 219.5 L330.7 222.6 L324.3 228.2 L323.1 230.7 L326.0 237.2 L323.5 244.5 L326.9 246.8 L321.2 251.7 L319.4 251.7 L313.5 261.0 L309.0 265.0 L311.0 269.8 L306.5 273.4 L298.3 276.5 L295.2 286.5 L288.5 299.0 L275.7 306.2 L271.2 316.8 L265.8 322.4 L265.0 326.9 L250.6 329.9 L241.9 333.6 L239.2 332.6 L235.3 325.5 L231.0 325.6 L225.7 330.7 L223.3 336.9 L213.1 348.3 L211.5 356.5 L212.4 358.4 L219.3 362.3 L224.6 362.1 L226.9 363.6 L226.7 371.6 L224.8 377.7 L228.9 384.7 L237.9 385.6 L237.9 392.7 L242.3 398.7 L247.0 411.0 L244.6 413.5 L245.1 416.6 L247.2 418.2 L240.2 422.6 L236.4 421.9 L236.2 418.3 L235.0 417.6 L225.8 420.7 L222.8 424.3 L217.1 424.2 L213.7 421.4 L200.4 421.9 L199.1 420.3 L197.6 422.5 L195.6 420.0 L195.1 429.4 L186.3 429.4 L183.0 432.6 L182.5 431.0 L182.3 436.4 L180.4 435.6 L181.2 433.3 L179.3 430.1 L180.2 432.9 L179.3 434.5 L175.8 430.8 L175.2 433.4 L170.9 433.6 L171.2 430.2 L170.4 432.4 L167.4 431.3 L168.8 430.1 L166.8 428.8 L168.6 426.7 L164.6 426.7 L163.4 423.7 L163.1 420.1 L164.8 419.7 L162.8 419.1 L160.8 413.4 L162.4 413.4 L160.1 412.2 L162.4 409.3 L156.0 406.9 L149.1 407.0 L150.9 398.2 L146.7 393.5 L147.7 392.6 L146.3 389.6 L142.9 386.8 L139.1 387.7 L136.6 390.7 L142.0 388.7 L145.5 390.5 L145.6 392.6 L140.1 390.7 L126.8 394.0 L121.1 392.8 L117.5 393.4 L115.8 395.3 L106.6 394.6 L105.0 396.3 L105.9 398.3 L104.7 398.6 L102.7 395.9 L99.9 396.9 L92.2 394.3 L92.0 391.9 L93.6 391.4 L91.1 391.3 L89.6 392.3 L91.2 392.2 L91.4 394.0 L80.6 393.5 L78.3 395.5 L79.0 397.9 L71.1 396.2 L68.5 397.2 L57.4 396.1 L53.3 398.9 L54.1 400.6 L51.4 400.3 L52.3 398.1 L48.9 397.3 L47.0 398.7 L47.8 400.1 L43.0 400.2 L42.3 401.9 L39.7 402.3 L40.9 398.0 L36.5 397.7 L38.1 383.1 L40.2 381.8 L42.0 371.4 L48.4 367.6 L51.6 368.0 L52.2 364.4 L55.0 362.8 L62.4 360.7 L71.0 361.2 L72.1 355.5 L73.7 354.9 L73.0 349.9 L75.0 348.6 L71.8 344.9 L65.5 346.1 L62.2 344.7 L63.8 338.9 L62.0 326.0 L62.6 319.6 L58.5 320.0 L53.7 315.2 L43.3 312.0 L36.0 303.6 L30.9 293.2 L31.0 290.7 L20.0 278.2 L56.3 289.8 L80.5 287.5 L92.0 290.3 L93.9 287.8 L100.7 285.6 L113.1 286.4 L138.9 278.8 L142.1 275.7 L139.4 273.1 L141.3 268.3 L140.5 259.2 L142.7 250.9 L146.8 249.5 L150.0 243.9 L155.5 240.9 L157.1 241.0 L157.5 242.9 L164.4 243.6 L173.7 240.4 L173.9 238.8 L170.3 238.4 L169.4 235.4 L172.2 235.6 L178.2 232.6 L182.0 227.8 L190.0 230.3 L191.0 229.4 L188.3 228.9 L190.2 227.9 L194.0 229.1 L196.8 233.5 L202.1 231.7 L207.8 224.9 L206.4 211.4 L210.6 206.5 L209.5 203.5 L211.8 201.3 L212.0 196.9 L223.3 194.4 L229.9 189.5 L226.8 184.7 L227.3 181.4 L226.0 179.3 L222.5 178.3 L220.0 173.9 L220.6 171.6 L223.5 170.9 L235.0 173.6 L242.6 172.9 L247.0 170.6 L248.3 162.8 L244.7 158.3 L247.1 157.7 L247.4 154.7 L252.0 149.5 L256.0 147.6 L259.8 141.5 L257.4 138.6 L259.4 135.3 L258.6 131.9 L256.4 130.3 L257.2 128.8 L255.9 126.0 L249.3 119.5 L258.0 112.3 L259.2 108.9 L263.0 110.5 L262.8 108.4 L271.6 103.9 L271.6 102.4 L280.4 99.6 L304.3 97.7 L313.0 99.8 L315.1 97.6 L321.9 95.0 L324.2 96.0 L324.3 94.5 L327.0 93.6 L330.6 95.2 L331.6 97.4 L332.8 95.8 L336.7 95.2 L342.3 97.2 L344.1 102.1 L347.2 101.0 L350.7 102.1 L356.3 109.3 Z"; // Natural Earth boundary, simplified
 
 function zoomLevelName() {
   if (!state.city) return "Country";
@@ -115,27 +115,54 @@ function applyZoom() {
   const lvl = $("zoomLevel");
   if (lvl) lvl.textContent = Math.round(state.zoom * 100) + "%";
   const st = $("stage");
+  if (st) st.style.setProperty("--mz", String(Math.min(1.6, 0.75 + state.zoom * 0.35)));
   if (st) { st.classList.toggle("zoomed", state.zoom > 1); st.classList.toggle("detail", state.zoom >= 1.45); }
 }
 function clampPan() {
   const st = $("stage"); if (!st) return;
   const w = st.clientWidth, h = st.clientHeight;
-  const minX = w - w * state.zoom - 80, maxX = 80;
-  const minY = h - h * state.zoom - 80, maxY = 80;
-  state.panX = Math.max(Math.min(minX, maxX), Math.min(Math.max(minX, maxX), state.panX));
-  state.panY = Math.max(Math.min(minY, maxY), Math.min(Math.max(minY, maxY), state.panY));
+  const minX = w - w * state.zoom, minY = h - h * state.zoom;
+  state.panX = state.zoom <= 1 ? minX / 2 : Math.max(minX, Math.min(0, state.panX));
+  state.panY = state.zoom <= 1 ? minY / 2 : Math.max(minY, Math.min(0, state.panY));
+}
+function fitViewBox(cx, cy, h, minW) {
+  const st = $("stage");
+  const aspect = st && st.clientHeight ? st.clientWidth / st.clientHeight : 16 / 9;
+  let w = h * aspect;
+  if (minW && w < minW) { w = minW; h = w / aspect; }
+  return (cx - w / 2).toFixed(1) + " " + (cy - h / 2).toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1);
 }
 function setZoom(z, keepPan, cx, cy) {
   const st = $("stage");
   const old = state.zoom;
-  state.zoom = Math.max(0.5, Math.min(3.5, Math.round(z * 100) / 100));
+  state.zoom = Math.max(1, Math.min(3.5, Math.round(z * 100) / 100));
   if (st && cx != null && cy != null && old !== state.zoom) {
     state.panX = cx - (cx - state.panX) * (state.zoom / old);
     state.panY = cy - (cy - state.panY) * (state.zoom / old);
   } else if (!keepPan) { state.panX = 0; state.panY = 0; }
   clampPan();
   applyZoom();
-  if (state.city && state.zoom < 0.72) goCountry();
+  if (!state.city && state.zoom >= 2.55 && !state.__zoomingCity) {
+    state.__zoomingCity = true;
+    let target = null, best = 1e9;
+    const svg = window.__pkSvg, st2 = $("stage");
+    if (svg && st2 && cx != null) {
+      const r = st2.getBoundingClientRect();
+      try { const pt = new DOMPoint(r.left + cx, r.top + cy).matrixTransform(svg.getScreenCTM().inverse());
+        state.cities.forEach((c) => { const d = (c.x-pt.x)**2 + (c.y-pt.y)**2; if (d < best) { best = d; target = c; } });
+      } catch (e) {}
+    }
+    if (!target) target = state.cities[0];
+    setTimeout(() => { selectCity(target.id); setZoom(1.5, true, st2 ? st2.clientWidth/2 : null, st2 ? st2.clientHeight/2 : null); state.__zoomingCity = false; }, 60);
+  }
+  if (state.city && z < 0.98) { goCountry(); setZoom(2.3, true); animateZoomTo(1); }
+}
+function animateZoomTo(target) {
+  const from = state.zoom, t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 450); const e = 1 - Math.pow(1 - k, 3);
+    state.zoom = from + (target - from) * e; clampPan(); applyZoom();
+    if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 function resetZoom() {
   const st = $("stage");
@@ -158,16 +185,18 @@ function focusWorldPoint(wx, wy, vbW, vbH, zoom) {
 function stageViewport() {
   const stage = $("stage"); stage.textContent = "";
   const vp = el("div", "zoom-viewport");
+  const tilt = el("div", "tilt-wrap" + (state.city ? " tilt-city" : " tilt-country"));
+  vp.appendChild(tilt);
   stage.appendChild(vp);
   requestAnimationFrame(applyZoom);
-  return vp;
+  return tilt;
 }
 
 function renderMap() {
   const stage = stageViewport();
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("viewBox", "-260 -40 920 620"); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.setAttribute("viewBox", fitViewBox(205, 262, 545, 460)); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
   svg.setAttribute("class", "map-svg");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Stylised map of Pakistan with city markers");
@@ -175,15 +204,42 @@ function renderMap() {
   const defs = document.createElementNS(svgNS, "defs");
   const grad = document.createElementNS(svgNS, "linearGradient");
   grad.setAttribute("id", "pkGrad"); grad.setAttribute("x1", "0"); grad.setAttribute("y1", "0"); grad.setAttribute("x2", "0"); grad.setAttribute("y2", "1");
-  [["0%", "#2a2d2f"], ["55%", "#1e2022"], ["100%", "#16181a"]].forEach(([o, c]) => {
+  state.mode === "day" ? [["0%", "#3f6212"], ["55%", "#365314"], ["100%", "#1a2e05"]] : [["0%", "#2c4a34"], ["55%", "#1e3325"], ["100%", "#14231a"]].forEach(([o, c]) => {
     const s = document.createElementNS(svgNS, "stop"); s.setAttribute("offset", o); s.setAttribute("stop-color", c); grad.appendChild(s);
   });
   defs.appendChild(grad); svg.appendChild(defs);
 
+  const terrain = document.createElementNS(svgNS, "rect");
+  terrain.setAttribute("x", "-900"); terrain.setAttribute("y", "-500");
+  terrain.setAttribute("width", "2200"); terrain.setAttribute("height", "1600");
+  terrain.setAttribute("fill", state.mode === "day" ? "#c9c6b8" : "#101214");
+  svg.appendChild(terrain);
+  for (let i = 0; i < 260; i++) {
+    const d = document.createElementNS(svgNS, "circle");
+    d.setAttribute("cx", String(-700 + ((i * 173) % 1800)));
+    d.setAttribute("cy", String(-380 + ((i * 211) % 1280)));
+    d.setAttribute("r", "1.6");
+    d.setAttribute("fill", state.mode === "day" ? "rgba(60,60,50,.18)" : "rgba(255,255,255,.10)");
+    svg.appendChild(d);
+  }
+  for (let i = 14; i >= 1; i--) {
+    const side = document.createElementNS(svgNS, "path");
+    side.setAttribute("d", PK_PATH);
+    side.setAttribute("transform", "translate(0 " + i * 2.2 + ")");
+    side.setAttribute("fill", i > 4 ? "#0c2e1a" : "#14532d");
+    side.setAttribute("stroke", "none");
+    svg.appendChild(side);
+  }
+  const shadow = document.createElementNS(svgNS, "path");
+  shadow.setAttribute("d", PK_PATH);
+  shadow.setAttribute("transform", "translate(16 44)");
+  shadow.setAttribute("fill", "rgba(0,0,0,.38)");
+  svg.insertBefore(shadow, terrain.nextSibling);
+
   const land = document.createElementNS(svgNS, "path");
   land.setAttribute("d", PK_PATH);
   land.setAttribute("fill", "url(#pkGrad)");
-  land.setAttribute("stroke", "rgba(255,255,255,.30)");
+  land.setAttribute("stroke", "rgba(74,222,128,.75)");
   land.setAttribute("stroke-width", "1.6");
   land.setAttribute("stroke-linejoin", "round");
   svg.appendChild(land);
@@ -197,6 +253,27 @@ function renderMap() {
     svg.appendChild(d);
   }
 
+
+  const clip = document.createElementNS(svgNS, "clipPath"); clip.setAttribute("id", "pkClip");
+  const clipPath = document.createElementNS(svgNS, "path"); clipPath.setAttribute("d", PK_PATH); clip.appendChild(clipPath); defs.appendChild(clip);
+  const shade = document.createElementNS(svgNS, "g"); shade.setAttribute("clip-path", "url(#pkClip)");
+  [[120,300,150,"rgba(217,180,120,.13)"],[300,210,110,"rgba(74,222,128,.10)"],[290,150,90,"rgba(255,255,255,.10)"],[190,390,100,"rgba(217,180,120,.10)"]].forEach(([x,y,r,c])=>{const e=document.createElementNS(svgNS,"ellipse");e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",r);e.setAttribute("ry",r*.62);e.setAttribute("fill",c);shade.appendChild(e);});
+  svg.appendChild(shade);
+  const towns = [["Hyderabad",187,393],["Sukkur",198,333],["Bahawalpur",261,290],["Sargodha",283,221],["Abbottabad",295,168],["Gilgit",319,123],["Gwadar",53,400],["Dera Ghazi Khan",243,228,1]];
+  towns.forEach(([name,x,y,hide])=>{const g=document.createElementNS(svgNS,"g");g.setAttribute("class","town-marker");const c=document.createElementNS(svgNS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","3");c.setAttribute("class","town-core");const t=document.createElementNS(svgNS,"text");t.setAttribute("x",x+7);t.setAttribute("y",y+3);t.setAttribute("class","town-label");t.textContent=hide?"":name;g.append(c,t);svg.appendChild(g);});
+  const roadPairs = [["karachi","multan"],["multan","lahore"],["lahore","gujranwala"],["gujranwala","sialkot"],["gujranwala","islamabad"],["islamabad","rawalpindi"],["islamabad","peshawar"],["lahore","faisalabad"],["faisalabad","multan"],["quetta","multan"],["quetta","karachi"],["peshawar","islamabad"],["karachi","multan"],["quetta","sukkur"]];
+  roadPairs.forEach(([a, b]) => {
+    const ca = state.cities.find((c) => c.id === a), cb = state.cities.find((c) => c.id === b);
+    if (!ca || !cb) return;
+    const ln = document.createElementNS(svgNS, "line");
+    ln.setAttribute("x1", ca.x); ln.setAttribute("y1", ca.y);
+    ln.setAttribute("x2", cb.x); ln.setAttribute("y2", cb.y);
+    ln.setAttribute("stroke", "rgba(253,230,138,.4)");
+    ln.setAttribute("stroke-width", "1.6");
+    ln.setAttribute("stroke-dasharray", "5 5");
+    ln.setAttribute("stroke-linecap", "round");
+    svg.appendChild(ln);
+  });
   state.cities.forEach((c) => {
     const g = document.createElementNS(svgNS, "g");
     g.setAttribute("class", "city-marker");
@@ -211,10 +288,10 @@ function renderMap() {
     core.setAttribute("cx", c.x); core.setAttribute("cy", c.y); core.setAttribute("r", "6");
     core.setAttribute("class", "core");
     const label = document.createElementNS(svgNS, "text");
-    label.setAttribute("x", String(c.x + (c.dx || 12))); label.setAttribute("text-anchor", c.anchor || "start"); label.setAttribute("y", String(c.y + 1));
+    label.setAttribute("x", String(c.x + (c.dx || 12))); label.setAttribute("text-anchor", c.anchor || "start"); label.setAttribute("y", String(c.y + 1 + (c.dy || 0)));
     label.textContent = c.name;
     const count = document.createElementNS(svgNS, "text");
-    count.setAttribute("x", String(c.x + (c.dx || 12))); count.setAttribute("text-anchor", c.anchor || "start"); count.setAttribute("y", String(c.y + 15));
+    count.setAttribute("x", String(c.x + (c.dx || 12))); count.setAttribute("text-anchor", c.anchor || "start"); count.setAttribute("y", String(c.y + 15 + (c.dy || 0)));
     count.setAttribute("class", "count");
     count.textContent = countFor(c.id) + " buildings";
     g.append(halo, core, label, count);
@@ -222,6 +299,7 @@ function renderMap() {
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCity(c.id); } });
     svg.appendChild(g);
   });
+  window.__pkSvg = svg;
   stage.appendChild(svg);
 }
 
@@ -597,13 +675,13 @@ function renderCityScene() {
     scene.appendChild(empty);
   }
 
-  const svg = svgEl("svg", { viewBox: "-320 -460 2380 1400", class: "iso-svg", role: "img", "aria-label": city.name + " full virtual city map", preserveAspectRatio: "xMidYMid slice" });
+  const svg = svgEl("svg", { viewBox: fitViewBox(870, 330, 1180), class: "iso-svg", role: "img", "aria-label": city.name + " full virtual city map", preserveAspectRatio: "xMidYMid slice" });
   const defs = svgEl("defs", null, svg);
   const sky = svgEl("linearGradient", { id: "skyGrad", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-  (state.mode === "day" ? [["0%", "#38bdf8"], ["45%", "#7dd3fc"], ["78%", "#bae6fd"], ["100%", "#fef9c3"]] : [["0%", "#11151b"], ["55%", "#0d1013"], ["100%", "#0a0b0b"]]).forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, sky));
+  (state.mode === "day" ? [["0%", "#7dd3fc"], ["20%", "#bae6fd"], ["27%", "#e8e6da"], ["34%", "#d6d3c8"], ["100%", "#c9c6b8"]] : [["0%", "#11151b"], ["22%", "#101216"], ["30%", "#141619"], ["100%", "#121416"]]).forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, sky));
   const glow = svgEl("radialGradient", { id: "lampGlow" }, defs);
   [["0%", "rgba(253,230,138,.55)"], ["100%", "rgba(253,230,138,0)"]].forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, glow));
-  svgEl("rect", { x: -700, y: -700, width: 3200, height: 2200, fill: "url(#skyGrad)", class: "sky-rect" }, svg);
+  svgEl("rect", { x: -2400, y: -1600, width: 6600, height: 4200, fill: "url(#skyGrad)", class: "sky-rect" }, svg);
 
   const randSky = rng(hashSeed(city.id + "sky"));
   const skyLayer = svgEl("g", { class: "layer-sky" }, svg);
@@ -646,16 +724,21 @@ function renderCityScene() {
   }
 
   const cityLayer = svgEl("g", { class: "layer-city" }, svg);
+  const outer = [iso(-26, -22), iso(38, -22), iso(38, 30), iso(-26, 30)];
+  svgEl("polygon", { points: pts(outer), fill: state.mode === "day" ? "#c9c6b8" : "#141619" }, cityLayer);
+  const slab = [iso(-2.1, 9.15), iso(13.85, 9.15), iso(13.85, 9.15), iso(-2.1, 9.15)];
   const ground = [iso(-2.1, -2.1), iso(13.85, -2.1), iso(13.85, 9.15), iso(-2.1, 9.15)];
+  svgEl("polygon", { points: pts([ground[3], ground[2], [ground[2][0], ground[2][1] + 26], [ground[3][0], ground[3][1] + 26]]), fill: state.mode === "day" ? "#a8a499" : "#0b0c0d" }, cityLayer);
+  svgEl("polygon", { points: pts([ground[1], ground[2], [ground[2][0], ground[2][1] + 26], [ground[1][0], ground[1][1] + 26]]), fill: state.mode === "day" ? "#b8b4a8" : "#101214" }, cityLayer);
   svgEl("polygon", { points: pts(ground), fill: state.mode === "day" ? "#d6d3c8" : "#191c1e", stroke: "rgba(255,255,255,.14)", "stroke-width": 1.4 }, cityLayer);
 
   function roadStrip(g1, g2, vertical) {
     const c = vertical
-      ? [iso(g1, -2.1), iso(g2, -2.1), iso(g2, 9.15), iso(g1, 9.15)]
-      : [iso(-2.1, g1), iso(13.85, g1), iso(13.85, g2), iso(-2.1, g2)];
+      ? [iso(g1, -14), iso(g2, -14), iso(g2, 20), iso(g1, 20)]
+      : [iso(-14, g1), iso(26, g1), iso(26, g2), iso(-14, g2)];
     svgEl("polygon", { points: pts(c), fill: state.mode === "day" ? "#9ca3af" : "#0e1012", stroke: "rgba(255,255,255,.08)", "stroke-width": .9 }, cityLayer);
     const mid = (g1 + g2) / 2;
-    const from = -1.8, to = vertical ? 8.85 : 13.55;
+    const from = -13.8, to = vertical ? 19.8 : 25.8;
     for (let t = from; t < to; t += .66) {
       const p1 = vertical ? iso(mid, t) : iso(t, mid);
       const p2 = vertical ? iso(mid, t + .32) : iso(t + .32, mid);
@@ -663,8 +746,8 @@ function renderCityScene() {
     }
     [-1, 1].forEach((side) => {
       const e = mid + side * ((g2 - g1) / 2 - .05);
-      const p1 = vertical ? iso(e, -2.1) : iso(-2.1, e);
-      const p2 = vertical ? iso(e, 9.15) : iso(13.85, e);
+      const p1 = vertical ? iso(e, -14) : iso(-14, e);
+      const p2 = vertical ? iso(e, 20) : iso(26, e);
       svgEl("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: "rgba(255,255,255,.20)", "stroke-width": 1.6 }, cityLayer);
     });
   }
@@ -965,7 +1048,7 @@ function postCard(p) {
   const caption = el("p", "post-caption");
   caption.append(el("strong", null, p.business + "  "), document.createTextNode(p.title + (p.body ? " — " + p.body : "")));
   card.appendChild(caption);
-  const nComments = (p.comments || []).length;
+  const nComments = countComments(p);
   const viewBtn = el("button", "view-comments", nComments ? "Saaray " + nComments + " comments dekho" : "Comment karo…");
   viewBtn.type = "button";
   card.appendChild(viewBtn);
@@ -983,11 +1066,7 @@ function postCard(p) {
     likeBtn.querySelector(".heart").textContent = res.liked ? "♥" : "♡";
     likesLine.textContent = res.likes + " likes";
   });
-  const toggleComments = () => {
-    if (!requireLogin({ type: "comment", postId: p.id })) return;
-    if (state.openComments.has(p.id)) state.openComments.delete(p.id); else state.openComments.add(p.id);
-    renderSocial(); renderFeed();
-  };
+  const toggleComments = () => openCommentSheet(p.id);
   commentBtn.addEventListener("click", toggleComments);
   viewBtn.addEventListener("click", toggleComments);
   shareBtn.addEventListener("click", () => {
@@ -1024,38 +1103,305 @@ function postCard(p) {
     card.appendChild(shareRow);
   }
 
-  if (state.openComments.has(p.id)) {
-    const box = el("div", "comments");
-    (p.comments || []).forEach((c) => {
-      const row = el("div", "comment");
-      row.append(avatarFor(c.name, c.dp || (biz && c.name === biz.name ? biz.dp : null)));
-      const mid = el("div", "comment-mid");
-      const cHead = el("span", "name-badges");
-      cHead.append(el("strong", null, c.name), badgeChips(c), el("span", "post-meta", " · " + c.when));
-      mid.append(cHead, el("p", null, c.text));
-      row.appendChild(mid);
-      box.appendChild(row);
-    });
-    if (!(p.comments || []).length) box.appendChild(el("p", "sub", "Abhi koi comment nahi — pehla tum karo."));
-    const form = el("form", "comment-form");
-    const input = el("input");
-    input.placeholder = "Comment likho…";
-    input.maxLength = 300;
-    input.setAttribute("aria-label", "Comment likho");
-    const send = el("button", "btn primary small", "Bhejo");
-    send.type = "submit";
-    form.append(input, send);
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (text.length < 1) { input.focus(); return; }
-      const res = await Api.addComment(p.id, { name: "Tum", text });
-      if (res) { p.comments = res.comments; renderSocial(); renderFeed(); }
-    });
-    box.appendChild(form);
-    card.appendChild(box);
-  }
   return card;
+}
+
+
+/* ===== Attractive comments: Instagram-style bottom sheet ===== */
+function countComments(p) {
+  return (p.comments || []).reduce((n, c) => n + 1 + ((c.replies || []).length), 0);
+}
+function timeAgo(c) {
+  const mins = typeof c.mins === "number" ? c.mins : null;
+  if (mins == null) return c.when || "";
+  if (mins < 1) return "abhi";
+  if (mins < 60) return mins + "m";
+  if (mins < 1440) return Math.floor(mins / 60) + "h";
+  if (mins < 10080) return Math.floor(mins / 1440) + "d";
+  return Math.floor(mins / 10080) + "w";
+}
+function mentionText(text) {
+  const frag = document.createDocumentFragment();
+  const parts = String(text || "").split(/(@[a-z][a-z0-9_.]{2,19})/g);
+  parts.forEach((part) => {
+    if (/^@[a-z][a-z0-9_.]{2,19}$/.test(part)) frag.appendChild(el("span", "mention", part));
+    else if (part) frag.appendChild(document.createTextNode(part));
+  });
+  return frag;
+}
+function isPostOwner(p) {
+  if (!state.session || isDemo()) return false;
+  const biz = postBusiness(p);
+  if (biz && biz.ownerEmail && biz.ownerEmail === state.session.email) return true;
+  if (biz && biz.username && state.session.username === biz.username) return true;
+  return state.session.username === "zain";
+}
+let sheetEls = null;
+let replyTarget = null;
+function ensureCommentSheet() {
+  if (sheetEls) return sheetEls;
+  const overlay = el("div", "comment-overlay"); overlay.hidden = true;
+  const backdrop = el("div", "comment-backdrop");
+  const panel = el("section", "comment-sheet");
+  panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", "Comments");
+  const handle = el("div", "sheet-handle");
+  const head = el("div", "comment-sheet-head");
+  const title = el("h3", null, "Comments");
+  const count = el("span", "comment-count-pill", "0");
+  const closeBtn = el("button", "sheet-close", "✕"); closeBtn.type = "button"; closeBtn.setAttribute("aria-label", "Comments band karo");
+  head.append(title, count, closeBtn);
+  const postMini = el("div", "comment-post-mini");
+  const list = el("div", "comment-list");
+  const composerWrap = el("div", "comment-composer-wrap");
+  panel.append(handle, head, postMini, list, composerWrap);
+  overlay.append(backdrop, panel);
+  document.body.appendChild(overlay);
+  backdrop.addEventListener("click", closeCommentSheet);
+  closeBtn.addEventListener("click", closeCommentSheet);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeCommentSheet(); });
+  let startY = null;
+  handle.addEventListener("pointerdown", (e) => { startY = e.clientY; });
+  handle.addEventListener("pointerup", (e) => { if (startY != null && e.clientY - startY > 50) closeCommentSheet(); startY = null; });
+  sheetEls = { overlay, panel, list, postMini, composerWrap, count };
+  return sheetEls;
+}
+function openCommentSheet(postId, focusInput) {
+  const p = state.posts.find((x) => x.id === postId);
+  if (!p) return;
+  state.commentSheetPostId = postId;
+  replyTarget = null;
+  const els = ensureCommentSheet();
+  els.overlay.hidden = false;
+  requestAnimationFrame(() => els.overlay.classList.add("open"));
+  document.body.classList.add("sheet-open");
+  renderCommentSheet();
+  if (focusInput) { const input = els.composerWrap.querySelector(".comment-input"); if (input) setTimeout(() => input.focus(), 320); }
+}
+function closeCommentSheet() {
+  if (!sheetEls) return;
+  sheetEls.overlay.classList.remove("open");
+  document.body.classList.remove("sheet-open");
+  state.commentSheetPostId = null;
+  replyTarget = null;
+  setTimeout(() => { if (sheetEls) sheetEls.overlay.hidden = true; }, 280);
+}
+function commentRow(p, c, isReply) {
+  const biz = postBusiness(p);
+  const row = el("div", "comment sheet-comment" + (isReply ? " is-reply" : "") + (c.pinned ? " is-pinned" : ""));
+  row.dataset.commentId = c.id;
+  const dpBiz = state.businesses.find((b) => b.username && c.username && b.username === c.username);
+  row.appendChild(avatarFor(c.name, c.dp || (dpBiz && dpBiz.dp) || (biz && c.name === biz.name ? biz.dp : null)));
+  const mid = el("div", "comment-mid");
+  const head = el("div", "comment-head");
+  head.append(el("strong", null, c.name), badgeChips(c));
+  if (c.username) head.appendChild(el("span", "comment-handle", "@" + c.username));
+  head.appendChild(el("span", "comment-time", timeAgo(c)));
+  if (c.pinned) head.appendChild(el("span", "pinned-tag", "📌 Pinned"));
+  const body = el("p", "comment-text");
+  body.appendChild(mentionText(c.text));
+  const actions = el("div", "comment-actions");
+  const liked = state.likedComments.has(c.id);
+  const likeBtn = el("button", "comment-like" + (liked ? " liked" : ""));
+  likeBtn.type = "button";
+  likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+  likeBtn.setAttribute("aria-label", "Comment like karo");
+  likeBtn.append(el("span", "heart", liked ? "♥" : "♡"), el("span", "comment-like-count", String(c.likes || 0)));
+  likeBtn.addEventListener("click", async () => {
+    if (isDemo()) { demoNote(); return; }
+    if (!requireLogin({ type: "comment", postId: p.id })) return;
+    likeBtn.classList.remove("pop"); void likeBtn.offsetWidth; likeBtn.classList.add("pop");
+    const res = await Api.toggleCommentLike(p.id, c.id);
+    if (!res) return;
+    c.likes = res.likes;
+    if (res.liked) state.likedComments.add(c.id); else state.likedComments.delete(c.id);
+    likeBtn.classList.toggle("liked", res.liked);
+    likeBtn.setAttribute("aria-pressed", res.liked ? "true" : "false");
+    likeBtn.querySelector(".heart").textContent = res.liked ? "♥" : "♡";
+    likeBtn.querySelector(".comment-like-count").textContent = String(res.likes);
+  });
+  actions.appendChild(likeBtn);
+  if (!isReply) {
+    const replyBtn = el("button", "comment-reply-btn", "Reply");
+    replyBtn.type = "button";
+    replyBtn.addEventListener("click", () => {
+      if (isDemo()) { demoNote(); return; }
+      if (!requireLogin({ type: "comment", postId: p.id })) return;
+      replyTarget = { commentId: c.id, name: c.name, username: c.username || "" };
+      renderCommentComposer(p);
+      const input = sheetEls.composerWrap.querySelector(".comment-input");
+      if (input) { input.value = c.username ? "@" + c.username + " " : ""; input.focus(); }
+    });
+    actions.appendChild(replyBtn);
+  }
+  if (!isReply && isPostOwner(p)) {
+    const pinBtn = el("button", "comment-pin-btn", c.pinned ? "Unpin" : "Pin karo");
+    pinBtn.type = "button";
+    pinBtn.addEventListener("click", async () => {
+      const res = await Api.pinComment(p.id, c.id);
+      if (res) { p.comments = res.comments; renderCommentSheet(); }
+    });
+    actions.appendChild(pinBtn);
+  }
+  mid.append(head, body, actions);
+  if (!isReply && (c.replies || []).length) {
+    const expanded = state.expandedReplies.has(c.id);
+    const toggle = el("button", "replies-toggle", expanded ? "— Replies chhupao" : "— " + c.replies.length + (c.replies.length === 1 ? " reply" : " replies") + " dekho");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.addEventListener("click", () => {
+      if (expanded) state.expandedReplies.delete(c.id); else state.expandedReplies.add(c.id);
+      renderCommentSheet();
+    });
+    mid.appendChild(toggle);
+    if (expanded) {
+      const replies = el("div", "comment-replies");
+      c.replies.forEach((r) => replies.appendChild(commentRow(p, r, true)));
+      mid.appendChild(replies);
+    }
+  }
+  row.appendChild(mid);
+  return row;
+}
+function demoNote() {
+  alert("Demo account sirf dekhne ke liye hai — apna account banao, phir comment, like aur reply sab milega.");
+}
+function renderCommentSheet() {
+  const p = state.posts.find((x) => x.id === state.commentSheetPostId);
+  if (!p || !sheetEls) return;
+  const biz = postBusiness(p);
+  sheetEls.count.textContent = String(countComments(p));
+  sheetEls.postMini.textContent = "";
+  const mini = el("div", "mini-row");
+  mini.appendChild(avatarFor(p.business, biz && biz.dp));
+  const miniMid = el("div", "mini-mid");
+  const miniHead = el("div", "comment-head");
+  miniHead.append(el("strong", null, p.business));
+  if (biz) miniHead.appendChild(badgeChips(biz));
+  if (biz && biz.username) miniHead.appendChild(el("span", "comment-handle", "@" + biz.username));
+  miniMid.append(miniHead, el("p", "mini-caption", p.title));
+  mini.appendChild(miniMid);
+  sheetEls.postMini.appendChild(mini);
+  const list = sheetEls.list;
+  list.textContent = "";
+  const comments = (p.comments || []).slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  if (!comments.length) {
+    const empty = el("div", "comments-empty");
+    empty.append(el("div", "empty-emoji", "💬"), el("strong", null, "Abhi koi comment nahi"), el("p", null, "Pehla comment tum karo — business ko khushi hogi!"));
+    list.appendChild(empty);
+  }
+  comments.forEach((c) => list.appendChild(commentRow(p, c, false)));
+  renderCommentComposer(p);
+}
+function renderCommentComposer(p) {
+  const wrap = sheetEls.composerWrap;
+  wrap.textContent = "";
+  if (!state.session) {
+    const gate = el("button", "btn primary block comment-login-gate", "Comment karne ke liye log in karo");
+    gate.type = "button";
+    gate.addEventListener("click", () => requireLogin({ type: "comment", postId: p.id }));
+    wrap.appendChild(gate);
+    return;
+  }
+  if (isDemo()) {
+    wrap.appendChild(el("p", "comment-demo-note", "👀 Demo mode — sirf dekh sakte ho. Apna account banao, phir comment karo."));
+    return;
+  }
+  if (replyTarget) {
+    const chip = el("div", "replying-chip");
+    chip.append(el("span", null, "↩ " + replyTarget.name + (replyTarget.username ? " (@" + replyTarget.username + ")" : "") + " ko reply"));
+    const cancel = el("button", "reply-cancel", "✕"); cancel.type = "button"; cancel.setAttribute("aria-label", "Reply cancel karo");
+    cancel.addEventListener("click", () => { replyTarget = null; renderCommentComposer(p); });
+    chip.appendChild(cancel);
+    wrap.appendChild(chip);
+  }
+  const emojiRow = el("div", "emoji-row");
+  ["❤️", "🔥", "👏", "😂", "😮", "🙏", "😍", "💯"].forEach((e) => {
+    const b = el("button", "emoji-btn", e); b.type = "button"; b.setAttribute("aria-label", "Emoji " + e + " lagao");
+    b.addEventListener("click", () => {
+      const input = wrap.querySelector(".comment-input");
+      if (input) { input.value += e; input.focus(); syncPostBtn(); }
+    });
+    emojiRow.appendChild(b);
+  });
+  wrap.appendChild(emojiRow);
+  const form = el("form", "comment-form sheet-composer");
+  const myAv = avatarFor(state.session.name || "Tum", state.session.dp);
+  const inputWrap = el("div", "comment-input-wrap");
+  const input = el("input", "comment-input");
+  input.placeholder = replyTarget ? "Reply likho…" : "Comment likho… @ likh kar mention karo";
+  input.maxLength = 500;
+  input.setAttribute("aria-label", "Comment likho");
+  input.autocomplete = "off";
+  const mentionBox = el("div", "mention-box"); mentionBox.hidden = true;
+  inputWrap.append(input, mentionBox);
+  const send = el("button", "btn primary small comment-send", "Post");
+  send.type = "submit"; send.disabled = true;
+  form.append(myAv, inputWrap, send);
+  const syncPostBtn = () => { send.disabled = !input.value.trim(); };
+  input.addEventListener("input", () => { syncPostBtn(); updateMentions(); });
+  let mentionItems = [], mentionIndex = 0, mentionStart = -1;
+  async function updateMentions() {
+    const upto = input.value.slice(0, input.selectionStart || input.value.length);
+    const m = upto.match(/@([a-z0-9_.]*)$/i);
+    if (!m) { mentionBox.hidden = true; mentionItems = []; return; }
+    mentionStart = upto.length - m[0].length;
+    const results = await Api.listMentionables(m[1].toLowerCase());
+    mentionItems = results; mentionIndex = 0;
+    mentionBox.textContent = "";
+    if (!results.length) { mentionBox.hidden = true; return; }
+    results.forEach((u, i) => {
+      const item = el("button", "mention-item" + (i === 0 ? " active" : ""));
+      item.type = "button";
+      item.appendChild(avatarFor(u.name, u.dp));
+      const mid = el("span", "mention-mid");
+      const h = el("span", "comment-head");
+      h.append(el("strong", null, u.name), badgeChips(u));
+      mid.append(h, el("span", "comment-handle", "@" + u.username));
+      item.appendChild(mid);
+      item.addEventListener("mousedown", (e) => { e.preventDefault(); pickMention(u); });
+      mentionBox.appendChild(item);
+    });
+    mentionBox.hidden = false;
+  }
+  function pickMention(u) {
+    const after = input.value.slice(input.selectionStart || input.value.length);
+    input.value = input.value.slice(0, mentionStart) + "@" + u.username + " " + after;
+    mentionBox.hidden = true; mentionItems = [];
+    input.focus(); syncPostBtn();
+  }
+  input.addEventListener("keydown", (e) => {
+    if (mentionBox.hidden || !mentionItems.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      mentionIndex = (mentionIndex + (e.key === "ArrowDown" ? 1 : -1) + mentionItems.length) % mentionItems.length;
+      [...mentionBox.children].forEach((n, i) => n.classList.toggle("active", i === mentionIndex));
+    } else if (e.key === "Enter" || e.key === "Tab") {
+      e.preventDefault(); pickMention(mentionItems[mentionIndex]);
+    } else if (e.key === "Escape") { mentionBox.hidden = true; }
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    send.disabled = true;
+    const parentId = replyTarget ? replyTarget.commentId : null;
+    const res = await Api.addComment(p.id, {
+      name: state.session.name || "Tum", username: state.session.username || "",
+      userNumber: state.session.userNumber, dp: state.session.dp, badges: state.session.badges || [],
+      text, parentId
+    });
+    if (res) {
+      p.comments = res.comments;
+      if (parentId) state.expandedReplies.add(parentId);
+      replyTarget = null;
+      renderCommentSheet();
+      renderSocial(); renderFeed();
+      sheetEls.list.scrollTop = sheetEls.list.scrollHeight;
+      const newRow = sheetEls.list.querySelector('[data-comment-id="' + res.comment.id + '"]');
+      if (newRow) { newRow.classList.add("comment-new"); newRow.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    }
+  });
+  wrap.appendChild(form);
 }
 
 function visiblePosts() {
@@ -1270,7 +1616,7 @@ function focusBusiness(b, zoom) {
   map.forEach((biz, key) => { if (biz.id === b.id) { const [gx, gy] = key.split(",").map(Number); slot = { gx, gy }; } });
   if (!slot) return;
   const c = iso(slot.gx, slot.gy);
-  requestAnimationFrame(() => focusWorldPoint(c[0] + 320, c[1] + 330, 2380, 1400, zoom || 2.25));
+  requestAnimationFrame(() => (() => { const vbW = 1180 * (window.innerWidth / Math.max(1, window.innerHeight)); focusWorldPoint(c[0] - 870 + vbW / 2, c[1] - 110 - 330 + 590, vbW, 1180, zoom || 2.25); })());
 }
 function selectCity(id, area) {
   state.city = id; state.area = area || null; state.selected = null;
@@ -1278,7 +1624,7 @@ function selectCity(id, area) {
   setExplore(false);
   const mine = state.session ? state.businesses.find((b) => b.city === id && b.ownerEmail === state.session.email) : null;
   const first = mine || state.businesses.find((b) => b.city === id);
-  if (first && !area) { state.selected = first.id; renderProfile(); focusBusiness(first, 2.25); }
+  if (first && !area) { state.selected = first.id; renderProfile(); focusBusiness(first, 1.9); }
   else if (area) { resetZoom(); setZoom(1.45, true); }
   else resetZoom();
 }
@@ -1402,6 +1748,7 @@ async function startApp() {
   [state.countries, state.cities, state.businesses, state.posts] = await Promise.all([Api.listCountries(), Api.listCities(), Api.listBusinesses(), Api.listPosts()]);
   state.following = new Set(await Api.listFollowing());
   state.liked = new Set(await Api.listLiked());
+  if (Api.listLikedComments) state.likedComments = new Set(await Api.listLikedComments());
   const form = $("businessForm");
   fillSelect(form.city, state.cities.map((c) => ({ value: c.id, label: c.name })));
   fillSelect(form.category, CATEGORIES.map((c) => ({ value: c, label: categoryIcon(c) + " " + c })));
@@ -1463,9 +1810,9 @@ async function resumePending() {
       renderSocial(); renderFeed();
     }
   } else if (a.type === "comment") {
-    state.openComments.add(a.postId);
     setView("posts");
     renderSocial();
+    openCommentSheet(a.postId, true);
   }
 }
 function openAuth() {
@@ -1921,6 +2268,7 @@ document.addEventListener("click", (e) => {
 const closeCreate = () => { if (createMenu) createMenu.hidden = true; if (fab) { fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); } };
 $("createPostBtn").addEventListener("click", () => { closeCreate(); openModal("post", { city: state.city || undefined }); });
 $("createBusinessBtn").addEventListener("click", () => { closeCreate(); openModal("business"); });
+if (state.mode === "day") { document.body.classList.add("day-mode"); $("dayNightBtn").textContent = "☾ Night"; }
 $("dayNightBtn").addEventListener("click", () => {
   state.mode = state.mode === "day" ? "night" : "day";
   document.body.classList.toggle("day-mode", state.mode === "day");
