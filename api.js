@@ -6,16 +6,16 @@ const COUNTRIES = [
   { id:"usa", name:"USA", active:false }
 ];
 const CITIES = [
-  { country:"pakistan", id:"karachi", name:"Karachi", x:157, y:406, lat:24.8608, lng:67.0011, color:"#26282a", areas:["Clifton","Gulshan-e-Iqbal","North Nazimabad","Saddar","DHA","Korangi"], dy:4 },
-  { country:"pakistan", id:"lahore", name:"Lahore", x:320, y:235, lat:31.5204, lng:74.3587, color:"#2e3033", areas:["Gulberg","DHA","Johar Town","Model Town","Walled City","Bahria Town"], dx:12, anchor:"start", dy:24 },
-  { country:"pakistan", id:"islamabad", name:"Islamabad", x:292, y:179, lat:33.7294, lng:73.0931, color:"#232527", areas:["F-7","F-10","G-9","Blue Area","I-8","DHA Phase 2"], dx:12, anchor:"start", dy:-6 },
-  { country:"pakistan", id:"rawalpindi", name:"Rawalpindi", x:291, y:182, lat:33.5651, lng:73.0169, color:"#2a2c2e", areas:["Saddar","Bahria Town","Chaklala","Satellite Town","Adiala Road"], dx:-12, anchor:"end", dy:-16 },
-  { country:"pakistan", id:"faisalabad", name:"Faisalabad", x:293, y:237, dx:-12, anchor:"end", dy:14, lat:31.4504, lng:73.135, color:"#26282a", areas:["D Ground","Kohinoor City","Madina Town","Jinnah Colony"] },
-  { country:"pakistan", id:"multan", name:"Multan", x:257, y:271, lat:30.1575, lng:71.5249, color:"#2e3033", areas:["Cantt","Gulgasht","Bosan Road","Shah Rukn-e-Alam"], dy:2 },
-  { country:"pakistan", id:"peshawar", name:"Peshawar", x:259, y:172, dx:-12, anchor:"end", dy:-8, lat:34.0151, lng:71.5249, color:"#232527", areas:["University Town","Hayatabad","Saddar","Ring Road"] },
+  { country:"pakistan", id:"karachi", name:"Karachi", x:157, y:406, lat:24.8608, lng:67.0011, color:"#26282a", areas:["Saddar","Clifton","DHA","Gulshan-e-Iqbal","North Nazimabad","Korangi"], dy:4 },
+  { country:"pakistan", id:"lahore", name:"Lahore", x:320, y:235, lat:31.5204, lng:74.3587, color:"#2e3033", areas:["Walled City","Gulberg","Model Town","Johar Town","DHA","Bahria Town"], dx:12, anchor:"start", dy:24 },
+  { country:"pakistan", id:"islamabad", name:"Islamabad", x:292, y:179, lat:33.7294, lng:73.0931, color:"#232527", areas:["Blue Area","F-7","F-10","G-9","G-11","I-8","DHA Phase 2"], dx:12, anchor:"start", dy:-6 },
+  { country:"pakistan", id:"rawalpindi", name:"Rawalpindi", x:291, y:182, lat:33.5651, lng:73.0169, color:"#2a2c2e", areas:["Saddar","Satellite Town","Chaklala","Bahria Town","Adiala Road","Raja Bazaar"], dx:-12, anchor:"end", dy:-16 },
+  { country:"pakistan", id:"faisalabad", name:"Faisalabad", x:293, y:237, dx:-12, anchor:"end", dy:14, lat:31.4504, lng:73.135, color:"#26282a", areas:["D Ground","Kohinoor City","Madina Town","Jinnah Colony","Peoples Colony","Canal Road"] },
+  { country:"pakistan", id:"multan", name:"Multan", x:257, y:271, lat:30.1575, lng:71.5249, color:"#2e3033", areas:["Cantt","Gulgasht","Bosan Road","Shah Rukn-e-Alam","Old City"], dy:2 },
+  { country:"pakistan", id:"peshawar", name:"Peshawar", x:259, y:172, dx:-12, anchor:"end", dy:-8, lat:34.0151, lng:71.5249, color:"#232527", areas:["Saddar","University Town","Hayatabad","Gulbahar","Ring Road"] },
   { country:"pakistan", id:"quetta", name:"Quetta", x:157, y:270, lat:30.1798, lng:66.975, color:"#2a2c2e", areas:["Cantt","Jinnah Road","Brewery Road","Sariab Road"], dy:2 },
-  { country:"pakistan", id:"sialkot", name:"Sialkot", x:324, y:211, lat:32.4945, lng:74.5229, color:"#26282a", areas:["Cantt","Paris Road","Kashmir Road","Daska Road"], dx:12, anchor:"start", dy:-4 },
-  { country:"pakistan", id:"gujranwala", name:"Gujranwala", x:316, y:219, lat:32.1877, lng:74.1945, color:"#2e3033", areas:["Satellite Town","GT Road","Model Town","Wapda Town"], dx:-12, anchor:"end", dy:8 }
+  { country:"pakistan", id:"sialkot", name:"Sialkot", x:324, y:211, lat:32.4945, lng:74.5229, color:"#26282a", areas:["Cantt","Paris Road","Saddar","Kashmir Road","Daska Road","Model Town"], dx:12, anchor:"start", dy:-4 },
+  { country:"pakistan", id:"gujranwala", name:"Gujranwala", x:316, y:219, lat:32.1877, lng:74.1945, color:"#2e3033", areas:["Satellite Town","GT Road","Model Town","Wapda Town","Civil Lines"], dx:-12, anchor:"end", dy:8 }
 ];
 const BUILDING_STYLES = [
   { id:"shop", name:"Shop", urdu:"Dukaan", desc:"Glass front + awning" },
@@ -168,13 +168,13 @@ const Api = (() => {
     listLiked: () => delay([...liked]),
     auth: (email) => delay({ email, token:"mock-session" }),
     getSession: () => {
-      try { const raw = localStorage.getItem("kluzar-business-session"); return raw ? JSON.parse(raw) : null; }
+      try { const raw = localStorage.getItem("kluzar-business-session"); const parsed = raw ? JSON.parse(raw) : null; if (parsed && parsed.email === "demo@kluzar.pk") { localStorage.removeItem("kluzar-business-session"); return null; } return parsed; }
       catch { return null; }
     },
     login: (email, password) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "")) return Promise.reject(new Error("Email theek likho."));
       if (!password || password.length < 10) return Promise.reject(new Error("Password kam az kam 10 characters ka ho."));
-      const isFounder = /zain/i.test(email); const isDemo = email === "demo@kluzar.pk"; const session = { email, username: isFounder ? "zain" : isDemo ? "demo_business" : email.split("@")[0].replace(/[^a-z0-9_.]/g, ""), name: isFounder ? "Zain" : email.split("@")[0], userNumber: isFounder ? 1 : isDemo ? 7 : 14, badges: isFounder ? ["founder"] : isDemo ? ["first10"] : [], token: "mock-session", at: Date.now() };
+      const isFounder = /zain/i.test(email); const session = { email, username: isFounder ? "zain" : email.split("@")[0].replace(/[^a-z0-9_.]/g, ""), name: isFounder ? "Zain" : email.split("@")[0], userNumber: isFounder ? 1 : 14, badges: isFounder ? ["founder"] : [], token: "mock-session", at: Date.now() };
       try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
       return delay(session);
     },

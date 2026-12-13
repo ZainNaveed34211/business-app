@@ -1,4 +1,4 @@
-const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
+const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, camX: 205, camY: 262, camK: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const cityById = (id) => state.cities.find((c) => c.id === id);
@@ -102,251 +102,259 @@ function renderCategories() {
 
 const PK_PATH = "M356.3 109.3 L357.0 114.8 L354.5 117.8 L355.0 119.9 L358.7 121.3 L360.4 125.7 L369.0 123.3 L369.4 127.1 L374.0 129.8 L380.0 143.5 L379.2 146.7 L373.5 148.5 L373.2 151.0 L370.9 153.0 L366.4 152.4 L360.1 155.0 L357.2 154.6 L351.7 159.1 L342.2 157.7 L339.2 155.5 L334.9 155.8 L318.6 152.3 L310.5 155.5 L310.6 157.5 L307.4 161.8 L312.1 166.4 L309.9 169.1 L310.4 171.3 L317.3 171.7 L318.3 173.0 L311.5 178.8 L311.7 181.0 L315.8 185.0 L314.4 189.2 L312.1 191.2 L312.3 193.1 L315.7 196.6 L319.2 197.8 L320.0 203.6 L325.0 204.0 L327.5 202.0 L326.3 208.2 L327.6 211.2 L335.0 211.3 L342.5 216.6 L341.0 219.5 L330.7 222.6 L324.3 228.2 L323.1 230.7 L326.0 237.2 L323.5 244.5 L326.9 246.8 L321.2 251.7 L319.4 251.7 L313.5 261.0 L309.0 265.0 L311.0 269.8 L306.5 273.4 L298.3 276.5 L295.2 286.5 L288.5 299.0 L275.7 306.2 L271.2 316.8 L265.8 322.4 L265.0 326.9 L250.6 329.9 L241.9 333.6 L239.2 332.6 L235.3 325.5 L231.0 325.6 L225.7 330.7 L223.3 336.9 L213.1 348.3 L211.5 356.5 L212.4 358.4 L219.3 362.3 L224.6 362.1 L226.9 363.6 L226.7 371.6 L224.8 377.7 L228.9 384.7 L237.9 385.6 L237.9 392.7 L242.3 398.7 L247.0 411.0 L244.6 413.5 L245.1 416.6 L247.2 418.2 L240.2 422.6 L236.4 421.9 L236.2 418.3 L235.0 417.6 L225.8 420.7 L222.8 424.3 L217.1 424.2 L213.7 421.4 L200.4 421.9 L199.1 420.3 L197.6 422.5 L195.6 420.0 L195.1 429.4 L186.3 429.4 L183.0 432.6 L182.5 431.0 L182.3 436.4 L180.4 435.6 L181.2 433.3 L179.3 430.1 L180.2 432.9 L179.3 434.5 L175.8 430.8 L175.2 433.4 L170.9 433.6 L171.2 430.2 L170.4 432.4 L167.4 431.3 L168.8 430.1 L166.8 428.8 L168.6 426.7 L164.6 426.7 L163.4 423.7 L163.1 420.1 L164.8 419.7 L162.8 419.1 L160.8 413.4 L162.4 413.4 L160.1 412.2 L162.4 409.3 L156.0 406.9 L149.1 407.0 L150.9 398.2 L146.7 393.5 L147.7 392.6 L146.3 389.6 L142.9 386.8 L139.1 387.7 L136.6 390.7 L142.0 388.7 L145.5 390.5 L145.6 392.6 L140.1 390.7 L126.8 394.0 L121.1 392.8 L117.5 393.4 L115.8 395.3 L106.6 394.6 L105.0 396.3 L105.9 398.3 L104.7 398.6 L102.7 395.9 L99.9 396.9 L92.2 394.3 L92.0 391.9 L93.6 391.4 L91.1 391.3 L89.6 392.3 L91.2 392.2 L91.4 394.0 L80.6 393.5 L78.3 395.5 L79.0 397.9 L71.1 396.2 L68.5 397.2 L57.4 396.1 L53.3 398.9 L54.1 400.6 L51.4 400.3 L52.3 398.1 L48.9 397.3 L47.0 398.7 L47.8 400.1 L43.0 400.2 L42.3 401.9 L39.7 402.3 L40.9 398.0 L36.5 397.7 L38.1 383.1 L40.2 381.8 L42.0 371.4 L48.4 367.6 L51.6 368.0 L52.2 364.4 L55.0 362.8 L62.4 360.7 L71.0 361.2 L72.1 355.5 L73.7 354.9 L73.0 349.9 L75.0 348.6 L71.8 344.9 L65.5 346.1 L62.2 344.7 L63.8 338.9 L62.0 326.0 L62.6 319.6 L58.5 320.0 L53.7 315.2 L43.3 312.0 L36.0 303.6 L30.9 293.2 L31.0 290.7 L20.0 278.2 L56.3 289.8 L80.5 287.5 L92.0 290.3 L93.9 287.8 L100.7 285.6 L113.1 286.4 L138.9 278.8 L142.1 275.7 L139.4 273.1 L141.3 268.3 L140.5 259.2 L142.7 250.9 L146.8 249.5 L150.0 243.9 L155.5 240.9 L157.1 241.0 L157.5 242.9 L164.4 243.6 L173.7 240.4 L173.9 238.8 L170.3 238.4 L169.4 235.4 L172.2 235.6 L178.2 232.6 L182.0 227.8 L190.0 230.3 L191.0 229.4 L188.3 228.9 L190.2 227.9 L194.0 229.1 L196.8 233.5 L202.1 231.7 L207.8 224.9 L206.4 211.4 L210.6 206.5 L209.5 203.5 L211.8 201.3 L212.0 196.9 L223.3 194.4 L229.9 189.5 L226.8 184.7 L227.3 181.4 L226.0 179.3 L222.5 178.3 L220.0 173.9 L220.6 171.6 L223.5 170.9 L235.0 173.6 L242.6 172.9 L247.0 170.6 L248.3 162.8 L244.7 158.3 L247.1 157.7 L247.4 154.7 L252.0 149.5 L256.0 147.6 L259.8 141.5 L257.4 138.6 L259.4 135.3 L258.6 131.9 L256.4 130.3 L257.2 128.8 L255.9 126.0 L249.3 119.5 L258.0 112.3 L259.2 108.9 L263.0 110.5 L262.8 108.4 L271.6 103.9 L271.6 102.4 L280.4 99.6 L304.3 97.7 L313.0 99.8 L315.1 97.6 L321.9 95.0 L324.2 96.0 L324.3 94.5 L327.0 93.6 L330.6 95.2 L331.6 97.4 L332.8 95.8 L336.7 95.2 L342.3 97.2 L344.1 102.1 L347.2 101.0 L350.7 102.1 L356.3 109.3 Z"; // Natural Earth boundary, simplified
 
-function zoomLevelName() {
-  if (!state.city) return state.zoom >= 1.7 ? "Province" : "Country";
-  if (state.zoom >= 2.05) return "Street";
-  if (state.zoom >= 1.35) return "Area";
-  return "City";
+/* ===== Unified world map: ONE continuous transformable Pakistan =====
+   World units = real outline coordinates. Camera = centre (camX,camY) + scale camK (px per world unit).
+   City detail (plots/buildings) lives in the same world at each city's real position. */
+const DETAIL_SCALE = 0.0030;
+const PLOT_STEP = 2.35;
+function stageSize() { const st = $("stage"); return { w: st ? st.clientWidth : 1200, h: st ? st.clientHeight : 700 }; }
+function kFit() { const s = stageSize(); return Math.min(s.w / 470, s.h / 545); }
+function camRatio() { return state.camK ? state.camK / kFit() : 1; }
+function bandFor(r) { return r < 1.7 ? "Country" : r < 4.5 ? "Province" : r < 16 ? "City" : r < 55 ? "Area" : "Street"; }
+function zoomLevelName() { return bandFor(camRatio()); }
+function nearestCity() {
+  let best = null, bd = 1e18;
+  state.cities.forEach((c) => { const d = (c.x - state.camX) ** 2 + (c.y - state.camY) ** 2; if (d < bd) { bd = d; best = c; } });
+  return best ? { city: best, dist: Math.sqrt(bd) } : null;
 }
-function applyZoom() {
-  const ll = $("levelLabel"); if (ll) ll.textContent = zoomLevelName() + (state.city ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); const lc=document.querySelector(".level-chip"); if(lc) lc.textContent=zoomLevelName();
-  const vp = document.querySelector(".zoom-viewport");
-  if (vp) vp.style.transform = "translate(" + state.panX + "px," + state.panY + "px) scale(" + state.zoom + ")";
-  const lvl = $("zoomLevel");
-  if (lvl) lvl.textContent = Math.round(state.zoom * 100) + "%";
-  const st = $("stage");
-  if (st) st.style.setProperty("--mz", String(Math.min(1.6, 0.75 + state.zoom * 0.35)));
-  if (st) { st.classList.toggle("zoomed", state.zoom > 1); st.classList.toggle("detail", state.zoom >= 1.45);
-    ["country","province","city","area","street"].forEach((l) => st.classList.toggle("lvl-" + l, zoomLevelName().toLowerCase() === l)); }
+function clampCam() {
+  const kf = kFit();
+  state.camK = Math.max(kf * 0.82, Math.min(kf * 190, state.camK || kf));
+  state.camX = Math.max(-90, Math.min(500, state.camX));
+  state.camY = Math.max(-30, Math.min(600, state.camY));
 }
-function clampPan() {
+let camRaf = 0;
+function applyCamera() {
   const st = $("stage"); if (!st) return;
-  const w = st.clientWidth, h = st.clientHeight;
-  const minX = w - w * state.zoom, minY = h - h * state.zoom;
-  state.panX = state.zoom <= 1 ? minX / 2 : Math.max(minX, Math.min(0, state.panX));
-  state.panY = state.zoom <= 1 ? minY / 2 : Math.max(minY, Math.min(0, state.panY));
-}
-function fitViewBox(cx, cy, h, minW) {
-  const st = $("stage");
-  const aspect = st && st.clientHeight ? st.clientWidth / st.clientHeight : 16 / 9;
-  let w = h * aspect;
-  if (minW && w < minW) { w = minW; h = w / aspect; }
-  return (cx - w / 2).toFixed(1) + " " + (cy - h / 2).toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1);
-}
-function setZoom(z, keepPan, cx, cy) {
-  const st = $("stage");
-  const old = state.zoom;
-  state.zoom = Math.max(1, Math.min(3.5, Math.round(z * 100) / 100));
-  if (st && cx != null && cy != null && old !== state.zoom) {
-    state.panX = cx - (cx - state.panX) * (state.zoom / old);
-    state.panY = cy - (cy - state.panY) * (state.zoom / old);
-  } else if (!keepPan) { state.panX = 0; state.panY = 0; }
-  clampPan();
-  applyZoom();
-  if (!state.city && state.zoom >= 2.55 && !state.__zoomingCity) {
-    state.__zoomingCity = true;
-    let target = null, best = 1e9;
-    const svg = window.__pkSvg, st2 = $("stage");
-    if (svg && st2 && cx != null) {
-      const r = st2.getBoundingClientRect();
-      try { const pt = new DOMPoint(r.left + cx, r.top + cy).matrixTransform(svg.getScreenCTM().inverse());
-        state.cities.forEach((c) => { const d = (c.x-pt.x)**2 + (c.y-pt.y)**2; if (d < best) { best = d; target = c; } });
-      } catch (e) {}
-    }
-    if (!target) target = state.cities[0];
-    setTimeout(() => { selectCity(target.id); setZoom(1.18, true, st2 ? st2.clientWidth/2 : null, st2 ? st2.clientHeight/2 : null); state.__zoomingCity = false; }, 60);
+  if (!state.camK) { state.camK = kFit(); state.camX = 205; state.camY = 262; }
+  clampCam();
+  const s = stageSize(), k = state.camK, r = camRatio(), band = bandFor(r);
+  const svg = window.__worldSvg;
+  if (svg) {
+    const tilt = Math.max(7, Math.min(26, 8 + 3.2 * Math.log2(Math.max(0.82, r))));
+    const tScale = 1.04 + tilt / 160;
+    svg.style.transform = "rotateX(" + tilt.toFixed(2) + "deg) scale(" + tScale.toFixed(3) + ")";
+    state.__tilt = tilt;
   }
-  if (state.city && z < 0.95 && old <= 1.08) { goCountry(); setZoom(2.3, true); animateZoomTo(1); }
+  const g = document.getElementById("worldG");
+  if (g) g.setAttribute("transform", "translate(" + (s.w / 2 - state.camX * k).toFixed(2) + " " + (s.h / 2 - state.camY * k).toFixed(2) + ") scale(" + k + ")");
+  state.zoom = r;
+  const lvl = $("zoomLevel"); if (lvl) lvl.textContent = Math.round(r * 100) + "%";
+  ["country", "province", "city", "area", "street"].forEach((l) => st.classList.toggle("lvl-" + l, band.toLowerCase() === l));
+  st.classList.toggle("detail", r >= 16);
+  st.classList.toggle("zoomed", r > 1.05);
+  // Counter-scaled labels/markers stay readable at every zoom (Google-Maps style).
+  const inv = 1 / k;
+  (window.__counterScaled || []).forEach((m) => {
+    m.g.setAttribute("transform", "translate(" + m.x + " " + m.y + ") scale(" + inv + ")" + (m.rot ? " rotate(" + m.rot + ")" : ""));
+    if (m.fade) m.g.style.opacity = String(m.fade(r));
+  });
+  // City detail LOD: only when zoomed in and the city is near the viewport.
+  const viewR = Math.hypot(s.w, s.h) / 2 / k;
+  (window.__cityDetails || []).forEach((d) => {
+    const dist = Math.hypot(d.city.x - state.camX, d.city.y - state.camY);
+    const show = r >= 6 && dist < viewR + 26;
+    d.g.style.display = show ? "" : "none";
+    if (show && r >= 16) cullCityPlots(d, s);
+  });
+  // Focus city derives from camera position — roaming updates breadcrumb/title/feed.
+  if (!state.__flying) {
+    const near = nearestCity();
+    const focus = (r >= 6 && near && near.dist < 26) ? near.city.id : (r < 4 ? null : state.city);
+    if (focus !== state.city) {
+      state.city = focus;
+      if (!focus) state.area = null;
+      renderMapOverlay(); renderCityList(); renderPopular(); renderFeed();
+    }
+  }
+  const near0 = nearestCity();
+  if (r >= 6 && near0 && near0.dist < 26 && !(window.__cityDetails || []).some((d) => d.city.id === near0.city.id) && !state.__buildingDetail) {
+    state.__buildingDetail = true;
+    requestAnimationFrame(() => { state.__buildingDetail = false; renderStage(); });
+  }
+  const showOv = !!(state.city && r >= 6);
+  if (showOv !== state.__ovShown) renderMapOverlay();
+  const ll = $("levelLabel");
+  if (ll) { const near = nearestCity(); ll.textContent = band + (r >= 6 && near ? " · " + near.city.name : "") + (r >= 16 ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); }
+  const lc = document.querySelector(".level-chip"); if (lc) lc.textContent = band;
+  const cl = document.querySelector(".crumb-level"); if (cl) cl.textContent = band;
 }
-function animateZoomTo(target) {
-  const from = state.zoom, t0 = performance.now();
-  const step = (t) => { const k = Math.min(1, (t - t0) / 450); const e = 1 - Math.pow(1 - k, 3);
-    state.zoom = from + (target - from) * e; clampPan(); applyZoom();
-    if (k < 1) requestAnimationFrame(step); };
+function cullCityPlots(d, s) {
+  // Render only plots/buildings inside (or near) the viewport; distant ones are display:none.
+  const k = state.camK, margin = 260;
+  d.items.forEach((it) => {
+    const sx = s.w / 2 + (it.wx - state.camX) * k;
+    const sy = s.h / 2 + (it.wy - state.camY) * k;
+    const vis = sx > -margin && sx < s.w + margin && sy > -margin && sy < s.h + margin;
+    if (it._vis !== vis) { it._vis = vis; it.node.style.display = vis ? "" : "none"; }
+  });
+}
+function zoomAt(factor, sx, sy) {
+  const s = stageSize();
+  if (sx == null) { sx = s.w / 2; sy = s.h / 2; }
+  const wx = state.camX + (sx - s.w / 2) / state.camK;
+  const wy = state.camY + (sy - s.h / 2) / state.camK;
+  state.camK = Math.max(kFit() * 0.82, Math.min(kFit() * 280, state.camK * factor));
+  state.camX = wx - (sx - s.w / 2) / state.camK;
+  state.camY = wy - (sy - s.h / 2) / state.camK;
+  applyCamera();
+}
+function flyTo(x, y, ratio, dur) {
+  const kf = kFit();
+  const from = { x: state.camX, y: state.camY, lk: Math.log(state.camK || kf) };
+  const to = { x, y, lk: Math.log(kf * ratio) };
+  const t0 = performance.now(), D = dur || 1100;
+  state.__flying = true;
+  const token = (state.__flyToken = (state.__flyToken || 0) + 1);
+  const step = (t) => {
+    if (token !== state.__flyToken) return;
+    const q = Math.min(1, (t - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    state.camX = from.x + (to.x - from.x) * e;
+    state.camY = from.y + (to.y - from.y) * e;
+    state.camK = Math.exp(from.lk + (to.lk - from.lk) * e);
+    applyCamera();
+    if (q < 1) requestAnimationFrame(step);
+    else { state.__flying = false; applyCamera(); }
+  };
   requestAnimationFrame(step);
 }
-function resetZoom() {
-  const st = $("stage");
-  state.zoom = 1;
-  state.panX = st ? (st.clientWidth - st.clientWidth * state.zoom) / 2 : 0;
-  state.panY = st ? (st.clientHeight - st.clientHeight * state.zoom) / 2 : 0;
-  applyZoom();
+function resetZoom() { flyTo(205, 262, 1, 900); }
+function worldOfLocal(city, lx, ly) {
+  return [city.x + lx * DETAIL_SCALE, city.y + ly * DETAIL_SCALE];
 }
-function focusWorldPoint(wx, wy, vbW, vbH, zoom) {
-  const st = $("stage"); if (!st) return;
-  const scale = Math.max(st.clientWidth / vbW, st.clientHeight / vbH);
-  const offX = (st.clientWidth - vbW * scale) / 2;
-  const offY = (st.clientHeight - vbH * scale) / 2;
-  const px = offX + wx * scale, py = offY + wy * scale;
-  state.zoom = zoom || 1.8;
-  state.panX = st.clientWidth / 2 - px * state.zoom;
-  state.panY = st.clientHeight / 2 - py * state.zoom;
-  clampPan(); applyZoom();
+function areaWorldPos(city, area) {
+  const c = areaLocalCenter(city, area);
+  const w = worldOfLocal(city, c[0], c[1]);
+  return { x: w[0], y: w[1] };
 }
-function stageViewport() {
-  const stage = $("stage"); stage.textContent = "";
-  const vp = el("div", "zoom-viewport");
-  const tilt = el("div", "tilt-wrap" + (state.city ? " tilt-city" : " tilt-country"));
-  vp.appendChild(tilt);
-  stage.appendChild(vp);
-  requestAnimationFrame(applyZoom);
-  return tilt;
+function businessWorldPos(b) {
+  const city = cityById(b.city); if (!city) return null;
+  const slot = slotForBusiness(city, b);
+  const local = iso(slot.gx, slot.gy);
+  const w = worldOfLocal(city, local[0], local[1]);
+  return { x: w[0], y: w[1] };
 }
 
-function renderMap() {
-  const stage = stageViewport();
-  const svgNS = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("viewBox", fitViewBox(205, 262, 545, 460)); svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  svg.setAttribute("class", "map-svg");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Stylised map of Pakistan with city markers");
+function renderUnified() {
+  const stage = $("stage");
+  stage.textContent = "";
+  const sky = el("div", "sky-body " + (state.mode === "day" ? "sky-sun" : "sky-moon"));
+  sky.setAttribute("aria-hidden", "true");
+  stage.appendChild(sky);
+  const svg = svgEl("svg", { class: "world-svg", role: "img", "aria-label": "Pakistan ka virtual business map — drag karke ghoomo, zoom karke sheher ke andar jao" });
+  const defs = svgEl("defs", null, svg);
+  const grad = svgEl("linearGradient", { id: "pkGrad", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
+  (state.mode === "day" ? [["0%", "#4d7c0f"], ["55%", "#3f6212"], ["100%", "#1a2e05"]] : [["0%", "#2c4a34"], ["55%", "#1e3325"], ["100%", "#14231a"]])
+    .forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, grad));
+  const glow = svgEl("radialGradient", { id: "lampGlow" }, defs);
+  [["0%", "rgba(253,230,138,.55)"], ["100%", "rgba(253,230,138,0)"]].forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, glow));
+  const clip = svgEl("clipPath", { id: "pkClip" }, defs);
+  svgEl("path", { d: PK_PATH }, clip);
 
-  const defs = document.createElementNS(svgNS, "defs");
-  const grad = document.createElementNS(svgNS, "linearGradient");
-  grad.setAttribute("id", "pkGrad"); grad.setAttribute("x1", "0"); grad.setAttribute("y1", "0"); grad.setAttribute("x2", "0"); grad.setAttribute("y2", "1");
-  state.mode === "day" ? [["0%", "#3f6212"], ["55%", "#365314"], ["100%", "#1a2e05"]] : [["0%", "#2c4a34"], ["55%", "#1e3325"], ["100%", "#14231a"]].forEach(([o, c]) => {
-    const s = document.createElementNS(svgNS, "stop"); s.setAttribute("offset", o); s.setAttribute("stop-color", c); grad.appendChild(s);
-  });
-  defs.appendChild(grad); svg.appendChild(defs);
+  const world = svgEl("g", { id: "worldG" }, svg);
+  window.__counterScaled = [];
+  window.__cityDetails = [];
+  const counter = (g, x, y, rot, fade) => { window.__counterScaled.push({ g, x, y, rot: rot || 0, fade }); return g; };
+  const fadeBetween = (a, b, c, d) => (r) => r < a ? 0 : r < b ? (r - a) / (b - a) : r < c ? 1 : r < d ? 1 - (r - c) / (d - c) : 0;
 
-  const terrain = document.createElementNS(svgNS, "rect");
-  terrain.setAttribute("x", "-900"); terrain.setAttribute("y", "-500");
-  terrain.setAttribute("width", "2200"); terrain.setAttribute("height", "1600");
-  terrain.setAttribute("fill", state.mode === "day" ? "#c9c6b8" : "#101214");
-  svg.appendChild(terrain);
-  for (let i = 0; i < 110; i++) {
-    const d = document.createElementNS(svgNS, "circle");
-    d.setAttribute("cx", String(-700 + ((i * 173) % 1800)));
-    d.setAttribute("cy", String(-380 + ((i * 211) % 1280)));
-    d.setAttribute("r", "1.6");
-    d.setAttribute("fill", state.mode === "day" ? "rgba(60,60,50,.18)" : "rgba(255,255,255,.10)");
-    svg.appendChild(d);
-  }
-  for (let i = 8; i >= 1; i--) {
-    const side = document.createElementNS(svgNS, "path");
-    side.setAttribute("d", PK_PATH);
-    side.setAttribute("transform", "translate(0 " + i * 3.6 + ")");
-    side.setAttribute("fill", i > 4 ? "#0c2e1a" : "#14532d");
-    side.setAttribute("stroke", "none");
-    svg.appendChild(side);
-  }
-  const shadow = document.createElementNS(svgNS, "path");
-  shadow.setAttribute("d", PK_PATH);
-  shadow.setAttribute("transform", "translate(16 44)");
-  shadow.setAttribute("fill", "rgba(0,0,0,.38)");
-  svg.insertBefore(shadow, terrain.nextSibling);
-
-  const land = document.createElementNS(svgNS, "path");
-  land.setAttribute("d", PK_PATH);
-  land.setAttribute("fill", "url(#pkGrad)");
-  land.setAttribute("stroke", "rgba(74,222,128,.75)");
-  land.setAttribute("stroke-width", "1.6");
-  land.setAttribute("stroke-linejoin", "round");
-  svg.appendChild(land);
-
-  for (let i = 0; i < 40; i++) {
-    const d = document.createElementNS(svgNS, "circle");
-    d.setAttribute("cx", String(50 + ((i * 37) % 290)));
-    d.setAttribute("cy", String(50 + ((i * 53) % 420)));
-    d.setAttribute("r", "1.4");
-    d.setAttribute("fill", "rgba(255,255,255,.16)");
-    svg.appendChild(d);
-  }
-
-
-  const clip = document.createElementNS(svgNS, "clipPath"); clip.setAttribute("id", "pkClip");
-  const clipPath = document.createElementNS(svgNS, "path"); clipPath.setAttribute("d", PK_PATH); clip.appendChild(clipPath); defs.appendChild(clip);
-  const shade = document.createElementNS(svgNS, "g"); shade.setAttribute("clip-path", "url(#pkClip)");
-  [[120,300,150,"rgba(217,180,120,.13)"],[300,210,110,"rgba(74,222,128,.10)"],[290,150,90,"rgba(255,255,255,.10)"],[190,390,100,"rgba(217,180,120,.10)"]].forEach(([x,y,r,c])=>{const e=document.createElementNS(svgNS,"ellipse");e.setAttribute("cx",x);e.setAttribute("cy",y);e.setAttribute("rx",r);e.setAttribute("ry",r*.62);e.setAttribute("fill",c);shade.appendChild(e);});
-  svg.appendChild(shade);
-  const sea = document.createElementNS(svgNS, "g"); sea.setAttribute("class", "sea-layer");
-  const seaRect = document.createElementNS(svgNS, "path");
-  seaRect.setAttribute("d", "M-900 448 L1300 448 L1300 1100 L-900 1100 Z");
-  seaRect.setAttribute("fill", state.mode === "day" ? "#7dd3fc" : "#0b2536"); sea.appendChild(seaRect);
-  for (let i = 0; i < 26; i++) { const w = document.createElementNS(svgNS, "path");
+  // Terrain + sea fill the whole world — no void, no cut edges at any zoom.
+  svgEl("rect", { x: -500, y: -400, width: 1400, height: 1200, fill: state.mode === "day" ? "#c9c6b8" : "#101214" }, world);
+  const sea = svgEl("g", { class: "sea-layer" }, world);
+  svgEl("path", { d: "M-500 448 L900 448 L900 800 L-500 800 Z", fill: state.mode === "day" ? "#7dd3fc" : "#0b2536" }, sea);
+  for (let i = 0; i < 26; i++) {
     const wx = -60 + (i * 53) % 560, wy = 462 + ((i * 37) % 70);
-    w.setAttribute("d", "M" + wx + " " + wy + " q10 -6 20 0 q10 6 20 0");
-    w.setAttribute("class", "sea-wave"); sea.appendChild(w); }
-  const seaLabel = document.createElementNS(svgNS, "text");
-  seaLabel.setAttribute("x", "150"); seaLabel.setAttribute("y", "492"); seaLabel.setAttribute("class", "sea-label");
-  seaLabel.textContent = "ARABIAN SEA"; sea.appendChild(seaLabel); svg.appendChild(sea);
+    svgEl("path", { d: "M" + wx + " " + wy + " q10 -6 20 0 q10 6 20 0", class: "sea-wave" }, sea);
+  }
+  const seaLabelG = counter(svgEl("g", null, sea), 150, 492, 0, fadeBetween(0, 0.1, 6, 10));
+  const seaLabel = svgEl("text", { class: "sea-label", "text-anchor": "middle" }, seaLabelG);
+  seaLabel.textContent = "ARABIAN SEA";
   [["AFGHANISTAN", 52, 196, -58], ["IRAN", 30, 338, -32], ["INDIA", 428, 286, 62], ["CHINA", 352, 66, 18]].forEach(([name, x, y, rot]) => {
-    const t = document.createElementNS(svgNS, "text");
-    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", "neighbour-label");
-    t.setAttribute("transform", "rotate(" + rot + " " + x + " " + y + ")"); t.textContent = name; svg.appendChild(t);
+    const g = counter(svgEl("g", null, world), x, y, rot, fadeBetween(0, 0.1, 4, 7));
+    const t = svgEl("text", { class: "neighbour-label" }, g);
+    t.textContent = name;
   });
-  const geo = document.createElementNS(svgNS, "g"); geo.setAttribute("clip-path", "url(#pkClip)"); geo.setAttribute("class", "geo-layer");
-  const provBounds = ["M238 150 L268 196 L252 252 L232 300 L206 352", "M268 196 L306 214 L300 268 L272 316 L238 352", "M206 352 L238 352 L272 316", "M300 150 L316 196 L306 214", "M252 252 L196 268 L150 292"];
-  provBounds.forEach((d) => { const b = document.createElementNS(svgNS, "path"); b.setAttribute("d", d); b.setAttribute("class", "province-boundary"); geo.appendChild(b); });
-  const rivers = ["M322 118 C300 160 288 196 272 238 C258 276 232 318 206 356 C192 376 178 396 168 414",
-    "M300 168 C292 200 284 228 272 252", "M322 196 C306 224 292 244 274 260", "M330 228 C312 244 296 254 278 264", "M316 262 C298 276 282 288 264 300"];
-  rivers.forEach((d, i) => { const r = document.createElementNS(svgNS, "path"); r.setAttribute("d", d); r.setAttribute("class", "river" + (i === 0 ? " river-main" : "")); geo.appendChild(r); });
-  const riverLabel = document.createElementNS(svgNS, "text");
-  riverLabel.setAttribute("x", "226"); riverLabel.setAttribute("y", "322"); riverLabel.setAttribute("class", "river-label");
-  riverLabel.setAttribute("transform", "rotate(58 226 322)"); riverLabel.textContent = "River Indus"; geo.appendChild(riverLabel);
-  for (let i = 0; i < 46; i++) { const mx = 58 + ((i * 61) % 250), my = 104 + ((i * 43) % 150);
+  // Extruded slab sides + shadow (3D depth), then land.
+  svgEl("path", { d: PK_PATH, transform: "translate(10 26)", fill: "rgba(0,0,0,.35)" }, world);
+  for (let i = 6; i >= 1; i--) {
+    svgEl("path", { d: PK_PATH, transform: "translate(0 " + i * 2.2 + ")", fill: i > 3 ? "#0c2e1a" : "#14532d" }, world);
+  }
+  svgEl("path", { d: PK_PATH, fill: "url(#pkGrad)", stroke: "rgba(74,222,128,.75)", "stroke-width": 1.6, "stroke-linejoin": "round", class: "land-path" }, world);
+  const shade = svgEl("g", { "clip-path": "url(#pkClip)", class: "terrain-shade" }, world);
+  [[120, 300, 150, "rgba(217,180,120,.13)"], [300, 210, 110, "rgba(74,222,128,.10)"], [290, 150, 90, "rgba(255,255,255,.10)"], [190, 390, 100, "rgba(217,180,120,.10)"]]
+    .forEach(([x, y, r, c]) => svgEl("ellipse", { cx: x, cy: y, rx: r, ry: r * .62, fill: c }, shade));
+
+  const geo = svgEl("g", { "clip-path": "url(#pkClip)", class: "geo-layer" }, world);
+  ["M238 150 L268 196 L252 252 L232 300 L206 352", "M268 196 L306 214 L300 268 L272 316 L238 352", "M206 352 L238 352 L272 316", "M300 150 L316 196 L306 214", "M252 252 L196 268 L150 292"]
+    .forEach((d) => svgEl("path", { d, class: "province-boundary" }, geo));
+  ["M322 118 C300 160 288 196 272 238 C258 276 232 318 206 356 C192 376 178 396 168 414",
+   "M300 168 C292 200 284 228 272 252", "M322 196 C306 224 292 244 274 260", "M330 228 C312 244 296 254 278 264", "M316 262 C298 276 282 288 264 300"]
+    .forEach((d, i) => svgEl("path", { d, class: "river" + (i === 0 ? " river-main" : "") }, geo));
+  const riverG = counter(svgEl("g", null, geo), 226, 322, 58, fadeBetween(0, 0.1, 5, 9));
+  const riverLabel = svgEl("text", { class: "river-label", "text-anchor": "middle" }, riverG);
+  riverLabel.textContent = "River Indus";
+  const deco = svgEl("g", { class: "geo-deco" }, geo);
+  for (let i = 0; i < 46; i++) {
+    const mx = 58 + ((i * 61) % 250), my = 104 + ((i * 43) % 150);
     if (mx > 210 && my > 190) continue;
-    const m = document.createElementNS(svgNS, "path");
-    m.setAttribute("d", "M" + (mx - 9) + " " + (my + 7) + " L" + mx + " " + (my - 8) + " L" + (mx + 9) + " " + (my + 7) + " Z");
-    m.setAttribute("class", "mountain"); geo.appendChild(m); }
-  for (let i = 0; i < 70; i++) { const d = document.createElementNS(svgNS, "circle");
-    d.setAttribute("cx", String(196 + ((i * 29) % 96))); d.setAttribute("cy", String(292 + ((i * 41) % 118)));
-    d.setAttribute("r", "1.5"); d.setAttribute("class", "desert-dot"); geo.appendChild(d); }
-  [["GILGIT-BALTISTAN", 318, 104], ["AJK", 356, 150], ["KHYBER PAKHTUNKHWA", 232, 146], ["PUNJAB", 272, 262], ["BALOCHISTAN", 122, 306], ["SINDH", 182, 362]].forEach(([name, x, y]) => {
-    const t = document.createElementNS(svgNS, "text");
-    t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("class", "province-label" + (name.length > 12 ? " province-label-long" : ""));
-    t.textContent = name; geo.appendChild(t);
-  });
-  svg.appendChild(geo);
-  const towns = [["Hyderabad",187,393],["Sukkur",198,333],["Bahawalpur",261,290],["Sargodha",283,221],["Abbottabad",295,168],["Gilgit",319,123],["Gwadar",53,400],["Dera Ghazi Khan",243,228],["Khuzdar",118,338],["Turbat",72,372],["Mardan",272,164],["Mingora",282,142],["Muzaffarabad",330,158],["Skardu",342,108],["Rahim Yar Khan",238,306],["Nawabshah",196,366]];
-  towns.forEach(([name,x,y,hide])=>{const g=document.createElementNS(svgNS,"g");g.setAttribute("class","town-marker");const c=document.createElementNS(svgNS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","3");c.setAttribute("class","town-core");const t=document.createElementNS(svgNS,"text");t.setAttribute("x",x+7);t.setAttribute("y",y+3);t.setAttribute("class","town-label");t.textContent=hide?"":name;g.append(c,t);svg.appendChild(g);});
-  const roadPairs = [["karachi","multan"],["multan","lahore"],["lahore","gujranwala"],["gujranwala","sialkot"],["gujranwala","islamabad"],["islamabad","rawalpindi"],["islamabad","peshawar"],["lahore","faisalabad"],["faisalabad","multan"],["quetta","multan"],["quetta","karachi"],["peshawar","islamabad"],["karachi","multan"],["quetta","sukkur"]];
-  roadPairs.forEach(([a, b]) => {
-    const ca = state.cities.find((c) => c.id === a), cb = state.cities.find((c) => c.id === b);
-    if (!ca || !cb) return;
-    const mx = (ca.x + cb.x) / 2 + (cb.y - ca.y) * .12, my = (ca.y + cb.y) / 2 - (cb.x - ca.x) * .12;
-    const d = "M" + ca.x + " " + ca.y + " Q" + mx + " " + my + " " + cb.x + " " + cb.y;
-    const casing = document.createElementNS(svgNS, "path");
-    casing.setAttribute("d", d); casing.setAttribute("class", "highway-casing"); svg.appendChild(casing);
-    const ln = document.createElementNS(svgNS, "path");
-    ln.setAttribute("d", d); ln.setAttribute("class", "highway"); svg.appendChild(ln);
-  });
+    svgEl("path", { d: "M" + (mx - 9) + " " + (my + 7) + " L" + mx + " " + (my - 8) + " L" + (mx + 9) + " " + (my + 7) + " Z", class: "mountain" }, deco);
+  }
+  for (let i = 0; i < 70; i++) {
+    svgEl("circle", { cx: 196 + ((i * 29) % 96), cy: 292 + ((i * 41) % 118), r: 1.5, class: "desert-dot" }, deco);
+  }
+  [["GILGIT-BALTISTAN", 318, 104], ["AJK", 356, 150], ["KHYBER PAKHTUNKHWA", 232, 146], ["PUNJAB", 272, 262], ["BALOCHISTAN", 122, 306], ["SINDH", 182, 362]]
+    .forEach(([name, x, y]) => {
+      const g = counter(svgEl("g", null, geo), x, y, 0, fadeBetween(0, 0.1, 3.2, 6));
+      const t = svgEl("text", { class: "province-label" + (name.length > 12 ? " province-label-long" : "") }, g);
+      t.textContent = name;
+    });
+
+  // Highways between cities (world space, non-scaling stroke via CSS).
+  [["karachi", "multan"], ["multan", "lahore"], ["lahore", "gujranwala"], ["gujranwala", "sialkot"], ["gujranwala", "islamabad"], ["islamabad", "rawalpindi"], ["islamabad", "peshawar"], ["lahore", "faisalabad"], ["faisalabad", "multan"], ["quetta", "multan"], ["quetta", "karachi"], ["quetta", "sukkur"]]
+    .forEach(([a, b]) => {
+      const ca = cityById(a), cb = cityById(b);
+      if (!ca || !cb) return;
+      const mx = (ca.x + cb.x) / 2 + (cb.y - ca.y) * .12, my = (ca.y + cb.y) / 2 - (cb.x - ca.x) * .12;
+      const d = "M" + ca.x + " " + ca.y + " Q" + mx + " " + my + " " + cb.x + " " + cb.y;
+      svgEl("path", { d, class: "highway-casing" }, world);
+      svgEl("path", { d, class: "highway" }, world);
+    });
   [["M-2", 306, 212], ["N-5", 238, 322], ["M-9", 140, 392], ["N-25", 112, 348], ["KKH", 306, 140], ["M-3", 292, 252]].forEach(([name, x, y]) => {
-    const g = document.createElementNS(svgNS, "g"); g.setAttribute("class", "highway-shield");
-    const r = document.createElementNS(svgNS, "rect");
-    r.setAttribute("x", x - 13); r.setAttribute("y", y - 8); r.setAttribute("width", "26"); r.setAttribute("height", "15"); r.setAttribute("rx", "4");
-    const t = document.createElementNS(svgNS, "text");
-    t.setAttribute("x", x); t.setAttribute("y", y + 3.5); t.textContent = name;
-    g.append(r, t); svg.appendChild(g);
+    const g = counter(svgEl("g", { class: "highway-shield" }, world), x, y, 0, fadeBetween(1.2, 2, 7, 11));
+    svgEl("rect", { x: -13, y: -8, width: 26, height: 15, rx: 4 }, g);
+    const t = svgEl("text", { y: 3.5 }, g);
+    t.textContent = name;
   });
+  // Towns appear as you zoom in (nearby places), fade when city detail takes over.
+  [["Hyderabad", 187, 393], ["Sukkur", 198, 333], ["Bahawalpur", 261, 290], ["Sargodha", 283, 221], ["Abbottabad", 295, 168], ["Gilgit", 319, 123], ["Gwadar", 53, 400], ["Dera Ghazi Khan", 243, 228], ["Khuzdar", 118, 338], ["Turbat", 72, 372], ["Mardan", 272, 164], ["Mingora", 282, 142], ["Muzaffarabad", 330, 158], ["Skardu", 342, 108], ["Rahim Yar Khan", 238, 306], ["Nawabshah", 196, 366]]
+    .forEach(([name, x, y]) => {
+      const g = counter(svgEl("g", { class: "town-marker" }, world), x, y, 0, fadeBetween(1.5, 2.4, 16, 26));
+      svgEl("circle", { r: 3, class: "town-core" }, g);
+      const t = svgEl("text", { x: 7, y: 3, class: "town-label" }, g);
+      t.textContent = name;
+    });
+
+  // City detail embedded in world space at each city's real location.
   state.cities.forEach((c) => {
-    const g = document.createElementNS(svgNS, "g");
-    g.setAttribute("class", "city-marker");
-    g.setAttribute("tabindex", "0");
-    g.setAttribute("role", "button");
-    g.setAttribute("aria-label", c.name + ", " + countFor(c.id) + " buildings");
-    const halo = document.createElementNS(svgNS, "circle");
-    halo.setAttribute("cx", c.x); halo.setAttribute("cy", c.y);
-    halo.setAttribute("r", String(13 + Math.min(10, countFor(c.id) * 2)));
-    halo.setAttribute("class", "halo");
-    const core = document.createElementNS(svgNS, "circle");
-    core.setAttribute("cx", c.x); core.setAttribute("cy", c.y); core.setAttribute("r", "6");
-    core.setAttribute("class", "core");
-    const label = document.createElementNS(svgNS, "text");
-    label.setAttribute("x", String(c.x + (c.dx || 12))); label.setAttribute("text-anchor", c.anchor || "start"); label.setAttribute("y", String(c.y + 1 + (c.dy || 0)));
+    const nearCam = Math.hypot(c.x - state.camX, c.y - state.camY) < 30;
+    if (c.id === state.city || (camRatio() >= 5 && nearCam)) drawCityDetail(world, c);
+  });
+
+  // City markers on top, counter-scaled; click flies camera there (no scene switch).
+  state.cities.forEach((c) => {
+    const g = svgEl("g", { class: "city-marker", tabindex: "0", role: "button", "aria-label": c.name + ", " + countFor(c.id) + " buildings, " + cityCapacity(c) + " plots" }, world);
+    counter(g, c.x, c.y, 0, fadeBetween(0, 0.1, 13, 22));
+    svgEl("circle", { r: 13 + Math.min(10, countFor(c.id) * 2), class: "halo" }, g);
+    svgEl("circle", { r: 6, class: "core" }, g);
+    const label = svgEl("text", { x: c.dx || 12, y: 1 + (c.dy || 0), "text-anchor": c.anchor || "start" }, g);
     label.textContent = c.name;
-    const count = document.createElementNS(svgNS, "text");
-    count.setAttribute("x", String(c.x + (c.dx || 12))); count.setAttribute("text-anchor", c.anchor || "start"); count.setAttribute("y", String(c.y + 15 + (c.dy || 0)));
-    count.setAttribute("class", "count");
-    count.textContent = countFor(c.id) + " buildings";
-    g.append(halo, core, label, count);
+    const count = svgEl("text", { x: c.dx || 12, y: 15 + (c.dy || 0), "text-anchor": c.anchor || "start", class: "count" }, g);
+    count.textContent = countFor(c.id) + " buildings · " + cityCapacity(c) + " plots";
     g.addEventListener("click", () => selectCity(c.id));
     g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectCity(c.id); } });
-    svg.appendChild(g);
   });
-  window.__pkSvg = svg;
+
   stage.appendChild(svg);
+  window.__worldSvg = svg;
 }
 
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -358,13 +366,13 @@ function svgEl(tag, attrs, parent) {
 }
 function hashSeed(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return Math.abs(h); }
 function rng(seed) { let s = seed || 1; return () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
-const ISO_C = [5.875, 3.525];
+const ISO_C = [0, 0];
 function rotGrid(gx, gy) {
   const a = (state.orbit || 0) * Math.PI / 180;
   const dx = gx - ISO_C[0], dy = gy - ISO_C[1];
   return [ISO_C[0] + dx * Math.cos(a) - dy * Math.sin(a), ISO_C[1] + dx * Math.sin(a) + dy * Math.cos(a)];
 }
-const iso = (gx, gy) => { const r = rotGrid(gx, gy); return [870 + (r[0] - r[1]) * 74, 40 + (r[0] + r[1]) * 37]; };
+const iso = (gx, gy) => { const r = rotGrid(gx, gy); return [(r[0] - r[1]) * 74, (r[0] + r[1]) * 37]; };
 const pts = (arr) => arr.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
@@ -434,6 +442,10 @@ function drawBuilding(parent, cx, cy, opt) {
   svgEl("polygon", { points: pts([tLeft, tBottom, bottom, left]), fill: tone[0], stroke: "rgba(255,255,255,.10)", "stroke-width": .7 }, g);
   svgEl("polygon", { points: pts([tBottom, tRight, right, bottom]), fill: tone[1], stroke: "rgba(255,255,255,.12)", "stroke-width": .7 }, g);
 
+  svgEl("polygon", { points: pts([tLeft, tBottom, [tBottom[0], tBottom[1] + h * .45], [tLeft[0], tLeft[1] + h * .45]]), fill: "rgba(255,255,255,.07)" }, g);
+  svgEl("polygon", { points: pts([[tBottom[0], tBottom[1] + h * .62], [tRight[0], tRight[1] + h * .62], right, bottom]), fill: "rgba(0,0,0,.20)" }, g);
+  svgEl("line", { x1: tBottom[0], y1: tBottom[1], x2: bottom[0], y2: bottom[1], stroke: "rgba(255,255,255,.30)", "stroke-width": 1.6 }, g);
+  svgEl("line", { x1: tLeft[0], y1: tLeft[1], x2: left[0], y2: left[1], stroke: "rgba(0,0,0,.35)", "stroke-width": 1.2 }, g);
   faceWindows(g, tLeft, tBottom, h, rand, opt.lit, opt.dim);
   faceWindows(g, tBottom, tRight, h, rand, opt.lit, opt.dim);
 
@@ -469,6 +481,10 @@ function drawBuilding(parent, cx, cy, opt) {
   }
 
   svgEl("polygon", { points: pts([tTop, tRight, tBottom, tLeft]), fill: tone[2], stroke: "rgba(255,255,255,.20)", "stroke-width": .9 }, g);
+  const par = [[cx, cy - b * .86 - h - 7], [cx + a * .86, cy - h - 7], [cx, cy + b * .86 - h - 7], [cx - a * .86, cy - h - 7]];
+  svgEl("polygon", { points: pts([par[3], par[2], [par[2][0], par[2][1] + 7], [par[3][0], par[3][1] + 7]]), fill: "rgba(0,0,0,.30)" }, g);
+  svgEl("polygon", { points: pts([par[2], par[1], [par[1][0], par[1][1] + 7], [par[2][0], par[2][1] + 7]]), fill: "rgba(0,0,0,.18)" }, g);
+  svgEl("polygon", { points: pts(par), fill: tone[2], stroke: "rgba(255,255,255,.28)", "stroke-width": 1 }, g);
   const inner = [[cx, cy - b * .72 - h], [cx + a * .72, cy - h], [cx, cy + b * .72 - h], [cx - a * .72, cy - h]];
   svgEl("polygon", { points: pts(inner), fill: "none", stroke: "rgba(0,0,0,.28)", "stroke-width": 2 }, g);
 
@@ -598,6 +614,8 @@ function drawEmptyPlot(parent, cx, cy, opt) {
     class: "plot3d", tabindex: "0", role: "button",
     "aria-label": "Khaali plot, " + opt.area + ", " + opt.cityName + " — apna business yahan add karo"
   }, parent);
+  svgEl("polygon", { points: pts([[cx - 84, cy], [cx, cy + 42], [cx, cy + 54], [cx - 84, cy + 12]]), fill: state.mode === "day" ? "#8a9a7d" : "#11161a" }, g);
+  svgEl("polygon", { points: pts([[cx, cy + 42], [cx + 84, cy], [cx + 84, cy + 12], [cx, cy + 54]]), fill: state.mode === "day" ? "#9db08e" : "#161d20" }, g);
   svgEl("polygon", { points: pts([[cx, cy - 42], [cx + 84, cy], [cx, cy + 42], [cx - 84, cy]]), fill: state.mode === "day" ? (opt.crane ? "#d6c7a8" : "#bbd3ae") : (opt.crane ? "#2a241c" : "#1c2420"), stroke: "rgba(255,255,255,.45)", "stroke-width": 1.1, "stroke-dasharray": "5 3" }, g);
   svgEl("polygon", { points: pts([[cx, cy - 32], [cx + 64, cy], [cx, cy + 32], [cx - 64, cy]]), fill: state.mode === "day" ? (opt.crane ? "#e2d3b3" : "#cde0c0") : (opt.crane ? "#33291d" : "#232d28"), opacity: .85 }, g);
   const fence = [[cx - 84, cy], [cx, cy + 42], [cx + 84, cy]];
@@ -669,265 +687,277 @@ function drawCityGate(parent, cityName, gx, gy) {
   t.textContent = label;
 }
 
-const CITY_COLS = [0, 2.35, 4.7, 7.05, 9.4, 11.75];
-const CITY_ROWS = [0, 2.35, 4.7, 7.05];
-const plotKey = (gx, gy) => gx + "," + gy;
 const STYLE_DIMS = {
   shop: { a: 72, hMul: 1.35 }, restaurant: { a: 78, hMul: 1.1 }, salon: { a: 68, hMul: 1.4 },
   clinic: { a: 74, hMul: 1.5 }, office: { a: 64, hMul: 1.95 }, warehouse: { a: 92, hMul: .75 }
 };
-function citySlots() {
+/* Procedural unlimited city grid: base capacity 132–208 plots per major city,
+   expanding outward automatically as plots fill. Slots generated on demand. */
+function cityBaseGrid(city) {
+  if (city.id === "karachi" || city.id === "lahore") return { cols: 16, rows: 13 };
+  if (["islamabad", "rawalpindi", "faisalabad", "multan", "peshawar"].includes(city.id)) return { cols: 14, rows: 12 };
+  return { cols: 12, rows: 11 };
+}
+function cityGrid(city) {
+  const base = cityBaseGrid(city);
+  let cols = base.cols, rows = base.rows;
+  const need = countFor(city.id) + 36;
+  let turn = 0;
+  while (cols * rows < need) { if (turn++ % 2 === 0) cols++; else rows++; }
+  return { cols, rows, capacity: cols * rows };
+}
+function cityCapacity(city) { return cityGrid(city).capacity; }
+const plotKey = (gx, gy) => gx.toFixed(2) + "," + gy.toFixed(2);
+function citySlots(city) {
+  const { cols, rows } = cityGrid(city);
   const slots = [];
-  CITY_COLS.forEach((gx) => CITY_ROWS.forEach((gy) => slots.push({ gx, gy, key: plotKey(gx, gy) })));
+  for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+    const gx = (col - (cols - 1) / 2) * PLOT_STEP;
+    const gy = (row - (rows - 1) / 2) * PLOT_STEP;
+    slots.push({ gx, gy, col, row, key: plotKey(gx, gy) });
+  }
   return slots;
 }
 function businessSlotMap(city, list) {
-  const slots = citySlots();
+  const slots = citySlots(city);
   const byKey = new Map(slots.map((s) => [s.key, s]));
+  const centreFirst = slots.slice().sort((a, b) => (a.gx * a.gx + a.gy * a.gy) - (b.gx * b.gx + b.gy * b.gy));
   const map = new Map();
-  const preferred = ["4.7,7.05","9.4,2.35","11.75,4.7","2.35,7.05","7.05,4.7","11.75,7.05","2.35,4.7","4.7,2.35","0,7.05","11.75,0","7.05,2.35","4.7,4.7","9.4,7.05","0,2.35","7.05,0","9.4,0","2.35,0","0,0","4.7,0","11.75,2.35"];
-  list.forEach((b, i) => {
+  list.forEach((b) => {
     let key = b.plot || state.plotByBusiness[b.id];
-    if (!key || !byKey.has(key) || map.has(key)) key = preferred.find((k) => byKey.has(k) && !map.has(k));
-    if (key && byKey.has(key)) map.set(key, b);
+    if (!key || !byKey.has(key) || map.has(key)) {
+      const free = centreFirst.find((s) => !map.has(s.key));
+      key = free ? free.key : null;
+    }
+    if (key) map.set(key, b);
   });
   return map;
 }
+function slotForBusiness(city, b) {
+  const list = state.businesses.filter((x) => x.city === city.id);
+  const map = businessSlotMap(city, list);
+  let found = null;
+  map.forEach((biz, key) => { if (biz.id === b.id) { const [gx, gy] = key.split(",").map(Number); found = { gx, gy, key }; } });
+  return found || { gx: 0, gy: 0, key: plotKey(0, 0) };
+}
 
-function renderCityScene() {
-  const stage = stageViewport();
-  const city = cityById(state.city);
-  const scene = el("div", "city-scene zoom-in");
-  const zones = el("div", "area-zones");
-  zones.setAttribute("aria-label", city.name + " areas");
+/* Real famous areas at approx real relative positions (east/north km from centre)
+   with the real main road connecting them. Positions are approximate, not surveyed. */
+const AREA_GEO = {
+  sialkot: { "Cantt": [2.6, 2.2, "Khawaja Safdar Road"], "Paris Road": [0.7, -0.2, "Paris Road"], "Saddar": [0, 0.4, "Saddar Bazaar Road"], "Kashmir Road": [-1.6, 1.2, "Kashmir Road"], "Daska Road": [-2.2, -2.6, "Daska Road"], "Model Town": [-2.4, 0.2, "Model Town Road"] },
+  lahore: { "Walled City": [-4.2, 3.2, "Circular Road"], "Gulberg": [1.2, 0.2, "Main Boulevard Gulberg"], "Model Town": [-0.6, -4.2, "Model Town Link Road"], "Johar Town": [-3.4, -4.4, "Khayaban-e-Firdousi"], "DHA": [5.2, -3.0, "DHA Main Boulevard"], "Bahria Town": [6.8, -6.2, "Bahria Town Boulevard"] },
+  karachi: { "Saddar": [0, 0.4, "M.A. Jinnah Road"], "Clifton": [-3.2, -3.0, "Khayaban-e-Iqbal"], "DHA": [2.2, -4.2, "Khayaban-e-Ittehad"], "Gulshan-e-Iqbal": [4.4, 3.2, "University Road"], "North Nazimabad": [-1.2, 5.2, "Shahrah-e-Noor Jahan"], "Korangi": [7.2, -1.2, "Korangi Road"] },
+  islamabad: { "Blue Area": [0.4, 0, "Jinnah Avenue"], "F-7": [-2.2, 1.6, "Margalla Road"], "F-10": [-4.4, 0.2, "Khayaban-e-Iqbal"], "G-9": [-3.2, -2.2, "Ibn-e-Sina Road"], "G-11": [-6.2, -1.2, "Srinagar Highway"], "I-8": [3.2, -2.2, "Faizabad Interchange"], "DHA Phase 2": [6.2, -5.2, "Islamabad Expressway"] },
+  rawalpindi: { "Saddar": [0, 0, "Mall Road"], "Satellite Town": [-1.2, 3.2, "Murree Road"], "Chaklala": [3.4, 1.2, "Airport Road"], "Bahria Town": [4.4, -5.2, "GT Road"], "Adiala Road": [-1.2, -4.2, "Adiala Road"], "Raja Bazaar": [-2.2, 1.2, "Raja Bazaar Road"] },
+  faisalabad: { "D Ground": [0.2, -0.6, "D Ground Main Road"], "Kohinoor City": [2.4, 0.2, "Jaranwala Road"], "Madina Town": [2.2, 2.4, "Susan Road"], "Jinnah Colony": [-2.4, 0.2, "Jinnah Colony Road"], "Peoples Colony": [-0.4, 2.2, "Peoples Colony Road"], "Canal Road": [3.4, -2.2, "Canal Road"] },
+  multan: { "Cantt": [2.4, 2.2, "Cantt Road"], "Gulgasht": [0.2, 3.2, "Gulgasht Avenue"], "Bosan Road": [-2.4, 2.2, "Bosan Road"], "Shah Rukn-e-Alam": [0.2, -3.4, "Shah Rukn-e-Alam Road"], "Old City": [-0.6, 0.2, "Hussain Agahi Road"] },
+  peshawar: { "Saddar": [0.4, -0.4, "Saddar Road"], "University Town": [-3.2, 1.2, "University Road"], "Hayatabad": [-6.4, 0.2, "Ring Road"], "Gulbahar": [2.6, 1.6, "Gulbahar Road"], "Ring Road": [0.4, -3.2, "Ring Road"] },
+  quetta: { "Cantt": [2.6, 1.2, "Cantt Road"], "Jinnah Road": [0, 0.2, "Jinnah Road"], "Brewery Road": [-3.2, 0.4, "Brewery Road"], "Sariab Road": [-0.6, -3.2, "Sariab Road"] },
+  gujranwala: { "Satellite Town": [2.6, 0.6, "Satellite Town Road"], "GT Road": [0, 1.2, "GT Road"], "Model Town": [-2.6, 0.2, "Model Town Road"], "Wapda Town": [0.4, -3.2, "Wapda Town Road"], "Civil Lines": [-1.2, 2.2, "Civil Lines Road"] }
+};
+function areaGeo(city, area) {
+  const m = AREA_GEO[city.id];
+  if (m && m[area]) return m[area];
+  const i = Math.max(0, city.areas.indexOf(area));
+  const a = i * 1.047;
+  return [Math.cos(a) * 3, Math.sin(a) * 3, ""];
+}
+
+function areaSector(city, area) {
+  const { cols, rows } = cityGrid(city);
+  const n = city.areas.length;
+  const sCols = n <= 4 ? 2 : 3, sRows = Math.ceil(n / sCols);
+  const i = Math.max(0, city.areas.indexOf(area));
+  const gxMin = -(cols - 1) / 2 * PLOT_STEP, gyMin = -(rows - 1) / 2 * PLOT_STEP;
+  const gw = cols * PLOT_STEP / sCols, gh = rows * PLOT_STEP / sRows;
+  return { gx: gxMin + (i % sCols) * gw, gy: gyMin + Math.floor(i / sCols) * gh, gw, gh, index: i };
+}
+function areaLocalCenter(city, area) {
+  const g = areaGeo(city, area);
+  return [g[0] * 430, -g[1] * 270];
+}
+function nearestArea(city, lx, ly) {
+  let best = city.areas[0], bd = 1e18;
   city.areas.forEach((a) => {
-    const n = state.businesses.filter((b) => b.city === city.id && b.area === a).length;
-    const chip = el("button", "area-zone" + (state.area === a ? " active" : ""), a + (n ? " · " + n : ""));
-    chip.type = "button";
-    chip.setAttribute("aria-pressed", state.area === a ? "true" : "false");
-    chip.addEventListener("click", () => selectArea(state.area === a ? null : a));
-    zones.appendChild(chip);
+    const c = areaLocalCenter(city, a);
+    const d = (c[0] - lx) ** 2 + (c[1] - ly) ** 2;
+    if (d < bd) { bd = d; best = a; }
   });
-  $("stage").appendChild(zones);
-  const list = filteredBusinesses().filter((b) => b.city === city.id);
-  if (!list.length) {
-    const empty = el("div", "empty-banner");
-    empty.append(el("strong", null, "Is sheher mein abhi koi building nahi — "),
-      el("span", null, "khaali plots tayyar hain, pehli building tumhari ho sakti hai."));
-    const cta = el("button", "btn primary small", "+ Apna business list karo");
-    cta.type = "button";
-    cta.addEventListener("click", () => openModal("business", { city: city.id }));
-    empty.appendChild(cta);
-    scene.appendChild(empty);
-  }
+  return best;
+}
 
-  const svg = svgEl("svg", { viewBox: fitViewBox(870, 330, 1180), class: "iso-svg", role: "img", "aria-label": city.name + " full virtual city map", preserveAspectRatio: "xMidYMid slice" });
-  const defs = svgEl("defs", null, svg);
-  const sky = svgEl("linearGradient", { id: "skyGrad", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-  (state.mode === "day" ? [["0%", "#7dd3fc"], ["20%", "#bae6fd"], ["27%", "#e8e6da"], ["34%", "#d6d3c8"], ["100%", "#c9c6b8"]] : [["0%", "#11151b"], ["22%", "#101216"], ["30%", "#141619"], ["100%", "#121416"]]).forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, sky));
-  const glow = svgEl("radialGradient", { id: "lampGlow" }, defs);
-  [["0%", "rgba(253,230,138,.55)"], ["100%", "rgba(253,230,138,0)"]].forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, glow));
-  svgEl("rect", { x: -2400, y: -1600, width: 6600, height: 4200, fill: "url(#skyGrad)", class: "sky-rect" }, svg);
+function drawCityDetail(world, city) {
+  const g = svgEl("g", { class: "city-detail", "data-city": city.id, transform: "translate(" + city.x + " " + city.y + ") scale(" + DETAIL_SCALE + ")" }, world);
+  g.style.display = "none";
+  const items = [];
+  const { cols, rows, capacity } = cityGrid(city);
+  const gxMin = -(cols - 1) / 2 * PLOT_STEP, gxMax = -gxMin;
+  const gyMin = -(rows - 1) / 2 * PLOT_STEP, gyMax = -gyMin;
+  const m = PLOT_STEP * 1.15;
+  const corners = [iso(gxMin - m, gyMin - m), iso(gxMax + m, gyMin - m), iso(gxMax + m, gyMax + m), iso(gxMin - m, gyMax + m)];
+  svgEl("polygon", { points: pts([corners[3], corners[2], [corners[2][0], corners[2][1] + 110], [corners[3][0], corners[3][1] + 110]]), fill: state.mode === "day" ? "#a8a499" : "#0b0c0d" }, g);
+  svgEl("polygon", { points: pts([corners[1], corners[2], [corners[2][0], corners[2][1] + 110], [corners[1][0], corners[1][1] + 110]]), fill: state.mode === "day" ? "#b8b4a8" : "#101214" }, g);
+  svgEl("polygon", { points: pts(corners), fill: state.mode === "day" ? "#d6d3c8" : "#232a2e", stroke: "rgba(255,255,255,.16)", "stroke-width": 3 }, g);
 
-  const randSky = rng(hashSeed(city.id + "sky"));
-  const skyLayer = svgEl("g", { class: "layer-sky" }, svg);
-  if (state.mode === "day") {
-    const sunGlow = svgEl("radialGradient", { id: "sunGlow" }, defs);
-    [["0%", "rgba(253,224,71,.85)"], ["45%", "rgba(253,224,71,.35)"], ["100%", "rgba(253,224,71,0)"]].forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, sunGlow));
-    svgEl("circle", { cx: 1520, cy: -210, r: 230, fill: "url(#sunGlow)", class: "sun-glow" }, skyLayer);
-    for (let i = 0; i < 12; i++) {
-      const ang = i * Math.PI / 6;
-      svgEl("line", { x1: 1520 + Math.cos(ang) * 74, y1: -210 + Math.sin(ang) * 74, x2: 1520 + Math.cos(ang) * 102, y2: -210 + Math.sin(ang) * 102, stroke: "rgba(245,158,11,.75)", "stroke-width": 6, "stroke-linecap": "round", class: "sun-ray" }, skyLayer);
-    }
-    svgEl("circle", { cx: 1520, cy: -210, r: 58, fill: "#fde047", stroke: "#f59e0b", "stroke-width": 4, class: "sun-disc" }, skyLayer);
-    svgEl("circle", { cx: 1502, cy: -228, r: 18, fill: "rgba(255,255,255,.55)" }, skyLayer);
-    [[420, -250, 1.15], [900, -310, .85], [1180, -150, .7], [180, -140, .65]].forEach((cl) => {
-      const cg = svgEl("g", { class: "cloud", opacity: .92 }, skyLayer);
-      [[0, 0, 52], [48, 8, 40], [-48, 10, 38], [16, -18, 36]].forEach((p) => {
-        svgEl("ellipse", { cx: cl[0] + p[0] * cl[2], cy: cl[1] + p[1] * cl[2], rx: p[2] * cl[2], ry: p[2] * .42 * cl[2], fill: "#ffffff" }, cg);
-      });
-    });
-    [[640, -190], [700, -215], [760, -185]].forEach((bd) => {
-      svgEl("path", { d: "M " + (bd[0] - 14) + " " + bd[1] + " Q " + (bd[0] - 5) + " " + (bd[1] - 9) + " " + bd[0] + " " + bd[1] + " Q " + (bd[0] + 5) + " " + (bd[1] - 9) + " " + (bd[0] + 14) + " " + bd[1], fill: "none", stroke: "rgba(51,65,85,.65)", "stroke-width": 2.4, "stroke-linecap": "round" }, skyLayer);
-    });
-  } else {
-    for (let i = 0; i < 32; i++) {
-      svgEl("circle", { cx: -60 + randSky() * 1560, cy: -120 + randSky() * 220, r: randSky() * 1.4 + .4, fill: "rgba(255,255,255,.5)", opacity: .25 + randSky() * .5 }, skyLayer);
-    }
-    svgEl("circle", { cx: 1360, cy: -52, r: 24, fill: "#e7e5d8", opacity: .9 }, skyLayer);
-    svgEl("circle", { cx: 1351, cy: -59, r: 20, fill: "#11151b", opacity: .88 }, skyLayer);
+  // Streets: one path for the minor grid, avenues every 3 blocks.
+  let minor = "", avenue = "";
+  for (let col = 0; col <= cols; col++) {
+    const gx = gxMin - PLOT_STEP / 2 + col * PLOT_STEP;
+    const a = iso(gx, gyMin - m), b = iso(gx, gyMax + m);
+    const seg = "M" + a[0].toFixed(0) + " " + a[1].toFixed(0) + "L" + b[0].toFixed(0) + " " + b[1].toFixed(0);
+    if (col % 3 === 0) avenue += seg; else minor += seg;
   }
-  let sx = -90;
-  while (sx < 1540) {
-    const w = 34 + randSky() * 58, h = 60 + randSky() * 150;
-    svgEl("rect", { x: sx, y: 300 - h, width: w, height: h, fill: state.mode === "day" ? "#94a3b8" : "#141a20", opacity: state.mode === "day" ? .30 : .42 }, skyLayer);
-    for (let wy = 300 - h + 9; wy < 292; wy += 13) {
-      for (let wx = sx + 6; wx < sx + w - 6; wx += 11) {
-        if (state.mode !== "day" && randSky() < .3) svgEl("rect", { x: wx, y: wy, width: 4, height: 5.4, fill: "rgba(251,191,36,.45)" }, skyLayer);
+  for (let row = 0; row <= rows; row++) {
+    const gy = gyMin - PLOT_STEP / 2 + row * PLOT_STEP;
+    const a = iso(gxMin - m, gy), b = iso(gxMax + m, gy);
+    const seg = "M" + a[0].toFixed(0) + " " + a[1].toFixed(0) + "L" + b[0].toFixed(0) + " " + b[1].toFixed(0);
+    if (row % 3 === 0) avenue += seg; else minor += seg;
+  }
+  svgEl("path", { d: minor, class: "street-minor" }, g);
+  svgEl("path", { d: avenue, class: "street-avenue" }, g);
+
+  // Real main roads from city centre to each real area (approx positions).
+  city.areas.forEach((area) => {
+    const c = areaLocalCenter(city, area);
+    const road = areaGeo(city, area)[2];
+    if (Math.hypot(c[0], c[1]) > 60) {
+      svgEl("line", { x1: 0, y1: 0, x2: c[0], y2: c[1], class: "main-road-casing" }, g);
+      svgEl("line", { x1: 0, y1: 0, x2: c[0], y2: c[1], class: "main-road" }, g);
+      svgEl("line", { x1: 0, y1: 0, x2: c[0], y2: c[1], class: "main-road-dash" }, g);
+      if (road) {
+        let ang = Math.atan2(c[1], c[0]) * 180 / Math.PI;
+        if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+        const rl = svgEl("text", { x: c[0] * .55, y: c[1] * .55 - 14, "text-anchor": "middle", class: "road-name-label", transform: "rotate(" + ang.toFixed(1) + " " + (c[0] * .55) + " " + (c[1] * .55 - 14) + ")" }, g);
+        rl.textContent = road;
       }
     }
-    sx += w + 4 + randSky() * 16;
-  }
-
-  const cityLayer = svgEl("g", { class: "layer-city" }, svg);
-  const outer = [iso(-26, -22), iso(38, -22), iso(38, 30), iso(-26, 30)];
-  svgEl("polygon", { points: pts(outer), fill: state.mode === "day" ? "#c9c6b8" : "#141619" }, cityLayer);
-  const slab = [iso(-2.1, 9.15), iso(13.85, 9.15), iso(13.85, 9.15), iso(-2.1, 9.15)];
-  const ground = [iso(-2.1, -2.1), iso(13.85, -2.1), iso(13.85, 9.15), iso(-2.1, 9.15)];
-  svgEl("polygon", { points: pts([ground[3], ground[2], [ground[2][0], ground[2][1] + 26], [ground[3][0], ground[3][1] + 26]]), fill: state.mode === "day" ? "#a8a499" : "#0b0c0d" }, cityLayer);
-  svgEl("polygon", { points: pts([ground[1], ground[2], [ground[2][0], ground[2][1] + 26], [ground[1][0], ground[1][1] + 26]]), fill: state.mode === "day" ? "#b8b4a8" : "#101214" }, cityLayer);
-  svgEl("polygon", { points: pts(ground), fill: state.mode === "day" ? "#d6d3c8" : "#191c1e", stroke: "rgba(255,255,255,.14)", "stroke-width": 1.4 }, cityLayer);
-
-  function roadStrip(g1, g2, vertical) {
-    const c = vertical
-      ? [iso(g1, -14), iso(g2, -14), iso(g2, 20), iso(g1, 20)]
-      : [iso(-14, g1), iso(26, g1), iso(26, g2), iso(-14, g2)];
-    svgEl("polygon", { points: pts(c), fill: state.mode === "day" ? "#9ca3af" : "#0e1012", stroke: "rgba(255,255,255,.08)", "stroke-width": .9 }, cityLayer);
-    const mid = (g1 + g2) / 2;
-    const from = -13.8, to = vertical ? 19.8 : 25.8;
-    for (let t = from; t < to; t += .66) {
-      const p1 = vertical ? iso(mid, t) : iso(t, mid);
-      const p2 = vertical ? iso(mid, t + .32) : iso(t + .32, mid);
-      svgEl("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: "rgba(253,230,138,.5)", "stroke-width": 2.4, "stroke-linecap": "round" }, cityLayer);
-    }
-    [-1, 1].forEach((side) => {
-      const e = mid + side * ((g2 - g1) / 2 - .05);
-      const p1 = vertical ? iso(e, -14) : iso(-14, e);
-      const p2 = vertical ? iso(e, 20) : iso(26, e);
-      svgEl("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: "rgba(255,255,255,.20)", "stroke-width": 1.6 }, cityLayer);
-    });
-  }
-  [-1.65, .7, 3.05, 5.4, 7.75, 10.1, 12.45].forEach((g) => roadStrip(g, g + .95, true));
-  [-1.65, .7, 3.05, 5.4, 7.75].forEach((g) => roadStrip(g, g + .95, false));
-
-  const slots = citySlots();
-  slots.forEach((s) => {
-    const c = iso(s.gx, s.gy);
-    svgEl("polygon", {
-      points: pts([[c[0], c[1] - 44], [c[0] + 88, c[1]], [c[0], c[1] + 44], [c[0] - 88, c[1]]]),
-      fill: state.mode === "day" ? "#e7e5da" : "#242729", stroke: "rgba(255,255,255,.10)", "stroke-width": 1
-    }, cityLayer);
-    svgEl("polygon", {
-      points: pts([[c[0], c[1] - 37], [c[0] + 74, c[1]], [c[0], c[1] + 37], [c[0] - 74, c[1]]]),
-      fill: "none", stroke: "rgba(255,255,255,.06)", "stroke-width": 1
-    }, cityLayer);
+  });
+  // Area districts at approx real positions.
+  const tints = ["rgba(34,197,94,.10)", "rgba(245,158,11,.10)", "rgba(56,189,248,.10)", "rgba(244,114,182,.09)", "rgba(45,212,191,.10)", "rgba(250,204,21,.09)", "rgba(96,165,250,.10)"];
+  city.areas.forEach((area, i) => {
+    const center = areaLocalCenter(city, area);
+    const dg = svgEl("g", { class: "area-district" + (state.area === area && state.city === city.id ? " active" : ""), "data-area": area, tabindex: "0", role: "button", "aria-label": area + " area dekho" }, g);
+    svgEl("ellipse", { cx: center[0], cy: center[1], rx: 330, ry: 185, fill: tints[i % tints.length], class: "area-district-fill" }, dg);
+    const cnt = state.businesses.filter((b) => b.city === city.id && b.area === area).length;
+    const label = svgEl("text", { x: center[0], y: center[1] - 150, "text-anchor": "middle", class: "area-district-label" }, dg);
+    label.textContent = area.toUpperCase();
+    const sub = svgEl("text", { x: center[0], y: center[1] - 96, "text-anchor": "middle", class: "area-district-sub" }, dg);
+    sub.textContent = cnt ? cnt + (cnt === 1 ? " building" : " buildings") : "khaali plots";
+    dg.addEventListener("click", () => { state.city = city.id; selectArea(state.area === area ? null : area); });
+    dg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); state.city = city.id; selectArea(state.area === area ? null : area); } });
   });
 
-  const areaCenters = [];
-  {
-    const n = city.areas.length;
-    const cols = n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
-    const gx0 = -2.1, gy0 = -2.1, gw = 15.95 / cols, gh = 11.25 / rows;
-    const tints = ["rgba(34,197,94,.07)","rgba(245,158,11,.07)","rgba(56,189,248,.07)","rgba(244,114,182,.06)","rgba(167,139,250,.06)","rgba(45,212,191,.07)"];
-    city.areas.forEach((area, i) => {
-      const cx0 = gx0 + (i % cols) * gw, cy0 = gy0 + Math.floor(i / cols) * gh;
-      const corners = [iso(cx0, cy0), iso(cx0 + gw, cy0), iso(cx0 + gw, cy0 + gh), iso(cx0, cy0 + gh)];
-      const dg = svgEl("g", { class: "area-district" + (state.area === area ? " active" : ""), "data-area": area, tabindex: "0", role: "button", "aria-label": area + " area dekho" }, cityLayer);
-      svgEl("polygon", { points: pts(corners), fill: tints[i % tints.length], class: "area-district-fill" }, dg);
-      const center = iso(cx0 + gw / 2, cy0 + gh / 2);
-      areaCenters.push(center);
-      const cnt = state.businesses.filter((b) => b.city === city.id && b.area === area).length;
-      const label = svgEl("text", { x: center[0], y: center[1] - 86, "text-anchor": "middle", class: "area-district-label" }, dg);
-      label.textContent = area.toUpperCase();
-      const sub = svgEl("text", { x: center[0], y: center[1] - 62, "text-anchor": "middle", class: "area-district-sub" }, dg);
-      sub.textContent = cnt ? cnt + (cnt === 1 ? " building" : " buildings") : "khaali plots";
-      dg.addEventListener("click", () => selectArea(state.area === area ? null : area));
-      dg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectArea(state.area === area ? null : area); } });
-    });
-    for (let i = 0; i + 1 < areaCenters.length; i++) {
-      const a = areaCenters[i], b = areaCenters[i + 1];
-      svgEl("line", { x1: a[0], y1: a[1] + 26, x2: b[0], y2: b[1] + 26, class: "area-avenue" }, cityLayer);
-    }
-  }
-
+  const q = state.query.toLowerCase();
+  const list = state.businesses.filter((b) => b.city === city.id
+    && (state.category === "All" || b.category === state.category)
+    && (!q || [b.name, b.category, b.area, city.name].join(" ").toLowerCase().includes(q)));
   const bizSlots = businessSlotMap(city, list);
-  const parkKeys = new Set(["0,0", "11.75,7.05"]);
-  const ambientKeys = new Set([]);
-  const randCity = rng(hashSeed(city.id));
+  const slots = citySlots(city);
+  const parkKeys = new Set([plotKey(gxMin, gyMin), plotKey(gxMax, gyMax)]);
   let plotIndex = 0;
-
-  const drawables = slots.slice().sort((p, q) => { const rp = rotGrid(p.gx, p.gy), rq = rotGrid(q.gx, q.gy); return (rp[0] + rp[1]) - (rq[0] + rq[1]); });
+  const drawables = slots.slice().sort((p, qq) => { const rp = rotGrid(p.gx, p.gy), rq = rotGrid(qq.gx, qq.gy); return (rp[0] + rp[1]) - (rq[0] + rq[1]); });
   drawables.forEach((s) => {
     const c = iso(s.gx, s.gy);
+    const w = worldOfLocal(city, c[0], c[1]);
     const b = bizSlots.get(s.key);
+    let node;
     if (parkKeys.has(s.key) && !b) {
-      svgEl("polygon", { points: pts([[c[0], c[1] - 40], [c[0] + 80, c[1]], [c[0], c[1] + 40], [c[0] - 80, c[1]]]), fill: state.mode === "day" ? "#a7c796" : "#15241b", stroke: "rgba(255,255,255,.10)" }, cityLayer);
+      node = svgEl("g", { class: "park-plot" }, g);
+      svgEl("polygon", { points: pts([[c[0], c[1] - 40], [c[0] + 80, c[1]], [c[0], c[1] + 40], [c[0] - 80, c[1]]]), fill: state.mode === "day" ? "#a7c796" : "#15241b", stroke: "rgba(255,255,255,.10)" }, node);
       const rp = rng(hashSeed(city.id + "park" + s.key));
-      [[-34, 4, 1.15], [0, -10, 1.35], [34, 5, 1.05], [-14, 16, .9], [18, 18, .85]].forEach((t) => drawTree(cityLayer, c[0] + t[0], c[1] + t[1], t[2], rp));
-      const pt = svgEl("text", { x: c[0], y: c[1] + 34, "text-anchor": "middle", class: "area-ground-label" }, cityLayer);
-      pt.textContent = "PARK";
-      return;
-    }
-    if (b) {
+      [[-34, 4, 1.15], [0, -10, 1.35], [34, 5, 1.05], [-14, 16, .9], [18, 18, .85]].forEach((t) => drawTree(node, c[0] + t[0], c[1] + t[1], t[2], rp));
+    } else if (b) {
       const seed = hashSeed(b.id + b.name);
       const style = b.buildingStyle || "shop";
       const dims = STYLE_DIMS[style] || STYLE_DIMS.shop;
-      const g = svgEl("g", {
-        class: "biz3d" + (state.selected === b.id ? " selected" : "") + (state.area && b.area !== state.area ? " dimmed" : "") + (state.area && b.area === state.area ? " area-hit" : ""),
+      node = svgEl("g", {
+        class: "biz3d" + (state.selected === b.id ? " selected" : "") + (state.area && state.city === city.id && b.area !== state.area ? " dimmed" : "") + (state.area && state.city === city.id && b.area === state.area ? " area-hit" : ""),
         tabindex: "0", role: "button", "data-business-id": b.id,
         "aria-label": b.name + ", " + b.area + ", " + b.category
-      }, cityLayer);
-      const built = drawBuilding(g, c[0], c[1], {
+      }, g);
+      const built = drawBuilding(node, c[0], c[1], {
         seed, a: dims.a, h: Math.max(90, Math.min(340, (b.height || 118) * dims.hMul)),
         tone: TONES[seed % TONES.length], lit: .62, dim: false,
         shop: RETAIL.includes(b.category), awning: AWNINGS[seed % AWNINGS.length],
         style, accent: b.accent
       });
-      drawSignboard(g, c[0], built.roofY, b.boardName || b.name, state.selected === b.id, b.area + " · " + b.category + (displayBadgeFor(b) ? " · " + displayBadgeFor(b).icon + " " + displayBadgeFor(b).label : ""), b.accent, b.logo);
-      g.addEventListener("click", () => selectBusiness(b.id, true));
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBusiness(b.id, true); } });
-      drawTree(cityLayer, c[0] + 78, c[1] + 24, .8, rng(seed + 11));
+      drawSignboard(node, c[0], built.roofY, b.boardName || b.name, state.selected === b.id, b.area + " · " + b.category + (displayBadgeFor(b) ? " · " + displayBadgeFor(b).icon + " " + displayBadgeFor(b).label : ""), b.accent, b.logo);
+      node.addEventListener("click", () => selectBusiness(b.id, true));
+      node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBusiness(b.id, true); } });
     } else {
-      const area = city.areas[plotIndex % city.areas.length];
-      drawEmptyPlot(cityLayer, c[0], c[1], {
-        cityId: city.id, cityName: city.name, area,
-        crane: plotIndex === 2, fullBoard: plotIndex % 2 === 0, seed: hashSeed(city.id + "plot" + s.key), plotKey: s.key
-      });
+      // Empty plot: simple tile for most, full "Your Business Here" board occasionally.
+      const area = nearestArea(city, c[0], c[1]);
+      if (plotIndex % 14 === 0) {
+        node = drawEmptyPlot(g, c[0], c[1], {
+          cityId: city.id, cityName: city.name, area,
+          crane: plotIndex === 14, fullBoard: true, seed: hashSeed(city.id + "plot" + s.key), plotKey: s.key
+        });
+      } else {
+        node = svgEl("g", { class: "plot3d plot-simple", tabindex: "0", role: "button", "aria-label": "Khaali plot, " + area + ", " + city.name + " — apna business yahan add karo" }, g);
+        svgEl("polygon", { points: pts([[c[0] - 84, c[1]], [c[0], c[1] + 42], [c[0], c[1] + 52], [c[0] - 84, c[1] + 10]]), fill: state.mode === "day" ? "#8a9a7d" : "#11161a" }, node);
+        svgEl("polygon", { points: pts([[c[0], c[1] + 42], [c[0] + 84, c[1]], [c[0] + 84, c[1] + 10], [c[0], c[1] + 52]]), fill: state.mode === "day" ? "#9db08e" : "#161d20" }, node);
+        svgEl("polygon", { points: pts([[c[0], c[1] - 42], [c[0] + 84, c[1]], [c[0], c[1] + 42], [c[0] - 84, c[1]]]), fill: state.mode === "day" ? "#cde0c0" : "#2a3830", stroke: "rgba(255,255,255,.35)", "stroke-width": 1.1, "stroke-dasharray": "5 3" }, node);
+        svgEl("circle", { cx: c[0], cy: c[1] - 6, r: 15, class: "plot-plus-bg" }, node);
+        const plus = svgEl("text", { x: c[0], y: c[1] + 1, "text-anchor": "middle", class: "plot-plus" }, node);
+        plus.textContent = "+";
+        const open = () => openModal("business", { city: city.id, area, plot: s.key });
+        node.addEventListener("click", open);
+        node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      }
       plotIndex++;
     }
+    items.push({ node, wx: w[0], wy: w[1], _vis: true });
   });
 
-  [[1.18, 8.23, 1], [8.23, 8.23, -1], [3.53, 1.18, 1], [12.93, 5.88, -1]].forEach((l) => {
-    const p = iso(l[0], l[1]); drawStreetlight(cityLayer, p[0], p[1], l[2]);
+  [[gxMin + 1, gyMax + .6, 1], [gxMax - 1, gyMax + .6, -1], [0, gyMin - .6, 1]].forEach((l) => {
+    const p = iso(l[0], l[1]); drawStreetlight(g, p[0], p[1], l[2]);
   });
-  const car1 = iso(3.2, 8.23); drawCar(cityLayer, car1[0], car1[1] + 5, "#374151", 1);
-  const car2 = iso(9.8, 8.23); drawCar(cityLayer, car2[0], car2[1] + 4, "#7f1d1d", -1);
-  const gatePos = iso(5.88, 8.75);
-  drawCityGate(cityLayer, city.name, gatePos[0], gatePos[1] + 26);
-  scene.appendChild(svg);
-  stage.appendChild(scene);
-}
-
-
-function renderBreadcrumb() {
-  const nav = $("breadcrumb"); if (!nav) return;
-  nav.textContent = "";
-  const city = state.city ? cityById(state.city) : null;
-  const crumb = (label, active, onClick) => {
-    const b = el("button", "crumb" + (active ? " active" : ""), label);
-    b.type = "button";
-    if (active) b.setAttribute("aria-current", "page");
-    b.addEventListener("click", onClick);
-    return b;
-  };
-  nav.appendChild(crumb("Pakistan", !city, () => goCountry()));
-  if (city) {
-    nav.appendChild(el("span", "crumb-sep", "›"));
-    nav.appendChild(crumb(city.name, !state.area, () => selectArea(null)));
-    if (state.area) {
-      nav.appendChild(el("span", "crumb-sep", "›"));
-      nav.appendChild(crumb(state.area, true, () => {}));
-    }
-  }
+  const car1 = iso(gxMin + 3, gyMax + .55); drawCar(g, car1[0], car1[1] + 5, "#374151", 1);
+  const car2 = iso(gxMax - 3, gyMax + .55); drawCar(g, car2[0], car2[1] + 4, "#7f1d1d", -1);
+  const gatePos = iso(0, gyMax + 1.7);
+  drawCityGate(g, city.name, gatePos[0], gatePos[1] + 26);
+  const cap = svgEl("text", { x: 0, y: iso(0, gyMax + 2.6)[1] + 60, "text-anchor": "middle", class: "city-capacity-label" }, g);
+  cap.textContent = capacity + " plots · " + countFor(city.id) + " buildings · plots unlimited — sheher barhta jayega";
+  window.__cityDetails.push({ city, g, items });
+  return g;
 }
 
 function renderStage() {
-  const city = state.city ? cityById(state.city) : null;
+  renderUnified();
+  applyCamera();
+  renderMapOverlay();
+}
+function renderBreadcrumb() {
+  const nav = $("breadcrumb"); if (!nav) return;
+  nav.textContent = "";
+  const band = zoomLevelName();
+  const mk = (label, fn, current) => {
+    const b = el("button", "crumb" + (current ? " current" : ""), label);
+    b.type = "button";
+    if (current) b.setAttribute("aria-current", "page");
+    if (fn) b.addEventListener("click", fn);
+    nav.appendChild(b);
+  };
+  const sep = () => nav.appendChild(el("span", "crumb-sep", "›"));
+  mk("Pakistan", () => goCountry(), !state.city);
+  if (state.city) {
+    sep();
+    const city = cityById(state.city);
+    mk(city ? city.name : state.city, () => selectCity(state.city), !state.area);
+    if (state.area) { sep(); mk(state.area, null, true); }
+  }
+  sep();
+  const lvl = el("span", "crumb crumb-level", band);
+  nav.appendChild(lvl);
+}
+function renderMapOverlay() {
   renderBreadcrumb();
+  const city = state.city ? cityById(state.city) : null;
+  const r = camRatio();
   $("stageTitle").textContent = city ? city.name + (state.area ? " — " + state.area : "") : "Pakistan";
   $("stageSub").textContent = city
-    ? "Is sheher mein " + countFor(city.id) + " businesses hain · khaali plot lo ya board par click karo"
-    : "Kisi sheher par click karo — poora sheher khul jayega. Bahir ke log bhi listings dekh sakte hain.";
+    ? "Is sheher mein " + countFor(city.id) + " businesses · " + cityCapacity(city) + " plots (unlimited) · khaali plot lo ya board par click karo"
+    : "Drag karke poora Pakistan ghoomo, zoom karke sheher ke andar jao — koi sheher select karna zaroori nahi.";
   const prog = $("cityProgress");
   if (prog) {
     prog.hidden = !city;
@@ -939,9 +969,33 @@ function renderStage() {
     }
   }
   $("feedTitle").textContent = city ? city.name + " feed" : "City feed";
-  if (city) renderCityScene(); else renderMap();
-  applyZoom();
+  const stage = $("stage");
+  stage.querySelectorAll(".area-zones,.empty-banner").forEach((n) => n.remove());
+  state.__ovShown = !!(city && r >= 6);
+  if (!city || r < 6) return;
+  const zones = el("div", "area-zones");
+  zones.setAttribute("aria-label", city.name + " areas");
+  city.areas.forEach((a) => {
+    const n = state.businesses.filter((b) => b.city === city.id && b.area === a).length;
+    const chip = el("button", "area-zone" + (state.area === a ? " active" : ""), a + (n ? " · " + n : ""));
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", state.area === a ? "true" : "false");
+    chip.addEventListener("click", () => selectArea(state.area === a ? null : a));
+    zones.appendChild(chip);
+  });
+  stage.appendChild(zones);
+  if (!countFor(city.id)) {
+    const empty = el("div", "empty-banner");
+    empty.append(el("strong", null, "Is sheher mein abhi koi building nahi — "),
+      el("span", null, cityCapacity(city) + " khaali plots tayyar hain, pehli building tumhari ho sakti hai."));
+    const cta = el("button", "btn primary small", "+ Apna business list karo");
+    cta.type = "button";
+    cta.addEventListener("click", () => openModal("business", { city: city.id }));
+    empty.appendChild(cta);
+    stage.appendChild(empty);
+  }
 }
+
 
 function safeUrl(u) {
   try { const url = new URL(u); return (url.protocol === "https:" || url.protocol === "http:") ? url.href : null; }
@@ -955,7 +1009,7 @@ function renderProfile() {
   card.hidden = false; card.textContent = "";
   const city = cityById(b.city);
   const titleRow = el("div", "profile-title-row");
-  titleRow.append(avatarFor(b.name, b.dp), el("h3", null, b.name), badgeChips(b));
+  titleRow.append(avatarFor(b.name, b.dp, { businessId: b.id, username: b.username, name: b.ownerName || b.name }), el("h3", null, b.name), badgeChips(b));
   card.append(titleRow,
     el("p", "meta", [handleOf(b), categoryIcon(b.category) + " " + b.category, b.area + ", " + (city ? city.name : ""), (b.followers || 0) + " followers", b.ownerName ? "Owner: " + b.ownerName : ""].filter(Boolean).join(" · ")));
   const followRow = el("div", "profile-follow");
@@ -981,6 +1035,119 @@ function renderProfile() {
   if (!actions.children.length) actions.appendChild(el("p", "meta", "Is business ne contact info public nahi rakhi."));
   card.appendChild(actions);
 }
+
+/* Public profile: avatar/naam click -> user profile, About mein businesses + View in Map. */
+function openPublicProfile(ref) {
+  if (!ref) return;
+  if (state.session && ref.username && state.session.username === ref.username) { setView("profile"); return; }
+  const bizs = state.businesses.filter((b) =>
+    (ref.businessId && b.id === ref.businessId) ||
+    (ref.username && b.username === ref.username) ||
+    (ref.name && (b.ownerName === ref.name || b.name === ref.name)));
+  const main = bizs[0] || null;
+  const name = ref.name || (main && (main.ownerName || main.name)) || "Business";
+  const username = ref.username || (main && main.username) || "";
+  const entity = { badges: ref.badges || (main && main.badges) || [], userNumber: ref.userNumber || (main && main.userNumber),
+    displayBadge: main && main.displayBadge, website: main && main.website };
+  const posts = state.posts.filter((pp) => (username && pp.username === username) || pp.business === name || bizs.some((b) => b.id === pp.businessId));
+  const followers = bizs.reduce((n, b) => n + (b.followers || 0), 0);
+  const city = main ? cityById(main.city) : null;
+  const wrap = $("publicProfile"); if (!wrap) return;
+  wrap.textContent = "";
+  const sheet = el("div", "public-profile-sheet");
+  sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", name + " ki profile");
+  const close = el("button", "sheet-close public-close", "✕"); close.type = "button";
+  close.setAttribute("aria-label", "Profile band karo");
+  close.addEventListener("click", closePublicProfile);
+  sheet.appendChild(close);
+  const head = el("div", "public-head");
+  const dpBox = el("div", "dp-box public-dp");
+  dpBox.appendChild(avatarFor(name, ref.dp || (main && main.dp)));
+  const who = el("div", "public-who");
+  const nameRow = el("div", "profile-name-row");
+  nameRow.append(el("h2", null, name), badgeChips(entity));
+  who.append(nameRow);
+  if (username) who.appendChild(el("p", "profile-handle", "@" + username));
+  const stats = el("div", "my-stats public-stats");
+  [[posts.length, "posts"], [followers, "followers"], [bizs.length, "buildings"]].forEach(([n, l]) => {
+    const d = el("div"); d.append(el("strong", null, String(n)), el("span", null, l)); stats.appendChild(d);
+  });
+  who.appendChild(stats);
+  head.append(dpBox, who);
+  sheet.appendChild(head);
+  if (main && main.bio) sheet.appendChild(el("p", "profile-bio", main.bio));
+  if (city) {
+    const chips = el("div", "profile-chips");
+    chips.appendChild(el("span", "city-chip", "⌂ " + city.name + (main.area ? " · " + main.area : "")));
+    sheet.appendChild(chips);
+  }
+  if (main) {
+    const fr = el("div", "profile-actions");
+    fr.appendChild(followButton(main.id, false));
+    sheet.appendChild(fr);
+  }
+  const tabs = el("div", "profile-tabs public-tabs");
+  const panels = {};
+  [["posts", "Posts"], ["about", "About"]].forEach(([id, label], i) => {
+    const t = el("button", "profile-tab public-tab" + (i === 0 ? " active" : ""), label);
+    t.type = "button"; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    t.addEventListener("click", () => {
+      tabs.querySelectorAll(".public-tab").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      t.classList.add("active"); t.setAttribute("aria-selected", "true");
+      Object.keys(panels).forEach((k) => { panels[k].hidden = k !== id; });
+    });
+    tabs.appendChild(t);
+  });
+  sheet.appendChild(tabs);
+  const postsPanel = el("section", "profile-panel");
+  if (!posts.length) postsPanel.appendChild(el("p", "sub public-empty", "Abhi koi post nahi."));
+  else posts.slice(0, 6).forEach((pp) => postsPanel.appendChild(postCard(pp)));
+  panels.posts = postsPanel;
+  const aboutPanel = el("section", "profile-panel"); aboutPanel.hidden = true;
+  if (!bizs.length) aboutPanel.appendChild(el("p", "sub public-empty", "Abhi koi business list nahi hua."));
+  bizs.forEach((b) => {
+    const bc = cityById(b.city);
+    const card = el("article", "public-biz-card");
+    const tRow = el("div", "profile-title-row");
+    tRow.append(avatarFor(b.name, b.dp || b.logo), el("h3", null, b.name), badgeChips(b));
+    card.appendChild(tRow);
+    const styleName = (BUILDING_STYLES.find((x) => x.id === b.buildingStyle) || {}).name || b.buildingStyle || "";
+    card.appendChild(el("p", "meta", [categoryIcon(b.category) + " " + b.category, b.area + ", " + (bc ? bc.name : ""),
+      styleName ? styleName + " building" : "", (b.followers || 0) + " followers"].filter(Boolean).join(" · ")));
+    if (b.bio) card.appendChild(el("p", "sub", b.bio));
+    const acts = el("div", "profile-actions public-biz-actions");
+    const viewBtn = el("button", "btn primary", "View in Map"); viewBtn.type = "button";
+    viewBtn.addEventListener("click", () => { closePublicProfile(); setView("map"); selectBusiness(b.id, true); });
+    acts.appendChild(viewBtn);
+    if (b.showWebsite && b.website && safeUrl(b.website)) {
+      const a = el("a", "btn", "Website"); a.href = safeUrl(b.website); a.target = "_blank"; a.rel = "noopener noreferrer"; acts.appendChild(a);
+    }
+    if (b.showWhatsapp && b.whatsapp) {
+      const a = el("a", "btn", "WhatsApp: " + b.whatsapp);
+      a.href = "https://wa.me/" + b.whatsapp.replace(/[^\d]/g, ""); a.target = "_blank"; a.rel = "noopener noreferrer"; acts.appendChild(a);
+    }
+    if (b.showPhone && b.phone) {
+      const a = el("a", "btn", "Call: " + b.phone);
+      a.href = "tel:" + b.phone.replace(/[^\d+]/g, ""); acts.appendChild(a);
+    }
+    card.appendChild(acts);
+    aboutPanel.appendChild(card);
+  });
+  panels.about = aboutPanel;
+  sheet.append(postsPanel, aboutPanel);
+  wrap.appendChild(sheet);
+  wrap.hidden = false;
+  document.body.classList.add("sheet-open");
+  wrap.addEventListener("click", (e) => { if (e.target === wrap) closePublicProfile(); });
+  close.focus();
+}
+function closePublicProfile() {
+  const wrap = $("publicProfile"); if (!wrap) return;
+  wrap.hidden = true; wrap.textContent = "";
+  document.body.classList.remove("sheet-open");
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePublicProfile(); });
 
 function renderFeed() {
   const wrap = $("feed"); if (!wrap) return;
@@ -1041,8 +1208,14 @@ function nameWithBadges(name, entity) {
 
 function businessById(id) { return state.businesses.find((b) => b.id === id); }
 function postBusiness(p) { return businessById(p.businessId) || state.businesses.find((b) => b.name === p.business); }
-function avatarFor(name, dp) {
-  const a = el("span", "avatar");
+function avatarFor(name, dp, ref) {
+  const a = el("span", "avatar" + (ref ? " avatar-clickable" : ""));
+  if (ref) {
+    a.setAttribute("role", "button"); a.setAttribute("tabindex", "0");
+    a.setAttribute("aria-label", (name || "User") + " ki profile dekho");
+    a.addEventListener("click", (e) => { e.stopPropagation(); openPublicProfile(ref); });
+    a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPublicProfile(ref); } });
+  }
   if (dp) {
     const img = el("img", "avatar-img");
     img.src = dp; img.alt = ""; img.loading = "lazy";
@@ -1051,7 +1224,7 @@ function avatarFor(name, dp) {
   } else {
     a.textContent = (name || "?").trim().charAt(0).toUpperCase();
   }
-  a.setAttribute("aria-hidden", "true");
+  if (!ref) a.setAttribute("aria-hidden", "true");
   return a;
 }
 function handleOf(entity) { return entity && entity.username ? "@" + entity.username : ""; }
@@ -1085,11 +1258,14 @@ function postCard(p) {
 
   const head = el("div", "post-head");
   const ring = el("span", "story-ring head-ring");
-  ring.appendChild(avatarFor(p.business, biz && biz.dp));
+  ring.appendChild(avatarFor(p.business, biz && biz.dp, biz ? { businessId: biz.id, username: biz.username, name: biz.ownerName || biz.name } : { name: p.business }));
   head.appendChild(ring);
   const who = el("div", "post-who");
   const nameRow = el("div", "post-name-row");
-  nameRow.append(el("strong", null, p.business));
+  const postName = el("strong", "profile-link", p.business);
+  postName.setAttribute("role", "button"); postName.setAttribute("tabindex", "0");
+  postName.addEventListener("click", () => openPublicProfile(biz ? { businessId: biz.id, username: biz.username, name: biz.ownerName || biz.name } : { name: p.business }));
+  nameRow.append(postName);
   if (biz) nameRow.appendChild(badgeChips(biz));
   who.append(nameRow, el("span", "post-meta",
     [handleOf(biz), p.area, city ? city.name : ""].filter(Boolean).join(" · ")));
@@ -1279,10 +1455,13 @@ function commentRow(p, c, isReply) {
   const row = el("div", "comment sheet-comment" + (isReply ? " is-reply" : "") + (c.pinned ? " is-pinned" : ""));
   row.dataset.commentId = c.id;
   const dpBiz = state.businesses.find((b) => b.username && c.username && b.username === c.username);
-  row.appendChild(avatarFor(c.name, c.dp || (dpBiz && dpBiz.dp) || (biz && c.name === biz.name ? biz.dp : null)));
+  row.appendChild(avatarFor(c.name, c.dp || (dpBiz && dpBiz.dp) || (biz && c.name === biz.name ? biz.dp : null), { username: c.username, name: c.name, dp: c.dp, badges: c.badges, userNumber: c.userNumber }));
   const mid = el("div", "comment-mid");
   const head = el("div", "comment-head");
-  head.append(el("strong", null, c.name), badgeChips(c));
+  const cName = el("strong", "profile-link", c.name);
+  cName.setAttribute("role", "button"); cName.setAttribute("tabindex", "0");
+  cName.addEventListener("click", () => openPublicProfile({ username: c.username, name: c.name, dp: c.dp, badges: c.badges, userNumber: c.userNumber }));
+  head.append(cName, badgeChips(c));
   if (c.username) head.appendChild(el("span", "comment-handle", "@" + c.username));
   head.appendChild(el("span", "comment-time", timeAgo(c)));
   if (c.pinned) head.appendChild(el("span", "pinned-tag", "📌 Pinned"));
@@ -1352,7 +1531,7 @@ function commentRow(p, c, isReply) {
   return row;
 }
 function demoNote() {
-  alert("Demo account sirf dekhne ke liye hai — apna account banao, phir comment, like aur reply sab milega.");
+  alert("Pehle login karo — phir comment, like aur reply sab milega.");
 }
 function renderCommentSheet() {
   const p = state.posts.find((x) => x.id === state.commentSheetPostId);
@@ -1604,10 +1783,12 @@ function renderSuggest() {
   if (!state.businesses.length) wrap.appendChild(el("p", "sub", "Abhi koi business list nahi hua. Pehli building tumhari ho sakti hai — map par khaali plot lo."));
   state.businesses.slice().sort((a, b) => (b.followers || 0) - (a.followers || 0)).slice(0, 5).forEach((b) => {
     const row = el("div", "suggest-item");
-    row.append(avatarFor(b.name, b.dp));
+    row.append(avatarFor(b.name, b.dp, { businessId: b.id, username: b.username, name: b.ownerName || b.name }));
     const mid = el("div", "suggest-mid");
     const sHead = el("span", "name-badges");
-    sHead.append(el("strong", null, b.name), badgeChips(b));
+    const sName = el("strong", "profile-link", b.name);
+    sName.addEventListener("click", () => openPublicProfile({ businessId: b.id, username: b.username, name: b.ownerName || b.name }));
+    sHead.append(sName, badgeChips(b));
     mid.append(sHead,
       el("span", "post-meta", [handleOf(b), categoryIcon(b.category) + " " + b.category, cityById(b.city)?.name || "", (b.followers || 0) + " followers"].filter(Boolean).join(" · ")));
     row.append(mid, followButton(b.id, true));
@@ -1762,8 +1943,126 @@ function renderBadgeSettings() {
     logoBiz.disabled = !mine.length;
   }
 }
+function profileEmpty(icon, title, sub) {
+  const wrap = el("div", "profile-empty");
+  wrap.append(el("div", "profile-empty-ico", icon), el("strong", null, title), el("p", null, sub));
+  return wrap;
+}
+function myCommentsList() {
+  if (!state.session) return [];
+  const uname = (state.session.username || "").toLowerCase();
+  const name = (state.session.name || "").toLowerCase();
+  const out = [];
+  state.posts.forEach((post) => {
+    (post.comments || []).forEach((c) => {
+      if ((c.username || "").toLowerCase() === uname || (c.name || "").toLowerCase() === name) out.push({ post, comment: c });
+      (c.replies || []).forEach((r) => {
+        if ((r.username || "").toLowerCase() === uname || (r.name || "").toLowerCase() === name) out.push({ post, comment: r, reply: true });
+      });
+    });
+  });
+  return out;
+}
+function postTile(post) {
+  const biz = businessById(post.businessId);
+  const tile = el("button", "profile-post-tile");
+  tile.type = "button";
+  tile.setAttribute("aria-label", post.title || "Post");
+  if (post.imageUrl) {
+    const im = el("img", "profile-tile-img"); im.src = post.imageUrl; im.alt = ""; im.loading = "lazy";
+    tile.appendChild(im);
+  } else {
+    tile.append(el("span", "profile-tile-mark", "▦"), el("span", "profile-tile-title", post.title || ""));
+  }
+  const meta = el("span", "profile-tile-meta", "♥ " + (post.likes || 0) + " · ◯ " + (post.comments || []).reduce((n, c) => n + 1 + ((c.replies || []).length), 0));
+  tile.appendChild(meta);
+  tile.addEventListener("click", () => setView("posts"));
+  return tile;
+}
+function setProfileTab(tab) {
+  state.profileTab = tab;
+  document.querySelectorAll(".profile-tab").forEach((b) => {
+    const on = b.dataset.ptab === tab;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  ["posts", "comments", "saved", "about"].forEach((t) => {
+    const panel = $("ptab-" + t);
+    if (panel) panel.hidden = t !== tab;
+  });
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = el("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    return ok;
+  }
+}
+function profileLink() {
+  const u = state.session && state.session.username ? state.session.username : "";
+  return "https://business.kluzar.com/u/" + u;
+}
+function wireProfileOnce() {
+  const root = $("profileView");
+  if (!root || root.dataset.wired) return;
+  root.dataset.wired = "1";
+  document.querySelectorAll(".profile-tab").forEach((b) =>
+    b.addEventListener("click", () => setProfileTab(b.dataset.ptab)));
+  document.querySelectorAll(".side-nav-item").forEach((b) =>
+    b.addEventListener("click", () => {
+      const nav = b.dataset.nav;
+      if (nav === "map" || nav === "explore") setView("map");
+      else if (nav === "posts") setView("posts");
+      else if (nav === "following") { setView("posts"); setFeedTab("following"); }
+      else if (nav === "settings") { setProfileTab("about"); const sc = $("profileSettings"); if (sc) sc.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else setView("profile");
+    }));
+  const openSettings = () => {
+    setProfileTab("about");
+    const sc = $("profileSettings");
+    if (sc) { sc.scrollIntoView({ behavior: "smooth", block: "start" }); const inp = $("profileNameInput"); if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 350); }
+  };
+  $("editProfileBtn").addEventListener("click", openSettings);
+  $("profileMoreBtn").addEventListener("click", openSettings);
+  $("shareProfileBtn").addEventListener("click", async () => {
+    const ok = await copyText(profileLink());
+    $("shareStatus").textContent = ok ? "Profile link copy ho gaya ✓ " + profileLink() : profileLink();
+  });
+  $("inviteBtn").addEventListener("click", async () => {
+    const text = "Kluzar Business Map par apna plot lo, apni building khari karo: https://business.kluzar.com/";
+    const ok = await copyText(text);
+    $("shareStatus").textContent = ok ? "Invite link copy ho gaya — dost ko bhej do, Ambassador badge tumhara ✓" : text;
+  });
+  $("railListBtn").addEventListener("click", () => openModal("business"));
+  $("saveProfileBtn").addEventListener("click", async () => {
+    if (!state.session) return;
+    if (isDemo()) { $("profileSaveStatus").textContent = "Pehle login karo."; return; }
+    const name = $("profileNameInput").value.trim().slice(0, 60);
+    const bio = $("profileBioInput").value.trim().slice(0, 160);
+    const city = $("profileCitySelect").value;
+    if (name.length < 2) { $("profileSaveStatus").textContent = "Naam kam az kam 2 harf ka likho."; return; }
+    state.session = await Api.updateSession({ name, bio, city });
+    applySession(state.session);
+    renderMyProfile();
+    setProfileTab("about");
+    $("profileSaveStatus").textContent = "Profile save ho gayi ✓";
+  });
+  $("twoFactorToggle").addEventListener("change", async (e) => {
+    if (!state.session) return;
+    if (isDemo()) { e.target.checked = false; $("twoFactorStatus").textContent = "Pehle login karo."; return; }
+    state.session = await Api.updateSession({ twoFactor: !!e.target.checked });
+    $("twoFactorStatus").textContent = e.target.checked
+      ? "2FA on hai — login par email OTP aayega (Brevo) ✓"
+      : "2FA band hai — settings se kabhi bhi on kar sakte ho.";
+  });
+}
 function renderMyProfile() {
   if (!state.session) return;
+  wireProfileOnce();
   const myAv = $("myAvatar"); myAv.textContent = "";
   if (state.session.dp) { const im = el("img", "avatar-img"); im.src = state.session.dp; im.alt = ""; myAv.appendChild(im); }
   else myAv.textContent = (state.session.name || state.session.email || "D").trim().charAt(0).toUpperCase();
@@ -1773,37 +2072,90 @@ function renderMyProfile() {
   const acctBadges = $("accountBadges");
   if (acctBadges) { acctBadges.textContent = ""; acctBadges.appendChild(badgeChips(state.session)); }
   renderBadgeSettings();
-  $("myEmail").textContent = [handleOf(state.session), state.session.email, state.session.userNumber ? "User #" + state.session.userNumber : ""].filter(Boolean).join(" · ");
+  $("myHandle").textContent = handleOf(state.session) || state.session.email;
   const mine = myBusinesses();
   const myIds = new Set(mine.map((b) => b.id));
   const myPosts = state.posts.filter((p) => myIds.has(p.businessId));
+  const myComments = myCommentsList();
+  const homeCity = cityById(state.session.city) || (mine[0] ? cityById(mine[0].city) : null);
+  $("myBio").textContent = state.session.bio || "Apni building, apna board — Pakistan ke business map par.";
+  $("myCityChip").textContent = homeCity ? "⌂ " + homeCity.name + " mein hai" : "⌂ Pakistan";
+  $("myEmail").textContent = [state.session.email, state.session.userNumber ? "User #" + state.session.userNumber : ""].filter(Boolean).join(" · ");
   $("myBizCount").textContent = String(mine.length);
+  $("myBuildingCount").textContent = String(mine.length);
   $("myPostCount").textContent = String(myPosts.length);
+  $("myCommentCount").textContent = String(myComments.length);
   $("myFollowerCount").textContent = String(mine.reduce((n, b) => n + (b.followers || 0), 0));
   $("myFollowingCount").textContent = String(state.following.size);
+  const nameInp = $("profileNameInput"), bioInp = $("profileBioInput"), citySel = $("profileCitySelect");
+  if (nameInp && document.activeElement !== nameInp) nameInp.value = state.session.name || "";
+  if (bioInp && document.activeElement !== bioInp) bioInp.value = state.session.bio || "";
+  if (citySel) {
+    const cur = state.session.city || (mine[0] ? mine[0].city : "sialkot");
+    citySel.textContent = "";
+    state.cities.forEach((c) => { const o = el("option", null, c.name); o.value = c.id; citySel.appendChild(o); });
+    citySel.value = state.cities.some((c) => c.id === cur) ? cur : "sialkot";
+  }
+  const tf = $("twoFactorToggle");
+  if (tf) tf.checked = !!state.session.twoFactor;
+  const rail = $("profilePopular");
+  if (rail) {
+    rail.textContent = "";
+    state.cities.slice().sort((a, b) => countFor(b.id) - countFor(a.id) || a.name.localeCompare(b.name)).slice(0, 5).forEach((c) => {
+      const n = countFor(c.id);
+      const btn = el("button", "popular-item");
+      btn.type = "button";
+      const badge = el("span", "city-badge small", c.name[0]); badge.style.background = c.color;
+      btn.append(badge, el("span", "cname", c.name), el("span", "ccount", n + (n === 1 ? " building" : " buildings")));
+      btn.addEventListener("click", () => { setView("map"); selectCity(c.id); });
+      rail.appendChild(btn);
+    });
+  }
+  const postsWrap = $("myPosts");
+  postsWrap.textContent = "";
+  if (!myPosts.length) postsWrap.appendChild(profileEmpty("◯", "No posts yet", "Apni pehli post sheher walon ke saath share karo."));
+  myPosts.forEach((p) => postsWrap.appendChild(postTile(p)));
+  const commentsWrap = $("myComments");
+  commentsWrap.textContent = "";
+  if (!myComments.length) commentsWrap.appendChild(profileEmpty("◯", "No comments yet", "Kisi post par comment karo, yahan nazar aayega."));
+  myComments.forEach(({ post, comment, reply }) => {
+    const row = el("div", "profile-comment-row");
+    row.appendChild(avatarFor(state.session.name || "D", state.session.dp));
+    const mid = el("div", "profile-comment-mid");
+    const head = el("div", "name-badges");
+    head.append(el("strong", null, state.session.name || ""), badgeChips(state.session),
+      el("span", "post-meta", handleOf(state.session) + " · " + (comment.when || "")));
+    mid.append(head, el("p", "profile-comment-text", comment.text || ""),
+      el("span", "post-meta", (reply ? "Reply · " : "") + "Post: " + (post.title || "")));
+    row.append(mid, el("span", "profile-comment-likes", "♥ " + (comment.likes || 0)));
+    commentsWrap.appendChild(row);
+  });
+  const savedWrap = $("mySaved");
+  savedWrap.textContent = "";
+  const savedPosts = state.posts.filter((p) => state.liked.has(p.id));
+  if (!savedPosts.length) savedWrap.appendChild(profileEmpty("⚑", "No saved posts yet", "Jo post pasand aaye, like karo — yahan save ho jayegi."));
+  savedPosts.forEach((p) => savedWrap.appendChild(postTile(p)));
   const wrap = $("myBusinesses");
   wrap.textContent = "";
-  if (!mine.length) {
-    const empty = el("div", "empty-card", "Abhi tumhara koi business list nahi hai. Map par khaali plot lo aur apni building khari karo.");
-    wrap.appendChild(empty);
-  }
+  if (!mine.length) wrap.appendChild(profileEmpty("⌂", "Abhi koi building nahi", "Map par khaali plot lo aur apni building khari karo."));
   mine.forEach((b) => {
     const btn = el("button", "my-biz");
     btn.type = "button";
-    btn.appendChild(avatarFor(b.name, b.dp));
+    btn.appendChild(avatarFor(b.name, b.dp || b.logo));
     const mid = el("span", "mid");
     const mHead = el("span", "name-badges");
     mHead.append(el("strong", null, b.name), badgeChips(b));
+    const pub = [b.showWebsite !== false && b.website ? "🌐 Website public" : "Website chhupa",
+      b.showWhatsapp !== false ? "WhatsApp public" : "WhatsApp chhupa",
+      b.showPhone ? "Phone public" : "Phone chhupa"].join(" · ");
     mid.append(mHead,
-      el("span", "post-meta", b.category + " · " + b.area + ", " + (cityById(b.city)?.name || "") + " · " + (b.followers || 0) + " followers"));
+      el("span", "post-meta", b.category + " · " + b.area + ", " + (cityById(b.city)?.name || "") + " · " + (b.followers || 0) + " followers"),
+      el("span", "post-meta public-view", pub));
     btn.append(mid, el("span", "go", "Map par dekho →"));
     btn.addEventListener("click", () => { setView("map"); selectCity(b.city); selectBusiness(b.id, true); });
     wrap.appendChild(btn);
   });
-  const postsWrap = $("myPosts");
-  postsWrap.textContent = "";
-  if (!myPosts.length) postsWrap.appendChild(el("div", "empty-card", "Abhi koi post nahi. Posts page se pehli post karo."));
-  myPosts.forEach((p) => postsWrap.appendChild(postCard(p)));
+  setProfileTab(state.profileTab || "posts");
 }
 
 function setView(view) {
@@ -1816,6 +2168,12 @@ function setView(view) {
   $("tabPosts").classList.toggle("active", view === "posts");
   $("bottomMap").classList.toggle("active", view === "map");
   $("bottomPosts").classList.toggle("active", view === "posts");
+  if (view === "map") {
+    if (!state.__mapStarted && state.cities.length) {
+      state.__mapStarted = true;
+      requestAnimationFrame(() => startCamera());
+    } else if (state.__mapStarted) requestAnimationFrame(() => applyCamera());
+  }
   if (view === "posts") renderSocial();
   if (view === "profile") renderMyProfile();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1842,41 +2200,71 @@ function setExplore(open) {
   if (d) d.classList.toggle("closed", !open);
   if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
 }
-function focusBusiness(b, zoom) {
+function focusBusiness(b) {
   if (!b) return;
-  const list = filteredBusinesses();
-  const map = businessSlotMap(cityById(b.city), list);
-  let slot = null;
-  map.forEach((biz, key) => { if (biz.id === b.id) { const [gx, gy] = key.split(",").map(Number); slot = { gx, gy }; } });
-  if (!slot) return;
-  const c = iso(slot.gx, slot.gy);
-  requestAnimationFrame(() => (() => { const vbW = 1180 * (window.innerWidth / Math.max(1, window.innerHeight)); focusWorldPoint(c[0] - 870 + vbW / 2, c[1] - 110 - 330 + 590, vbW, 1180, zoom || 2.25); })());
+  const pos = businessWorldPos(b);
+  if (pos) flyTo(pos.x, pos.y, 185, 1200);
 }
 function selectCity(id, area) {
+  state.__mapStarted = true;
+  const city = cityById(id);
+  if (!city) return;
   state.city = id; state.area = area || null; state.selected = null;
+  state.__flying = true;
   renderAll();
   setExplore(false);
-  const mine = state.session ? state.businesses.find((b) => b.city === id && b.ownerEmail === state.session.email) : null;
-  const first = mine || state.businesses.find((b) => b.city === id);
-  if (first && !area) { state.selected = first.id; renderProfile(); focusBusiness(first, 2.25); }
-  else if (area) { resetZoom(); setZoom(1.6, true); }
-  else resetZoom();
+  if (area) {
+    const pos = areaWorldPos(city, area);
+    flyTo(pos.x, pos.y, 95, 1300);
+  } else {
+    flyTo(city.x, city.y, 34, 1300);
+  }
 }
 function selectArea(area) {
   state.area = area;
   renderAll();
-  if (area) setZoom(1.6, true); else resetZoom();
+  const city = state.city ? cityById(state.city) : null;
+  if (!city) return;
+  if (area) {
+    const pos = areaWorldPos(city, area);
+    flyTo(pos.x, pos.y, 95, 1000);
+  } else {
+    flyTo(city.x, city.y, 34, 1000);
+  }
 }
 function goCountry() {
   state.city = null; state.area = null; state.selected = null;
   renderAll();
-  resetZoom();
+  flyTo(205, 262, 1, 1200);
   setExplore(true);
 }
 function selectBusiness(id, focus) {
+  state.__mapStarted = true;
   state.selected = id;
-  renderProfile();
-  if (focus) focusBusiness(businessById(id), Math.max(state.zoom, 2.1));
+  const b = businessById(id);
+  if (b) state.city = b.city;
+  renderAll();
+  if (focus) focusBusiness(b);
+}
+function startCamera() {
+  // Default: apna sheher, Pakistan map nahi. Logged-in -> profile/business city.
+  // Logged-out -> Sialkot (deterministic first impression). Zoom out = country.
+  const hash = location.hash.replace("#", "");
+  if (cityById(hash)) { selectCity(hash); return; }
+  let startId = "sialkot";
+  if (state.session) {
+    const mine = state.businesses.find((b) => b.ownerEmail === state.session.email);
+    if (cityById(state.session.city)) startId = state.session.city;
+    else if (mine) startId = mine.city;
+  }
+  const city = cityById(startId) || state.cities[0];
+  if (!city) return;
+  state.city = city.id;
+  state.__flying = true;
+  setExplore(false);
+  state.camX = 205; state.camY = 262; state.camK = kFit();
+  renderAll();
+  flyTo(city.x, city.y, 34, 1600);
 }
 
 function fillSelect(select, values) {
@@ -1939,9 +2327,9 @@ function renderBuildingPicker() {
   }
 }
 
-function isDemo() { return state.session && state.session.email === "demo@kluzar.pk"; }
+function isDemo() { return false; }
 function openModal(kind, preset) {
-  if ((kind === "business" || kind === "post") && isDemo()) { alert("Demo account sirf dekhne ke liye hai — apna account banao, phir plot aur post dono milega."); return; }
+  if ((kind === "business" || kind === "post") && isDemo()) { alert("Pehle login karo — phir plot aur post dono milega."); return; }
   if ((kind === "business" || kind === "post") && !requireLogin({ type: "openModal", kind, preset })) return;
   $("modalBackdrop").hidden = false;
   $("businessForm").hidden = kind !== "business";
@@ -1991,11 +2379,8 @@ async function startApp() {
   fillSocialSelects();
   renderAll();
   const hash = location.hash.replace("#", "");
-  if (cityById(hash)) {
-    selectCity(hash);
-    const first = state.businesses.find((b) => b.city === hash);
-    if (first) selectBusiness(first.id);
-  }
+  if (cityById(hash)) { state.__mapStarted = true; setView("map"); startCamera(); }
+  else setView("posts");
 }
 
 const PENDING_TYPES = new Set(["openModal", "follow", "like", "comment", "view"]);
@@ -2006,7 +2391,7 @@ function validPending(a) {
     const preset = {};
     if (a.preset && cityById(a.preset.city)) preset.city = a.preset.city;
     if (a.preset && typeof a.preset.area === "string" && a.preset.area.length <= 40) preset.area = a.preset.area;
-    if (a.preset && /^\d+(\.\d+)?,\d+(\.\d+)?$/.test(a.preset.plot || "")) preset.plot = a.preset.plot;
+    if (a.preset && /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(a.preset.plot || "")) preset.plot = a.preset.plot;
     return { type: a.type, kind: a.kind, preset };
   }
   if (a.type === "follow") return businessById(a.id) ? { type: a.type, id: a.id } : null;
@@ -2105,16 +2490,20 @@ $("gateUsername").addEventListener("input", (e) => {
   }, 250);
 });
 $("showPassBtn").addEventListener("click", () => {
-  const input = $("gatePassword");
+  const input = $("gatePassword"), btn = $("showPassBtn");
   const show = input.type === "password";
   input.type = show ? "text" : "password";
-  $("showPassBtn").textContent = show ? "Hide" : "Show";
+  btn.classList.toggle("showing", show);
+  btn.setAttribute("aria-pressed", show ? "true" : "false");
+  btn.setAttribute("aria-label", show ? "Password chhupao" : "Password dikhao");
+  btn.title = show ? "Password chhupao" : "Password dikhao";
+  input.focus();
 });
 $("forgotBtn").addEventListener("click", () => {
-  $("authNote").textContent = "Password reset email wala system jald aa raha hai — abhi demo login ya apna account istemal karo.";
+  $("authNote").textContent = "Password reset email wala system jald aa raha hai — abhi apna account istemal karo.";
 });
 $("googleBtn").addEventListener("click", () => {
-  $("authNote").textContent = "Google login jald aa raha hai — abhi email ya demo login istemal karo.";
+  $("authNote").textContent = "Google login jald aa raha hai — abhi email se login karo.";
 });
 $("guestBtn").addEventListener("click", () => {
   state.pendingAction = null;
@@ -2134,14 +2523,6 @@ $("gateForm").addEventListener("submit", async (e) => {
   } catch (ex) {
     err.textContent = ex && ex.message ? ex.message : "Login nahi ho saka, dobara try karo.";
   }
-});
-$("demoLoginBtn").addEventListener("click", async () => {
-  const session = await Api.login("demo@kluzar.pk", "demo-password-123");
-  session.name = "Demo Business";
-  try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
-  applySession(session);
-  await startApp();
-  resumePending();
 });
 $("logoutBtn").addEventListener("click", async () => {
   await Api.logout();
@@ -2272,29 +2653,37 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-$("zoomInBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom * 1.22, true, st.clientWidth / 2, st.clientHeight / 2); });
-$("zoomOutBtn").addEventListener("click", () => { const st = $("stage"); setZoom(state.zoom / 1.22, true, st.clientWidth / 2, st.clientHeight / 2); });
+$("zoomInBtn").addEventListener("click", () => { const st = $("stage"); zoomAt(1.6, st.clientWidth / 2, st.clientHeight / 2); });
+$("zoomOutBtn").addEventListener("click", () => { const st = $("stage"); zoomAt(1 / 1.6, st.clientWidth / 2, st.clientHeight / 2); });
 $("zoomResetBtn").addEventListener("click", resetZoom);
+window.addEventListener("resize", () => applyCamera());
 
 (function wireStageGestures() {
   const stage = $("stage");
-  let drag = null, moved = false;
+  let drag = null, moved = false, vel = { x: 0, y: 0, t: 0 }, inertiaRaf = 0;
   const pointers = new Map();
-  let pinchDist = 0;
+  let pinchDist = 0, pinchMid = null;
+  const stopInertia = () => { if (inertiaRaf) cancelAnimationFrame(inertiaRaf); inertiaRaf = 0; };
   stage.addEventListener("wheel", (e) => {
     e.preventDefault();
+    stopInertia();
+    state.__flyToken = (state.__flyToken || 0) + 1; state.__flying = false;
     const r = stage.getBoundingClientRect();
-    setZoom(state.zoom * (e.deltaY < 0 ? 1.09 : 1 / 1.09), true, e.clientX - r.left, e.clientY - r.top);
+    zoomAt(Math.exp(-e.deltaY * 0.0022), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
   stage.addEventListener("pointerdown", (e) => {
+    stopInertia();
+    state.__flyToken = (state.__flyToken || 0) + 1; state.__flying = false;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 2) {
       const p = [...pointers.values()];
       pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      pinchMid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
       drag = null;
     } else {
-      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY, rotate: !!(e.shiftKey || e.button === 2) && !!state.city, orbit: state.orbit };
+      drag = { x: e.clientX, y: e.clientY, camX: state.camX, camY: state.camY, rotate: !!(e.shiftKey || e.button === 2) && camRatio() >= 14, orbit: state.orbit };
       moved = false;
+      vel = { x: 0, y: 0, t: performance.now() };
     }
   });
   stage.addEventListener("pointermove", (e) => {
@@ -2302,36 +2691,59 @@ $("zoomResetBtn").addEventListener("click", resetZoom);
     if (pointers.size === 2 && pinchDist > 0) {
       const p = [...pointers.values()];
       const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-      const r = stage.getBoundingClientRect(); setZoom(state.zoom * (d / pinchDist), true, (p[0].x + p[1].x) / 2 - r.left, (p[0].y + p[1].y) / 2 - r.top);
-      pinchDist = d;
+      const mid = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+      const r = stage.getBoundingClientRect();
+      if (pinchMid) {
+        state.camX -= (mid.x - pinchMid.x) / state.camK;
+        state.camY -= (mid.y - pinchMid.y) / state.camK;
+      }
+      zoomAt(d / pinchDist, mid.x - r.left, mid.y - r.top);
+      pinchDist = d; pinchMid = mid;
       moved = true;
       return;
     }
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
-    if (moved && drag.rotate) {
+    if (!moved) return;
+    stage.classList.add("panning");
+    if (drag.rotate) {
       setOrbit(drag.orbit + dx * 0.45);
-      stage.classList.add("panning");
-    } else if (moved) {
-      state.panX = drag.panX + dx; state.panY = drag.panY + dy;
-      clampPan(); applyZoom();
-      stage.classList.add("panning");
+    } else {
+      const now = performance.now(), dt = Math.max(1, now - vel.t);
+      vel = { x: (e.clientX - (vel.px ?? e.clientX)) / dt, y: (e.clientY - (vel.py ?? e.clientY)) / dt, t: now, px: e.clientX, py: e.clientY };
+      state.camX = drag.camX - dx / state.camK;
+      state.camY = drag.camY - dy / state.camK;
+      applyCamera();
     }
   });
   const endPointer = (e) => {
     pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinchDist = 0;
+    if (pointers.size < 2) { pinchDist = 0; pinchMid = null; }
+    const wasDrag = drag && moved && !drag.rotate;
     drag = null;
     stage.classList.remove("panning");
+    if (wasDrag && (Math.abs(vel.x) > 0.08 || Math.abs(vel.y) > 0.08)) {
+      let vx = vel.x, vy = vel.y, last = performance.now();
+      const glide = (t) => {
+        const dt = Math.min(40, t - last); last = t;
+        state.camX -= vx * dt / state.camK;
+        state.camY -= vy * dt / state.camK;
+        applyCamera();
+        vx *= 0.92; vy *= 0.92;
+        if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) inertiaRaf = requestAnimationFrame(glide);
+      };
+      inertiaRaf = requestAnimationFrame(glide);
+    }
   };
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
-  stage.addEventListener("contextmenu", (e) => { if (state.city) e.preventDefault(); });
+  stage.addEventListener("contextmenu", (e) => { if (camRatio() >= 14) e.preventDefault(); });
   stage.addEventListener("click", (e) => {
     if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
   }, true);
 })();
+
 $("addBtnTop").addEventListener("click", () => openModal("business"));
 $("modalClose").addEventListener("click", closeModal);
 $("modalBackdrop").addEventListener("click", (e) => { if (e.target === $("modalBackdrop")) closeModal(); });
@@ -2355,9 +2767,9 @@ $("businessForm").addEventListener("submit", async (e) => {
   err.textContent = "";
   const regCity = cityById(f.city.value);
   const areaIdx = regCity ? Math.max(0, regCity.areas.indexOf(f.area.value)) : 0;
-  const plotParts = state.pendingPlot ? state.pendingPlot.split(",").map(Number) : [5.875, 3.525];
-  const regLat = regCity && typeof regCity.lat === "number" ? +(regCity.lat + Math.cos(areaIdx * 1.047) * 0.018 + (3.525 - plotParts[1]) * 0.0016).toFixed(6) : undefined;
-  const regLng = regCity && typeof regCity.lng === "number" ? +(regCity.lng + Math.sin(areaIdx * 1.047) * 0.018 + (plotParts[0] - 5.875) * 0.0016).toFixed(6) : undefined;
+  const plotParts = state.pendingPlot ? state.pendingPlot.split(",").map(Number) : [0, 0];
+  const regLat = regCity && typeof regCity.lat === "number" ? +(regCity.lat + Math.cos(areaIdx * 1.047) * 0.018 + (0 - plotParts[1]) * 0.0016).toFixed(6) : undefined;
+  const regLng = regCity && typeof regCity.lng === "number" ? +(regCity.lng + Math.sin(areaIdx * 1.047) * 0.018 + (plotParts[0] - 0) * 0.0016).toFixed(6) : undefined;
   const b = await Api.createBusiness({
     lat: regLat, lng: regLng,
     name, country: state.country, city: f.city.value, area: f.area.value, category: resolveCategory(f, err), username: state.session ? state.session.username : undefined, dp: state.session ? state.session.dp : undefined,
@@ -2371,7 +2783,7 @@ $("businessForm").addEventListener("submit", async (e) => {
   state.businesses = await Api.listBusinesses();
   state.city = b.city; state.area = null; state.selected = b.id;
   closeModal(); fillSocialSelects(); renderAll(); setExplore(false);
-  focusBusiness(b, 2.4);
+  focusBusiness(b);
 });
 
 $("postForm").addEventListener("submit", async (e) => {
@@ -2529,11 +2941,11 @@ $("dayNightBtn").addEventListener("click", () => {
 let orbitAnim = null;
 function setOrbit(deg) {
   state.orbit = ((deg % 360) + 360) % 360;
-  const ll = $("levelLabel"); if (ll && state.city) ll.textContent = zoomLevelName() + " · 360° " + Math.round(state.orbit) + "°";
-  if (state.city) renderStage();
+  const ll = $("levelLabel"); if (ll && camRatio() >= 14) ll.textContent = zoomLevelName() + " · 360° " + Math.round(state.orbit) + "°";
+  renderStage();
 }
 function orbitBy(deg) {
-  if (!state.city) return;
+  if (camRatio() < 14) return;
   const from = state.orbit, to = from + deg, t0 = performance.now(), dur = 380;
   if (orbitAnim) cancelAnimationFrame(orbitAnim);
   const step = (t) => {
@@ -2554,7 +2966,7 @@ wireUpload($("postImage"), "post", $("postImagePreview"), $("postImagePreviewImg
 wireUpload($("dpInput"), "dp", $("dpPreview"), $("dpPreviewImg"), $("dpInfo"), $("settingsError"),
   async (result) => {
     if (!result || !state.session) return;
-    if (isDemo()) { $("settingsError").textContent = "Demo account sirf dekhne ke liye hai — DP badalne ke liye apna account banao."; return; }
+    if (isDemo()) { $("settingsError").textContent = "Pehle login karo."; return; }
     state.session = await Api.updateSession({ dp: result.url });
     applySession(state.session);
     renderMyProfile();
@@ -2562,7 +2974,7 @@ wireUpload($("dpInput"), "dp", $("dpPreview"), $("dpPreviewImg"), $("dpInfo"), $
 wireUpload($("profileLogoInput"), "logo", $("profileLogoPreview"), $("profileLogoPreviewImg"), $("profileLogoInfo"), $("settingsError"),
   async (result) => {
     if (!result || !state.session) return;
-    if (isDemo()) { $("settingsError").textContent = "Demo account sirf dekhne ke liye hai."; return; }
+    if (isDemo()) { $("settingsError").textContent = "Pehle login karo."; return; }
     const sel = $("logoBizSelect");
     const biz = sel && businessById(sel.value);
     if (!biz) { $("settingsError").textContent = "Pehle apna business list karo, phir logo lagega."; return; }

@@ -33,8 +33,8 @@
 <header class="topbar">
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4ade80'/><stop offset='.55' stop-color='#22c55e'/><stop offset='1' stop-color='#15803d'/></linearGradient></defs><path d='M14 14h72L40 60h46v26H14l46-46H14z' fill='url(#g)'/><path d='M62 14h24L58 42l-8-8z' fill='#bbf7d0' opacity='.85'/></svg></span><span>Kluzar <strong>Business Map</strong></span></div>
   <nav class="view-tabs" aria-label="Main views">
-    <button class="view-tab active" id="tabMap" type="button">Map</button>
     <button class="view-tab" id="tabPosts" type="button">Posts</button>
+    <button class="view-tab active" id="tabMap" type="button">Map</button>
   </nav>
   <div class="top-search">
     <span class="search-icon" aria-hidden="true">⌕</span>
@@ -65,7 +65,10 @@
   <div class="auth-card">
     <h2 id="authTitle">Wapas khush aamdeed</h2>
     <p class="sub" id="authSub">Login karo, wahi se shuru karo jahan chhoda tha.</p>
-    <button class="btn google-btn" id="googleBtn" type="button"><span class="g-mark" aria-hidden="true">G</span> Continue with Google</button>
+    <button class="google-btn-official" id="googleBtn" type="button" aria-label="Sign in with Google">
+      <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span>Sign in with Google</span>
+    </button>
     <div class="auth-divider"><span>or</span></div>
     <form id="gateForm" novalidate>
       <label id="gateNameWrap" hidden>Apna naam *
@@ -82,7 +85,10 @@
       <label>Password *
         <span class="password-wrap">
           <input name="password" id="gatePassword" type="password" required minlength="10" placeholder="Kam az kam 10 characters" autocomplete="current-password">
-          <button class="show-pass" id="showPassBtn" type="button">Show</button>
+          <button class="show-pass eye-btn" id="showPassBtn" type="button" aria-label="Password dikhao" aria-pressed="false" title="Password dikhao">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.2 3.1M6.6 6.6C3.6 8.6 2 12 2 12s3.5 8 10 8c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+          </button>
         </span>
       </label>
       <div class="auth-row">
@@ -96,7 +102,6 @@
       <button class="text-link strong" id="authSwitchBtn" type="button">Create an account</button>
     </p>
     <button class="btn block ghost" id="guestBtn" type="button">Continue as guest</button>
-    <button class="btn block demo-btn" id="demoLoginBtn" type="button">Demo login — foran andar jao</button>
     <p class="form-note">Business Map ka account main Kluzar account se alag hai — apni APIs, apna system, zyada secure.</p>
   </div>
 </section>
@@ -234,56 +239,135 @@
 
 
 <main class="profile-layout" id="profileView" hidden>
+  <aside class="profile-sidebar" aria-label="Profile navigation">
+    <button class="side-nav-item" type="button" data-nav="map"><span class="side-ico">⌂</span>Home</button>
+    <button class="side-nav-item" type="button" data-nav="explore"><span class="side-ico">⌖</span>Explore places</button>
+    <button class="side-nav-item" type="button" data-nav="posts"><span class="side-ico">▦</span>Posts</button>
+    <button class="side-nav-item" type="button" data-nav="following"><span class="side-ico">♥</span>Following</button>
+    <button class="side-nav-item active" type="button" data-nav="profile"><span class="side-ico">◉</span>Profile</button>
+    <button class="side-nav-item" type="button" data-nav="settings"><span class="side-ico">⚙</span>Settings</button>
+    <div class="side-joined">
+      <p class="side-joined-label">Joined</p>
+      <div class="side-joined-item"><span class="city-badge small" style="background:#14532d">K</span><span>Kluzar Business Map</span></div>
+    </div>
+    <p class="side-foot">About · Privacy · Terms<br>© 2026 Kluzar</p>
+  </aside>
+
   <section class="my-profile">
-    <div class="my-profile-head">
-      <div class="dp-box"><span class="avatar dp-avatar" id="myAvatar">D</span></div>
-      <div class="my-profile-who">
-        <h1 id="myName">Demo Business</h1>
-        <div id="myBadges"></div>
-        <p class="sub" id="myEmail">demo@kluzar.pk</p>
+    <div class="profile-header-card">
+      <div class="my-profile-head">
+        <div class="dp-box"><span class="avatar dp-avatar" id="myAvatar">D</span></div>
+        <div class="my-profile-who">
+          <div class="profile-name-row"><h1 id="myName">Tumhara naam</h1><span id="myBadges"></span></div>
+          <p class="profile-handle" id="myHandle">@username</p>
+          <div class="my-stats" aria-label="Profile stats">
+            <div><strong id="myPostCount">0</strong><span>posts</span></div>
+            <div><strong id="myCommentCount">0</strong><span>comments</span></div>
+            <div><strong id="myFollowerCount">0</strong><span>followers</span></div>
+            <div><strong id="myFollowingCount">0</strong><span>following</span></div>
+            <div><strong id="myBuildingCount">0</strong><span id="myBizCount" hidden>0</span><span>buildings</span></div>
+          </div>
+        </div>
+        <button class="icon-btn profile-more" id="profileMoreBtn" type="button" aria-label="Profile settings">⚙</button>
       </div>
-      <button class="btn" id="editListBtn" type="button">+ Business list karo</button>
-    </div>
-    <div class="my-stats">
-      <div><strong id="myBizCount">0</strong><span>Businesses</span></div>
-      <div><strong id="myPostCount">0</strong><span>Posts</span></div>
-      <div><strong id="myFollowerCount">0</strong><span>Followers</span></div>
-      <div><strong id="myFollowingCount">0</strong><span>Following</span></div>
-    </div>
-    <section class="settings-card" aria-label="Profile settings">
-      <h2 class="panel-title">Achievements — saaray badges</h2>
-      <div id="achievementsList" class="achievements"></div>
-      <h3 class="settings-sub">Naam ke saath konsa badge dikhe?</h3>
-      <p class="sub">Ek hi badge chuno — posts, comments, profile aur board par sirf yehi dikhega. Saaray badges upar achievements mein rahenge.</p>
-      <div id="badgeChoice" class="badge-choice" role="radiogroup" aria-label="Display badge chuno"></div>
-      <h3 class="settings-sub">DP aur logo</h3>
-      <p class="sub">Photo hum compress karke chhoti kar dete hain — storage ka kharcha kam, load tez. Asli bari photo save nahi hoti.</p>
-      <div class="settings-uploads">
-        <label>Apni DP badlo <span class="field-hint">256px, 30KB se kam</span>
-          <input id="dpInput" type="file" accept="image/png,image/jpeg,image/webp">
-        </label>
-        <div class="logo-preview" id="dpPreview" hidden><img id="dpPreviewImg" alt="DP preview"><span>Nayi DP lag gayi<br><small class="upload-info" id="dpInfo"></small></span></div>
-        <label>Business logo <span class="field-hint">board par lagega, 256px, 30KB se kam</span>
-          <select id="logoBizSelect" aria-label="Logo kis business ka hai"></select>
-          <input id="profileLogoInput" type="file" accept="image/png,image/jpeg,image/webp">
-        </label>
-        <div class="logo-preview" id="profileLogoPreview" hidden><img id="profileLogoPreviewImg" alt="Logo preview"><span>Logo board par lag gaya<br><small class="upload-info" id="profileLogoInfo"></small></span></div>
+      <p class="profile-bio" id="myBio">Apni building, apna board — Pakistan ke business map par.</p>
+      <div class="profile-chips">
+        <span class="city-chip" id="myCityChip">⌂ Sialkot mein hai</span>
+        <span class="city-chip muted-chip" id="myEmail"></span>
       </div>
-      <p class="form-error" id="settingsError" role="alert"></p>
+      <div class="profile-actions">
+        <button class="btn profile-action" id="editProfileBtn" type="button">Edit profile</button>
+        <button class="btn profile-action" id="shareProfileBtn" type="button">Share profile</button>
+      </div>
+      <p class="share-status" id="shareStatus" role="status"></p>
+      <button class="invite-card" id="inviteBtn" type="button">
+        <span class="invite-ico">✉</span>
+        <span class="invite-mid"><strong>Invite your friends</strong><small>Ambassador badge kamao — dost ko map par lao</small></span>
+        <span class="invite-go">›</span>
+      </button>
+    </div>
+
+    <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+      <button class="profile-tab active" type="button" role="tab" aria-selected="true" data-ptab="posts" title="Posts">▦</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="comments" title="Comments">◯</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="saved" title="Saved">⚑</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" data-ptab="about" title="About">ⓘ</button>
+    </div>
+
+    <section class="profile-panel" id="ptab-posts" role="tabpanel">
+      <div id="myPosts" class="profile-post-grid"></div>
     </section>
-    <h2 class="panel-title">Mere businesses</h2>
-    <div id="myBusinesses" class="my-businesses"></div>
-    <h2 class="panel-title">Meri posts</h2>
-    <div id="myPosts" class="posts-feed"></div>
-    <section class="logout-card">
-      <div>
-        <h3>Account</h3>
-        <div id="accountBadges"></div>
-        <p class="sub">Business Map ka account alag system par hai. Logout karne se map band ho jayega, dobara login karna hoga.</p>
-      </div>
-      <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+    <section class="profile-panel" id="ptab-comments" role="tabpanel" hidden>
+      <div id="myComments" class="profile-comments"></div>
+    </section>
+    <section class="profile-panel" id="ptab-saved" role="tabpanel" hidden>
+      <div id="mySaved" class="profile-post-grid"></div>
+    </section>
+    <section class="profile-panel" id="ptab-about" role="tabpanel" hidden>
+      <h2 class="panel-title">Mere businesses</h2>
+      <div id="myBusinesses" class="my-businesses"></div>
+      <button class="btn primary block" id="editListBtn" type="button">+ Business list karo</button>
+
+      <section class="settings-card" id="profileSettings" aria-label="Profile settings">
+        <h2 class="panel-title">Edit profile</h2>
+        <div class="settings-form">
+          <label>Naam
+            <input id="profileNameInput" maxlength="60" placeholder="Apna naam">
+          </label>
+          <label>Bio
+            <textarea id="profileBioInput" rows="2" maxlength="160" placeholder="Apne baray mein ek line…"></textarea>
+          </label>
+          <label>Sheher
+            <select id="profileCitySelect" aria-label="Apna sheher"></select>
+          </label>
+          <button class="btn primary" id="saveProfileBtn" type="button">Save profile</button>
+          <p class="share-status" id="profileSaveStatus" role="status"></p>
+        </div>
+        <h3 class="settings-sub">Achievements — saaray badges</h3>
+        <div id="achievementsList" class="achievements"></div>
+        <h3 class="settings-sub">Naam ke saath konsa badge dikhe?</h3>
+        <p class="sub">Ek hi badge chuno — posts, comments, profile aur board par sirf yehi dikhega. Saaray badges upar achievements mein rahenge.</p>
+        <div id="badgeChoice" class="badge-choice" role="radiogroup" aria-label="Display badge chuno"></div>
+        <h3 class="settings-sub">DP aur logo</h3>
+        <p class="sub">Photo hum compress karke chhoti kar dete hain — storage ka kharcha kam, load tez. Asli bari photo save nahi hoti.</p>
+        <div class="settings-uploads">
+          <label>Apni DP badlo <span class="field-hint">256px, 30KB se kam</span>
+            <input id="dpInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="logo-preview" id="dpPreview" hidden><img id="dpPreviewImg" alt="DP preview"><span>Nayi DP lag gayi<br><small class="upload-info" id="dpInfo"></small></span></div>
+          <label>Business logo <span class="field-hint">board par lagega, 256px, 30KB se kam</span>
+            <select id="logoBizSelect" aria-label="Logo kis business ka hai"></select>
+            <input id="profileLogoInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="logo-preview" id="profileLogoPreview" hidden><img id="profileLogoPreviewImg" alt="Logo preview"><span>Logo board par lag gaya<br><small class="upload-info" id="profileLogoInfo"></small></span></div>
+        </div>
+        <p class="form-error" id="settingsError" role="alert"></p>
+      </section>
+
+      <section class="logout-card">
+        <div>
+          <h3>Account</h3>
+          <div id="accountBadges"></div>
+          <p class="sub">Business Map ka account alag system par hai.</p>
+          <label class="toggle two-factor"><input type="checkbox" id="twoFactorToggle"> 2FA on karo <span class="field-hint">email OTP se extra hifazat (Brevo)</span></label>
+          <p class="share-status" id="twoFactorStatus" role="status"></p>
+        </div>
+        <button class="btn danger" id="logoutBtn" type="button">Log out</button>
+      </section>
     </section>
   </section>
+
+  <aside class="profile-rail" aria-label="Trending and popular places">
+    <section class="popular-card rail-card">
+      <h2 class="panel-title">Popular places</h2>
+      <div id="profilePopular" class="popular-list"></div>
+    </section>
+    <section class="cta-card rail-card">
+      <h3>Apna plot abhi khaali hai?</h3>
+      <p>Map par apni building khari karo — board par naam, seedha customer.</p>
+      <button class="btn primary block" id="railListBtn" type="button">+ List your business</button>
+    </section>
+  </aside>
 </main>
 
 <div class="create-fab-wrap" hidden>
@@ -299,6 +383,7 @@
   <button class="bottom-tab" id="bottomAdd" type="button">＋<span>List</span></button>
 </nav>
 
+<div class="public-profile-overlay" id="publicProfile" hidden></div>
 <div class="modal-backdrop" id="modalBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="row-between">
