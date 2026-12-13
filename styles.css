@@ -1056,3 +1056,41 @@ body.locked .topbar{display:flex!important}
   .bottom-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(10,11,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 18px calc(8px + env(safe-area-inset-bottom))}
   .stage>.area-zones{bottom:148px;max-width:100vw}
 }
+
+/* ===== Map detail pass: real roads, habitation, facade boards ===== */
+.stage{perspective:1100px}
+.world-svg{transform-origin:50% 62%}
+.village-dots{fill:rgba(253,230,138,.5)}
+body.day-mode .village-dots{fill:rgba(120,80,30,.45)}
+.town-block-l{fill:#3f4448}.town-block-r{fill:#565d62}.town-block-t{fill:#7a8288}
+body.day-mode .town-block-l{fill:#9aa0a3}body.day-mode .town-block-r{fill:#b9beb9}body.day-mode .town-block-t{fill:#d8dcd2}
+.town-label-big{font-size:12px;font-weight:800}
+.road-sidewalk{fill:none;stroke:rgba(200,205,200,.5);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.road-asphalt{fill:none;stroke:#26292c;stroke-width:5.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+body.day-mode .road-asphalt{stroke:#4b5563}
+.road-centre{fill:none;stroke:rgba(253,224,71,.9);stroke-width:1.1;stroke-dasharray:7 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.road-name text{fill:rgba(244,244,245,.92);font-size:10.5px;font-weight:800;letter-spacing:.05em;paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:3.4px;font-family:var(--font)}
+body.day-mode .road-name text{fill:#1e293b;stroke:rgba(255,255,255,.85)}
+.street-sidewalk{fill:none;stroke:rgba(190,195,190,.5);stroke-width:40;stroke-linecap:square}
+body.day-mode .street-sidewalk{stroke:rgba(210,212,205,.9)}
+.avenue-sidewalk{fill:none;stroke:rgba(190,195,190,.55);stroke-width:58;stroke-linecap:square}
+body.day-mode .avenue-sidewalk{stroke:rgba(215,217,210,.95)}
+.street-minor{stroke:#222528;stroke-width:30}
+body.day-mode .street-minor{stroke:#6b7280}
+.street-avenue{stroke:#1b1e20;stroke-width:46}
+body.day-mode .street-avenue{stroke:#5b6470}
+.street-centre{fill:none;stroke:rgba(244,244,245,.75);stroke-width:2.6;stroke-dasharray:22 18;stroke-linecap:square}
+.avenue-centre{fill:none;stroke:rgba(253,224,71,.9);stroke-width:3.6;stroke-dasharray:30 22;stroke-linecap:square}
+.crosswalk{stroke:rgba(244,244,245,.8);stroke-width:7;stroke-linecap:square}
+.main-road-sidewalk{stroke:rgba(190,195,190,.5);stroke-width:64;stroke-linecap:round}
+body.day-mode .main-road-sidewalk{stroke:rgba(215,217,210,.95)}
+.facade-board-bg{fill:rgba(10,14,11,.92)}
+body.day-mode .facade-board-bg{fill:rgba(255,255,255,.94)}
+.facade-board-text{fill:#f4f4f5;font-size:15px;font-weight:800;font-family:var(--font)}
+body.day-mode .facade-board-text{fill:#111827}
+.board-text{font-size:21px}
+.own-building-btn{background:rgba(22,101,52,.92);color:#fff;font-weight:800}
+.river{stroke-width:2}.river-main{stroke-width:3.4}
+
+@media(min-width:761px){.map-tools{left:372px}}
+.village-dots{fill:rgba(253,230,138,.65)}
