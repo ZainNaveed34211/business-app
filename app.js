@@ -1,4 +1,4 @@
-const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null };
+const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: new URLSearchParams(location.search).get("mode") === "day" ? "day" : "night", orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const cityById = (id) => state.cities.find((c) => c.id === id);
@@ -809,7 +809,7 @@ function renderCityScene() {
         shop: RETAIL.includes(b.category), awning: AWNINGS[seed % AWNINGS.length],
         style, accent: b.accent
       });
-      drawSignboard(g, c[0], built.roofY, b.boardName || b.name, state.selected === b.id, b.area + " · " + b.category + (badgesFor(b).length ? " · " + badgesFor(b).map((x) => x.icon + " " + x.label).join(" ") : ""), b.accent, b.logo);
+      drawSignboard(g, c[0], built.roofY, b.boardName || b.name, state.selected === b.id, b.area + " · " + b.category + (displayBadgeFor(b) ? " · " + displayBadgeFor(b).icon + " " + displayBadgeFor(b).label : ""), b.accent, b.logo);
       g.addEventListener("click", () => selectBusiness(b.id, true));
       g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBusiness(b.id, true); } });
       drawTree(cityLayer, c[0] + 78, c[1] + 24, .8, rng(seed + 11));
@@ -938,17 +938,35 @@ function badgesFor(entity) {
   const declared = entity.badges || [];
   if (declared.includes("founder")) out.push(BADGES.founder);
   if (declared.includes("first10") || (entity.userNumber && entity.userNumber <= 10)) out.push(BADGES.first10);
-  if (declared.includes("website") || entity.website) out.push(BADGES.website);
+  if (declared.includes("website") || entity.website || entity.hasWebsite) out.push(BADGES.website);
   return out;
+}
+function displayBadgeFor(entity) {
+  const earned = badgesFor(entity);
+  if (!earned.length) return null;
+  const choice = entity && entity.displayBadge;
+  if (choice === "none") return null;
+  if (choice) {
+    const picked = earned.find((b) => b.id === choice);
+    if (picked) return picked;
+  }
+  return earned[0];
+}
+function badgeChip(b) {
+  const chip = el("span", "badge-chip badge-" + b.id, b.icon + " " + b.label);
+  chip.title = b.title;
+  chip.setAttribute("aria-label", b.label + " badge: " + b.title);
+  return chip;
 }
 function badgeChips(entity) {
   const wrap = el("span", "badge-row");
-  badgesFor(entity).forEach((b) => {
-    const chip = el("span", "badge-chip badge-" + b.id, b.icon + " " + b.label);
-    chip.title = b.title;
-    chip.setAttribute("aria-label", b.label + " badge: " + b.title);
-    wrap.appendChild(chip);
-  });
+  const shown = displayBadgeFor(entity);
+  if (shown) wrap.appendChild(badgeChip(shown));
+  return wrap;
+}
+function badgeChipsAll(entity) {
+  const wrap = el("span", "badge-row");
+  badgesFor(entity).forEach((b) => wrap.appendChild(badgeChip(b)));
   return wrap;
 }
 function nameWithBadges(name, entity) {
@@ -1016,10 +1034,17 @@ function postCard(p) {
   card.appendChild(head);
 
   const media = el("div", "post-media");
-  media.style.background = MEDIA_GRADS[hashSeed(p.id + p.business) % MEDIA_GRADS.length];
-  media.append(el("span", "post-media-mark", (p.business || "?").trim().charAt(0).toUpperCase()),
-    el("span", "post-media-title", p.title),
-    el("span", "post-media-label", (p.category || "") + (city ? " · " + city.name : "")));
+  if (p.imageUrl) {
+    media.classList.add("has-photo");
+    const img = el("img", "post-media-img");
+    img.src = p.imageUrl; img.alt = p.title || "Post image"; img.loading = "lazy";
+    media.append(img, el("span", "post-media-label photo-label", (p.category || "") + (city ? " · " + city.name : "")));
+  } else {
+    media.style.background = MEDIA_GRADS[hashSeed(p.id + p.business) % MEDIA_GRADS.length];
+    media.append(el("span", "post-media-mark", (p.business || "?").trim().charAt(0).toUpperCase()),
+      el("span", "post-media-title", p.title),
+      el("span", "post-media-label", (p.category || "") + (city ? " · " + city.name : "")));
+  }
   card.appendChild(media);
 
   const actions = el("div", "post-actions");
@@ -1387,7 +1412,7 @@ function renderCommentComposer(p) {
     const parentId = replyTarget ? replyTarget.commentId : null;
     const res = await Api.addComment(p.id, {
       name: state.session.name || "Tum", username: state.session.username || "",
-      userNumber: state.session.userNumber, dp: state.session.dp, badges: state.session.badges || [],
+      userNumber: state.session.userNumber, dp: state.session.dp, badges: state.session.badges || [], displayBadge: state.session.displayBadge,
       text, parentId
     });
     if (res) {
@@ -1529,6 +1554,149 @@ function myBusinesses() {
   if (!state.session) return [];
   return state.businesses.filter((b) => b.ownerEmail && b.ownerEmail === state.session.email);
 }
+function formatBytes(n) {
+  if (!n && n !== 0) return "";
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+  return (n / 1048576).toFixed(2) + " MB";
+}
+const UPLOAD_RULES = {
+  post: { maxDim: 1080, target: 180 * 1024, label: "Post image" },
+  dp: { maxDim: 256, target: 30 * 1024, label: "DP", square: true },
+  logo: { maxDim: 256, target: 30 * 1024, label: "Logo" }
+};
+async function compressImage(file, kind) {
+  const rule = UPLOAD_RULES[kind];
+  if (!file) throw new Error("Pehle image chuno.");
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error(rule.label + " sirf PNG, JPG ya WebP ho sakti hai.");
+  if (file.size > 8 * 1024 * 1024) throw new Error(rule.label + " 8MB se bari hai — chhoti image chuno, storage bachana hai.");
+  let bitmap = null;
+  try { bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { try { bitmap = await createImageBitmap(file); } catch { bitmap = null; } }
+  if (!bitmap) {
+    bitmap = await new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image parhi nahi ja saki.")); };
+      img.src = url;
+    });
+  }
+  const srcW = bitmap.width, srcH = bitmap.height;
+  let scale = Math.min(1, rule.maxDim / Math.max(srcW, srcH));
+  let shrink = 1;
+  const squareDim = Math.min(rule.maxDim, Math.min(srcW, srcH));
+  const encode = (w, h, type, quality) => new Promise((resolve) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(w)); canvas.height = Math.max(1, Math.round(h));
+    const ctx = canvas.getContext("2d");
+    if (rule.square) {
+      const side = Math.min(srcW, srcH);
+      ctx.drawImage(bitmap, (srcW - side) / 2, (srcH - side) / 2, side, side, 0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    }
+    canvas.toBlob((blob) => resolve(blob ? { blob, width: canvas.width, height: canvas.height } : null), type, quality);
+  });
+  let best = null;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const w = rule.square ? squareDim * shrink : srcW * scale;
+    const h = rule.square ? squareDim * shrink : srcH * scale;
+    for (const q of [0.72, 0.6, 0.5, 0.42]) {
+      let out = await encode(w, h, "image/webp", q);
+      if (!out || out.blob.type !== "image/webp") out = await encode(w, h, "image/jpeg", q);
+      if (out && (!best || out.blob.size < best.blob.size)) best = out;
+      if (out && out.blob.size <= rule.target) { best = out; attempt = 99; break; }
+    }
+    if (attempt > 90) break;
+    scale *= 0.82; shrink *= 0.82;
+  }
+  if (bitmap.close) bitmap.close();
+  if (!best) throw new Error("Image compress nahi ho saki.");
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("Image parhi nahi ja saki."));
+    reader.readAsDataURL(best.blob);
+  });
+  return { dataUrl, size: best.blob.size, originalSize: file.size, width: best.width, height: best.height, contentType: best.blob.type };
+}
+function wireUpload(input, kind, previewWrap, previewImg, infoEl, errEl, onDone) {
+  if (!input) return;
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    if (errEl) errEl.textContent = "";
+    if (!file) { onDone(null); if (previewWrap) previewWrap.hidden = true; return; }
+    if (infoEl) infoEl.textContent = "Compress kar rahe hain…";
+    try {
+      const compressed = await compressImage(file, kind);
+      const uploaded = await Api.uploadImage(kind, compressed);
+      const result = Object.assign({}, compressed, { url: uploaded.url, key: uploaded.key });
+      onDone(result);
+      if (previewImg) previewImg.src = result.url;
+      if (previewWrap) previewWrap.hidden = false;
+      if (infoEl) infoEl.textContent = formatBytes(result.originalSize) + " → " + formatBytes(result.size) + " (" + result.width + "×" + result.height + ", " + (result.contentType === "image/webp" ? "WebP" : "JPEG") + ") — storage bach gaya ✓";
+    } catch (ex) {
+      onDone(null);
+      if (previewWrap) previewWrap.hidden = true;
+      if (infoEl) infoEl.textContent = "";
+      if (errEl) errEl.textContent = ex.message;
+      input.value = "";
+    }
+  });
+}
+function renderBadgeSettings() {
+  const ach = $("achievementsList"), choiceWrap = $("badgeChoice");
+  if (!ach || !choiceWrap || !state.session) return;
+  if (!state.session.hasWebsite && myBusinesses().some((b) => b.website)) {
+    state.session.hasWebsite = true;
+    Api.updateSession({ hasWebsite: true }).catch(() => {});
+  }
+  const earned = badgesFor(state.session);
+  const earnedIds = new Set(earned.map((b) => b.id));
+  const shown = displayBadgeFor(state.session);
+  ach.textContent = "";
+  Object.values(BADGES).forEach((b) => {
+    const row = el("div", "achievement" + (earnedIds.has(b.id) ? " earned" : " locked"));
+    row.append(badgeChip(b), el("span", "achievement-note",
+      earnedIds.has(b.id) ? b.title + (shown && shown.id === b.id ? " · naam ke saath yehi dikh raha hai" : "")
+        : b.id === "founder" ? "Sirf founder ke liye" : b.id === "first10" ? "Pehle 10 users ko mila tha" : "Business ki website lagao, ye badge milega"));
+    ach.appendChild(row);
+  });
+  choiceWrap.textContent = "";
+  const current = state.session.displayBadge === "none" ? "none"
+    : state.session.displayBadge && earnedIds.has(state.session.displayBadge) ? state.session.displayBadge
+    : shown ? shown.id : "none";
+  const options = earned.map((b) => ({ value: b.id, label: b.icon + " " + b.label }))
+    .concat([{ value: "none", label: "Koi badge nahi" }]);
+  options.forEach((opt) => {
+    const label = el("label", "badge-choice-option" + (current === opt.value ? " active" : ""));
+    const radio = el("input");
+    radio.type = "radio"; radio.name = "displayBadge"; radio.value = opt.value;
+    radio.checked = current === opt.value;
+    radio.disabled = !!isDemo();
+    radio.addEventListener("change", async () => {
+      if (!radio.checked) return;
+      try {
+        state.session = await Api.setDisplayBadge(opt.value);
+        myBusinesses().forEach((b) => { b.displayBadge = opt.value; Api.updateBusiness(b.id, { displayBadge: opt.value }); });
+        renderAll(); renderMyProfile();
+      } catch (ex) { alert(ex.message); }
+    });
+    label.append(radio, el("span", null, opt.label));
+    choiceWrap.appendChild(label);
+  });
+  if (!earned.length) choiceWrap.appendChild(el("p", "sub", "Abhi koi badge nahi mila — website lagao ya pehle users mein aao."));
+  const logoBiz = $("logoBizSelect");
+  if (logoBiz) {
+    const mine = myBusinesses();
+    const prev = logoBiz.value;
+    logoBiz.textContent = "";
+    mine.forEach((b) => { const o = el("option", null, b.name); o.value = b.id; logoBiz.appendChild(o); });
+    if (mine.some((b) => b.id === prev)) logoBiz.value = prev;
+    logoBiz.disabled = !mine.length;
+  }
+}
 function renderMyProfile() {
   if (!state.session) return;
   const myAv = $("myAvatar"); myAv.textContent = "";
@@ -1539,6 +1707,7 @@ function renderMyProfile() {
   if (myBadges) { myBadges.textContent = ""; myBadges.appendChild(badgeChips(state.session)); }
   const acctBadges = $("accountBadges");
   if (acctBadges) { acctBadges.textContent = ""; acctBadges.appendChild(badgeChips(state.session)); }
+  renderBadgeSettings();
   $("myEmail").textContent = [handleOf(state.session), state.session.email, state.session.userNumber ? "User #" + state.session.userNumber : ""].filter(Boolean).join(" · ");
   const mine = myBusinesses();
   const myIds = new Set(mine.map((b) => b.id));
@@ -2123,7 +2292,7 @@ $("businessForm").addEventListener("submit", async (e) => {
     name, country: state.country, city: f.city.value, area: f.area.value, category: resolveCategory(f, err), username: state.session ? state.session.username : undefined, dp: state.session ? state.session.dp : undefined,
     website, whatsapp, phone: f.phone.value.trim(),
     showWebsite: f.showWebsite.checked, showWhatsapp: f.showWhatsapp.checked, showPhone: f.showPhone.checked,
-    buildingStyle: state.pickerStyle, height: state.pickerHeight, accent: state.pickerAccent, boardName: f.boardName ? f.boardName.value.trim().slice(0, 32) : "", logo: state.boardLogo || undefined, ownerEmail: state.session ? state.session.email : "", ownerName: state.session ? state.session.name : "", userNumber: state.session ? state.session.userNumber : undefined, badges: state.session ? (state.session.badges || []) : [],
+    buildingStyle: state.pickerStyle, height: state.pickerHeight, accent: state.pickerAccent, boardName: f.boardName ? f.boardName.value.trim().slice(0, 32) : "", logo: state.boardLogo || undefined, ownerEmail: state.session ? state.session.email : "", ownerName: state.session ? state.session.name : "", userNumber: state.session ? state.session.userNumber : undefined, badges: state.session ? (state.session.badges || []) : [], displayBadge: state.session ? state.session.displayBadge : undefined,
     plot: state.pendingPlot || undefined
   });
   if (state.pendingPlot) state.plotByBusiness[b.id] = state.pendingPlot;
@@ -2146,8 +2315,13 @@ $("postForm").addEventListener("submit", async (e) => {
     area: f.area ? f.area.value : "",
     category: resolveCategory(f, err) || "Other",
     business: selBiz ? selBiz.name : "Kluzar Business",
-    title: f.title.value.trim(), body: f.body.value.trim()
+    title: f.title.value.trim(), body: f.body.value.trim(),
+    image: !!state.modalPostImage, imageUrl: state.modalPostImage ? state.modalPostImage.url : undefined
   });
+  state.modalPostImage = null;
+  const mpi = $("postImage"); if (mpi) mpi.value = "";
+  const mpp = $("postImagePreview"); if (mpp) mpp.hidden = true;
+  const mpinfo = $("postImageInfo"); if (mpinfo) mpinfo.textContent = "";
   state.posts = await Api.listPosts();
   closeModal(); renderAll();
 });
@@ -2246,11 +2420,15 @@ $("composerForm").addEventListener("submit", async (e) => {
     businessId: biz ? biz.id : null,
     business: biz ? biz.name : "Kluzar Business",
     city: f.city.value, area: f.area.value, category: resolveCategory(f, err) || "Other",
-    title, body
+    title, body, image: !!state.postImage, imageUrl: state.postImage ? state.postImage.url : undefined
   });
   state.posts = [p].concat(state.posts);
   if (state.postCity !== "all" && state.postCity !== p.city) state.postCity = p.city;
   f.title.value = ""; f.body.value = "";
+  state.postImage = null;
+  const ci = $("composerImage"); if (ci) ci.value = "";
+  const cp = $("composerImagePreview"); if (cp) cp.hidden = true;
+  const cinfo = $("composerImageInfo"); if (cinfo) cinfo.textContent = "";
   state.feedTab = "foryou"; setFeedTab("foryou");
   renderStats();
 });
@@ -2296,23 +2474,30 @@ function orbitBy(deg) {
 }
 $("orbitLeftBtn").addEventListener("click", () => orbitBy(-30));
 $("orbitRightBtn").addEventListener("click", () => orbitBy(30));
-const logoInput = $("logoInput");
-if (logoInput) logoInput.addEventListener("change", () => {
-  const file = logoInput.files && logoInput.files[0];
-  const err = $("formError");
-  state.boardLogo = null;
-  $("logoPreview").hidden = true;
-  if (!file) return;
-  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) { err.textContent = "Logo sirf PNG, JPG ya WebP ho sakta hai."; logoInput.value = ""; return; }
-  if (file.size > 512 * 1024) { err.textContent = "Logo 512KB se chhota rakho."; logoInput.value = ""; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.boardLogo = String(reader.result || "");
-    $("logoPreviewImg").src = state.boardLogo;
-    $("logoPreview").hidden = false;
-    err.textContent = "";
-  };
-  reader.readAsDataURL(file);
-});
+wireUpload($("logoInput"), "logo", $("logoPreview"), $("logoPreviewImg"), $("logoInfo"), $("formError"),
+  (result) => { state.boardLogo = result ? result.url : null; });
+wireUpload($("composerImage"), "post", $("composerImagePreview"), $("composerImagePreviewImg"), $("composerImageInfo"), $("composerError"),
+  (result) => { state.postImage = result; });
+wireUpload($("postImage"), "post", $("postImagePreview"), $("postImagePreviewImg"), $("postImageInfo"), $("postError"),
+  (result) => { state.modalPostImage = result; });
+wireUpload($("dpInput"), "dp", $("dpPreview"), $("dpPreviewImg"), $("dpInfo"), $("settingsError"),
+  async (result) => {
+    if (!result || !state.session) return;
+    if (isDemo()) { $("settingsError").textContent = "Demo account sirf dekhne ke liye hai — DP badalne ke liye apna account banao."; return; }
+    state.session = await Api.updateSession({ dp: result.url });
+    applySession(state.session);
+    renderMyProfile();
+  });
+wireUpload($("profileLogoInput"), "logo", $("profileLogoPreview"), $("profileLogoPreviewImg"), $("profileLogoInfo"), $("settingsError"),
+  async (result) => {
+    if (!result || !state.session) return;
+    if (isDemo()) { $("settingsError").textContent = "Demo account sirf dekhne ke liye hai."; return; }
+    const sel = $("logoBizSelect");
+    const biz = sel && businessById(sel.value);
+    if (!biz) { $("settingsError").textContent = "Pehle apna business list karo, phir logo lagega."; return; }
+    await Api.updateBusiness(biz.id, { logo: result.url });
+    biz.logo = result.url;
+    renderAll();
+  });
 setAuthMode("login");
 applySession(Api.getSession());

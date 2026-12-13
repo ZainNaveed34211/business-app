@@ -741,3 +741,25 @@ body.sheet-open{overflow:hidden}
 .map-svg .city-marker text{font-size:13.5px}
 .map-svg .city-marker text.count{opacity:0;transition:opacity .25s}
 #stage.detail .map-svg .city-marker text.count{opacity:1}
+
+.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0}
+.settings-sub{margin:18px 0 6px;font-size:15px}
+.achievements{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.achievement{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.achievement.locked{opacity:.45;filter:grayscale(.7)}
+.achievement-note{font-size:13px;color:var(--muted)}
+.badge-choice{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge-choice-option{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;background:var(--bg2)}
+.badge-choice-option.active{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.badge-choice-option input{accent-color:var(--emerald)}
+.settings-uploads{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.settings-uploads label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}
+.settings-uploads select,.settings-uploads input[type=file]{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text)}
+.upload-info{color:var(--mint);font-weight:700}
+.composer-upload{margin-top:12px}
+.upload-label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px}
+.upload-label input[type=file]{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text)}
+.composer-upload .logo-preview{margin-top:10px}
+.post-media.has-photo{padding:0;background:#000}
+.post-media-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post-media .photo-label{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}

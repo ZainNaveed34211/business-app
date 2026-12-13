@@ -37,7 +37,7 @@ const BADGES = {
 };
 const seedBusinesses = [
   { country:"pakistan", id:"b0", name:"Kluzar HQ", username:"zain", dp:"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316a34a'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E", ownerName:"Zain", ownerEmail:"zain@kluzar.com", userNumber:1, badges:["founder"], city:"sialkot", area:"Cantt", category:"Services", website:"https://kluzar.com", whatsapp:"+92 328 5049744", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"office", accent:"#16a34a", height:150, followers:999 },
-  { country:"pakistan", id:"b1", userNumber:2, name:"Ahmed Electronics", username:"ahmedelectronics", city:"sialkot", area:"Paris Road", category:"Electronics", website:"https://example.pk", whatsapp:"+92 300 1234567", phone:"+92 52 1234567", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#d97706", height:150, followers:128 },
+  { country:"pakistan", id:"b1", userNumber:2, name:"Ahmed Electronics", username:"ahmedelectronics", displayBadge:"website", city:"sialkot", area:"Paris Road", category:"Electronics", website:"https://example.pk", whatsapp:"+92 300 1234567", phone:"+92 52 1234567", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#d97706", height:150, followers:128 },
   { country:"pakistan", id:"b2", userNumber:3, name:"Sialkot Sports House", username:"sialkotsportshouse", city:"sialkot", area:"Cantt", category:"Clothing", website:"https://example.pk", whatsapp:"+92 321 7654321", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"shop", accent:"#2563eb", height:118, followers:86 },
   { country:"pakistan", id:"b3", userNumber:4, name:"Chai Wala Café", username:"chaiwalacafe", city:"lahore", area:"Gulberg", category:"Restaurant/Food", website:"", whatsapp:"+92 333 1112233", phone:"", showWebsite:false, showWhatsapp:true, showPhone:false, buildingStyle:"restaurant", accent:"#b45309", height:104, followers:214 },
   { country:"pakistan", id:"b4", userNumber:11, name:"Gulberg Salon Studio", username:"gulbergsalon", city:"lahore", area:"DHA", category:"Salon/Beauty", website:"https://example.pk", whatsapp:"+92 345 9988776", phone:"", showWebsite:true, showWhatsapp:true, showPhone:false, buildingStyle:"salon", accent:"#be5a6b", height:132, followers:167 },
@@ -113,7 +113,7 @@ const Api = (() => {
       if (!p) return delay(null);
       const text = String(data.text || "").trim().slice(0, 500);
       if (!text) return delay(null);
-      const c = { id: "c" + Date.now() + Math.floor(Math.random() * 999), name: data.name || "Mehmaan", username: data.username || "", userNumber: data.userNumber, dp: data.dp, badges: data.badges || [], text, when: "abhi", mins: 0, likes: 0, replies: [] };
+      const c = { id: "c" + Date.now() + Math.floor(Math.random() * 999), name: data.name || "Mehmaan", username: data.username || "", userNumber: data.userNumber, dp: data.dp, badges: data.badges || [], displayBadge: data.displayBadge, text, when: "abhi", mins: 0, likes: 0, replies: [] };
       if (data.parentId) {
         const parent = p.comments.find((x) => x.id === data.parentId);
         if (!parent) return delay(null);
@@ -157,7 +157,7 @@ const Api = (() => {
         { name: "Ayesha M.", username: "ayeshadha", userNumber: 16 },
         { name: "Hassan A.", username: "hassanclifton", userNumber: 17 }
       ];
-      const biz = businesses.filter((b) => b.username).map((b) => ({ name: b.name, username: b.username, userNumber: b.userNumber, badges: b.badges || [], dp: b.dp, city: b.city }));
+      const biz = businesses.filter((b) => b.username).map((b) => ({ name: b.name, username: b.username, userNumber: b.userNumber, badges: b.badges || [], displayBadge: b.displayBadge, dp: b.dp, city: b.city }));
       const seen = new Set(); const all = [];
       biz.concat(people).forEach((x) => { if (!seen.has(x.username)) { seen.add(x.username); all.push(x); } });
       return delay(all.filter((x) => !q || x.username.toLowerCase().includes(q) || x.name.toLowerCase().includes(q)).slice(0, 6));
@@ -200,6 +200,38 @@ const Api = (() => {
       const session = { email, username: check.username, name: name.trim(), userNumber: nextNumber, badges: nextNumber <= 10 ? ["first10"] : [], token: "mock-session", at: Date.now() };
       try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
       return delay(session);
+    },
+    setDisplayBadge: (choice) => {
+      const allowed = ["founder", "first10", "website", "none", null];
+      if (!allowed.includes(choice)) return Promise.reject(new Error("Badge choice theek nahi hai."));
+      let session = null;
+      try { session = JSON.parse(localStorage.getItem("kluzar-business-session") || "null"); } catch {}
+      if (!session) return Promise.reject(new Error("Pehle login karo."));
+      if (choice === null) delete session.displayBadge; else session.displayBadge = choice;
+      try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
+      return delay(session);
+    },
+    updateSession: (patch) => {
+      let session = null;
+      try { session = JSON.parse(localStorage.getItem("kluzar-business-session") || "null"); } catch {}
+      if (!session) return Promise.reject(new Error("Pehle login karo."));
+      Object.assign(session, patch || {});
+      try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
+      return delay(session);
+    },
+    updateBusiness: (businessId, patch) => {
+      const b = businesses.find((x) => x.id === businessId);
+      if (!b) return delay(null);
+      Object.assign(b, patch || {});
+      return delay(Object.assign({}, b));
+    },
+    uploadImage: (kind, meta) => {
+      const caps = { post: 180 * 1024, dp: 30 * 1024, logo: 30 * 1024 };
+      if (!caps[kind]) return Promise.reject(new Error("Upload type theek nahi hai."));
+      if (!meta || !meta.dataUrl || !/^data:image\/(webp|jpeg);base64,/.test(meta.dataUrl)) return Promise.reject(new Error("Sirf compressed WebP/JPEG image qabool hai."));
+      if (meta.size > caps[kind]) return Promise.reject(new Error("Image ab bhi bari hai — compress karke dobara try karo."));
+      const ext = meta.contentType === "image/webp" ? "webp" : "jpg";
+      return delay({ url: meta.dataUrl, key: "uploads/" + kind + "/" + Date.now() + "." + ext, size: meta.size, width: meta.width, height: meta.height, contentType: meta.contentType, storage: "r2-mock" });
     },
     logout: () => {
       try { localStorage.removeItem("kluzar-business-session"); } catch {}

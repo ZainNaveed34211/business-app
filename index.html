@@ -188,6 +188,12 @@
         </label>
         <button class="btn primary" type="submit">Post karo</button>
       </div>
+      <div class="composer-upload">
+        <label class="upload-label">🖼 Post image (optional) <span class="field-hint">max 8MB — compress karke 1080px, 180KB se kam</span>
+          <input name="image" id="composerImage" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="logo-preview" id="composerImagePreview" hidden><img id="composerImagePreviewImg" alt="Post image preview"><span>Ye photo post mein lagegi<br><small class="upload-info" id="composerImageInfo"></small></span></div>
+      </div>
       <p class="form-error" id="composerError" role="alert"></p>
     </form>
     <div id="postsFeed" class="posts-feed"></div>
@@ -223,6 +229,27 @@
       <div><strong id="myFollowerCount">0</strong><span>Followers</span></div>
       <div><strong id="myFollowingCount">0</strong><span>Following</span></div>
     </div>
+    <section class="settings-card" aria-label="Profile settings">
+      <h2 class="panel-title">Achievements — saaray badges</h2>
+      <div id="achievementsList" class="achievements"></div>
+      <h3 class="settings-sub">Naam ke saath konsa badge dikhe?</h3>
+      <p class="sub">Ek hi badge chuno — posts, comments, profile aur board par sirf yehi dikhega. Saaray badges upar achievements mein rahenge.</p>
+      <div id="badgeChoice" class="badge-choice" role="radiogroup" aria-label="Display badge chuno"></div>
+      <h3 class="settings-sub">DP aur logo</h3>
+      <p class="sub">Photo hum compress karke chhoti kar dete hain — storage ka kharcha kam, load tez. Asli bari photo save nahi hoti.</p>
+      <div class="settings-uploads">
+        <label>Apni DP badlo <span class="field-hint">256px, 30KB se kam</span>
+          <input id="dpInput" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="logo-preview" id="dpPreview" hidden><img id="dpPreviewImg" alt="DP preview"><span>Nayi DP lag gayi<br><small class="upload-info" id="dpInfo"></small></span></div>
+        <label>Business logo <span class="field-hint">board par lagega, 256px, 30KB se kam</span>
+          <select id="logoBizSelect" aria-label="Logo kis business ka hai"></select>
+          <input id="profileLogoInput" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="logo-preview" id="profileLogoPreview" hidden><img id="profileLogoPreviewImg" alt="Logo preview"><span>Logo board par lag gaya<br><small class="upload-info" id="profileLogoInfo"></small></span></div>
+      </div>
+      <p class="form-error" id="settingsError" role="alert"></p>
+    </section>
     <h2 class="panel-title">Mere businesses</h2>
     <div id="myBusinesses" class="my-businesses"></div>
     <h2 class="panel-title">Meri posts</h2>
@@ -265,10 +292,10 @@
       <label>Board par naam (optional) <span class="field-hint">building ke board par yehi dikhega</span>
         <input name="boardName" maxlength="32" placeholder="e.g. AHMED ELECTRONICS">
       </label>
-      <label>Building logo (optional) <span class="field-hint">PNG/JPG/WebP, max 512KB — board par lagega</span>
+      <label>Building logo (optional) <span class="field-hint">PNG/JPG/WebP, max 8MB — hum compress karke 256px, 30KB se kam kar denge</span>
         <input name="logo" id="logoInput" type="file" accept="image/png,image/jpeg,image/webp">
       </label>
-      <div class="logo-preview" id="logoPreview" hidden><img id="logoPreviewImg" alt="Logo preview"><span>Ye logo tumhari building ke board par lagega</span></div>
+      <div class="logo-preview" id="logoPreview" hidden><img id="logoPreviewImg" alt="Logo preview"><span>Ye logo tumhari building ke board par lagega<br><small class="upload-info" id="logoInfo"></small></span></div>
       <div class="form-grid">
         <label>City *
           <select name="city" required></select>
@@ -347,6 +374,10 @@
       <label class="custom-category" hidden>Apni category
         <input name="customCategory" maxlength="40" placeholder="e.g. Printing Press">
       </label>
+      <label>Post image (optional) <span class="field-hint">max 8MB — compress karke 1080px, 180KB se kam</span>
+        <input name="image" id="postImage" type="file" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <div class="logo-preview" id="postImagePreview" hidden><img id="postImagePreviewImg" alt="Post image preview"><span>Ye photo post mein lagegi<br><small class="upload-info" id="postImageInfo"></small></span></div>
       <p class="form-error" id="postError" role="alert"></p>
       <button class="btn primary block" type="submit">Post karo</button>
     </form>
