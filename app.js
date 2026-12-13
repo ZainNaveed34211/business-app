@@ -109,7 +109,7 @@ function zoomLevelName() {
   return "City";
 }
 function applyZoom() {
-  const ll = $("levelLabel"); if (ll) ll.textContent = zoomLevelName(); const lc=document.querySelector(".level-chip"); if(lc) lc.textContent=zoomLevelName();
+  const ll = $("levelLabel"); if (ll) ll.textContent = zoomLevelName() + (state.city ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); const lc=document.querySelector(".level-chip"); if(lc) lc.textContent=zoomLevelName();
   const vp = document.querySelector(".zoom-viewport");
   if (vp) vp.style.transform = "translate(" + state.panX + "px," + state.panY + "px) scale(" + state.zoom + ")";
   const lvl = $("zoomLevel");
@@ -1390,7 +1390,7 @@ function openModal(kind, preset) {
       const cb = form.multiAgree;
       if (cb) cb.checked = false;
       const txt = $("multiBizText");
-      if (txt && mine.length) txt.textContent = "You have multiple businesses? Tumhara pehle se " + mine.length + " business list hai (" + mine.map((b) => b.name).join(", ") + "). Ye doosra / additional business add kar rahe ho.";
+      if (txt && mine.length) txt.textContent = "Tumhara pehle se " + mine.length + " business list hai (" + mine.map((b) => b.name).join(", ") + "). Ye doosra / additional business add kar rahe ho.";
     }
   }
 }
