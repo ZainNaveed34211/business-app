@@ -1,7 +1,80 @@
-const state = { countries: [], country: "pakistan", cities: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, camX: 205, camY: 262, camK: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: (() => { const q = new URLSearchParams(location.search).get("mode"); if (q === "day" || q === "night") return q; try { return localStorage.getItem("kb-mode") === "night" ? "night" : "day"; } catch { return "day"; } })(), orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
+const state = { countries: [], country: "pakistan", cities: [], places: [], businesses: [], posts: [], city: null, area: null, category: "All", query: "", selected: null, zoom: 1, panX: 0, panY: 0, camX: 205, camY: 262, camK: 0, view: "map", feedTab: "foryou", following: new Set(), liked: new Set(), openComments: new Set(), openShare: null, commentSheetPostId: null, likedComments: new Set(), expandedReplies: new Set(), pendingPlot: null, pickerStyle: "shop", pickerHeight: 124, pickerAccent: "#d97706", plotByBusiness: {}, postCity: "all", postCategory: "All", session: null, authMode: "login", appStarted: false, pendingAction: null, mode: (() => { const q = new URLSearchParams(location.search).get("mode"); if (q === "day" || q === "night") return q; try { return localStorage.getItem("kb-mode") === "night" ? "night" : "day"; } catch { return "day"; } })(), orbit: 0, boardLogo: null, postImage: null, modalPostImage: null };
+
+const UI_STATE_KEY = "kb-ui-state-v1";
+let __savedUi = null;
+try { __savedUi = JSON.parse(sessionStorage.getItem(UI_STATE_KEY) || localStorage.getItem(UI_STATE_KEY) || "null"); } catch { __savedUi = null; }
+let __uiRestored = false;
+let __saveTimer = 0;
+function saveUiState(immediate) {
+  const write = () => {
+    __saveTimer = 0;
+    try {
+      const data = {
+        view: state.view, feedTab: state.feedTab, postCity: state.postCity, postCategory: state.postCategory,
+        profileTab: state.profileTab || "posts", city: state.city, area: state.area, selected: state.selected,
+        camX: state.camX, camY: state.camY, camRatio: state.camK ? camRatio() : (__savedUi && __savedUi.camRatio) || 1,
+        orbit: state.orbit || 0, mode: state.mode,
+        scrollY: state.__restoreScrollY != null ? state.__restoreScrollY : (state.view === "map" ? ((__savedUi && __savedUi.scrollY) || 0) : window.scrollY),
+        mapStarted: !!state.__mapStarted
+      };
+      __savedUi = data;
+      const raw = JSON.stringify(data);
+      try { sessionStorage.setItem(UI_STATE_KEY, raw); } catch {}
+      try { localStorage.setItem(UI_STATE_KEY, raw); } catch {}
+    } catch {}
+  };
+  if (immediate) { clearTimeout(__saveTimer); write(); return; }
+  if (__saveTimer) return;
+  __saveTimer = setTimeout(write, 180);
+}
+window.addEventListener("pagehide", () => saveUiState(true));
+window.addEventListener("beforeunload", () => saveUiState(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveUiState(true); });
+let __scrollSaveRaf = 0;
+window.addEventListener("scroll", () => {
+  if (__scrollSaveRaf) return;
+  __scrollSaveRaf = requestAnimationFrame(() => { __scrollSaveRaf = 0; saveUiState(); });
+}, { passive: true });
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-const cityById = (id) => state.cities.find((c) => c.id === id);
+const cityById = (id) => state.cities.find((c) => c.id === id) || (state.places || []).find((c) => c.id === id);
+const allPlaces = () => state.cities.concat(state.places || []);
+const sanitizePlaceText = (v) => String(v || "").replace(/[<>"'`\\/;{}()\[\]]/g, " ").replace(/[^\p{L}\p{N} .,&-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+function fillPlaceSelect(select, withOther) {
+  const items = allPlaces().map((c) => ({ value: c.id, label: c.name + (c.province ? " — " + c.province : "") }));
+  if (withOther) items.push({ value: "__other", label: "Other — apni jagah likho" });
+  fillSelect(select, items);
+}
+function fillAreaSelect(select, place) {
+  const areas = place ? place.areas.slice() : ["Main Bazaar"];
+  fillSelect(select, areas.map((a) => ({ value: a, label: a })).concat([{ value: "__other", label: "Other — apna area likho" }]));
+}
+function wireCustomPlaceArea(form) {
+  if (!form) return;
+  const sync = () => {
+    const pw = form.customPlace ? form.customPlace.closest(".custom-place") : null;
+    if (pw) pw.hidden = !(form.city && form.city.value === "__other");
+    const aw = form.customArea ? form.customArea.closest(".custom-area") : null;
+    if (aw) aw.hidden = !(form.area && form.area.value === "__other");
+  };
+  if (form.city) form.city.addEventListener("change", sync);
+  if (form.area) form.area.addEventListener("change", sync);
+  sync();
+}
+function resolvePlace(form, errEl) {
+  if (!form || !form.city) return { id: state.city || "sialkot", name: "" };
+  if (form.city.value !== "__other") { const c = cityById(form.city.value); return { id: form.city.value, name: c ? c.name : form.city.value }; }
+  const custom = sanitizePlaceText(form.customPlace ? form.customPlace.value : "");
+  if (custom.length < 2) { if (errEl) errEl.textContent = "Other chuna hai to apni jagah / sheher ka naam likho."; if (form.customPlace) form.customPlace.focus(); return null; }
+  return { id: "other-" + custom.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), name: custom };
+}
+function resolveArea(form, errEl) {
+  if (!form || !form.area) return "";
+  if (form.area.value !== "__other") return form.area.value;
+  const custom = sanitizePlaceText(form.customArea ? form.customArea.value : "");
+  if (custom.length < 2) { if (errEl) errEl.textContent = "Other chuna hai to apna area likho."; if (form.customArea) form.customArea.focus(); return null; }
+  return custom;
+}
 const countFor = (cityId) => state.businesses.filter((b) => b.city === cityId).length;
 
 function filteredBusinesses() {
@@ -143,7 +216,7 @@ function nearestCityCached() {
 let __focusTimer = 0;
 function applyCamera() {
   const st = $("stage"); if (!st) return;
-  if (!state.camK) { state.camK = kFit(); state.camX = 205; state.camY = 262; }
+  if (!state.camK) { state.camK = kFit() * (state.__savedCamRatio || 1); if (!state.__savedCamRatio) { state.camX = 205; state.camY = 262; } }
   clampCam();
   const s = stageSize(), k = state.camK, r = camRatio(), band = bandFor(r);
   const svg = window.__worldSvg;
@@ -201,7 +274,7 @@ function applyCamera() {
   // Focus city derives from camera position — roaming updates breadcrumb/title/feed.
   if (!state.__flying) {
     const near = nearestCityCached();
-    const focus = (r >= 6 && near && near.dist < 26) ? near.city.id : (r < 4 ? null : state.city);
+    const focus = ((state.places || []).some((c) => c.id === state.city) && r >= 4) ? state.city : ((r >= 6 && near && near.dist < 26) ? near.city.id : (r < 4 ? null : state.city));
     if (focus !== state.city) {
       state.city = focus;
       if (!focus) state.area = null;
@@ -220,6 +293,7 @@ function applyCamera() {
   if (ll) { const near = nearestCityCached(); ll.textContent = band + (r >= 6 && near ? " · " + near.city.name : "") + (r >= 16 ? " · 360° " + Math.round(state.orbit || 0) + "°" : ""); }
   const lc = document.querySelector(".level-chip"); if (lc) lc.textContent = band;
   const cl = document.querySelector(".crumb-level"); if (cl) cl.textContent = band;
+  if (__uiRestored) saveUiState();
 }
 function cullCityPlots(d, s) {
   // Render only plots/buildings inside (or near) the viewport; distant ones are display:none.
@@ -461,6 +535,8 @@ function renderUnified() {
   state.cities.forEach((c) => {
     if (c.id === state.city) drawCityDetail(world, c);
   });
+  const __town = (state.places || []).find((c) => c.id === state.city);
+  if (__town) drawCityDetail(world, __town);
 
   // City markers on top, counter-scaled; click flies camera there (no scene switch).
   state.cities.forEach((c) => {
@@ -1871,9 +1947,10 @@ function setPostCity(value) {
   if (composer && value !== "all" && cityById(value)) {
     composer.city.value = value;
     const city = cityById(value);
-    fillSelect(composer.area, city.areas.map((a) => ({ value: a, label: a })));
+    fillAreaSelect(composer.area, city);
   }
   renderSocial();
+  if (__uiRestored) saveUiState(true);
 }
 function renderStories() {
   const wrap = $("storiesRow");
@@ -2150,6 +2227,7 @@ function setProfileTab(tab) {
     const panel = $("ptab-" + t);
     if (panel) panel.hidden = t !== tab;
   });
+  if (__uiRestored) saveUiState(true);
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
@@ -2253,8 +2331,8 @@ function renderMyProfile() {
   if (citySel) {
     const cur = state.session.city || (mine[0] ? mine[0].city : "sialkot");
     citySel.textContent = "";
-    state.cities.forEach((c) => { const o = el("option", null, c.name); o.value = c.id; citySel.appendChild(o); });
-    citySel.value = state.cities.some((c) => c.id === cur) ? cur : "sialkot";
+    allPlaces().forEach((c) => { const o = el("option", null, c.name + (c.province ? " — " + c.province : "")); o.value = c.id; citySel.appendChild(o); });
+    citySel.value = allPlaces().some((c) => c.id === cur) ? cur : "sialkot";
   }
   const tf = $("twoFactorToggle");
   if (tf) tf.checked = !!state.session.twoFactor;
@@ -2318,7 +2396,7 @@ function renderMyProfile() {
   setProfileTab(state.profileTab || "posts");
 }
 
-function setView(view) {
+function setView(view, opts) {
   state.view = view;
   document.body.classList.toggle("posts-mode", view === "posts");
   $("mapView").hidden = view !== "map";
@@ -2330,13 +2408,17 @@ function setView(view) {
   $("bottomPosts").classList.toggle("active", view === "posts");
   if (view === "map") {
     if (!state.__mapStarted && state.cities.length) {
-      state.__mapStarted = true;
-      requestAnimationFrame(() => startCamera());
+      requestAnimationFrame(() => { if (!state.__mapStarted) { state.__mapStarted = true; startCamera(); } });
     } else if (state.__mapStarted) requestAnimationFrame(() => applyCamera());
   }
   if (view === "posts") renderSocial();
   if (view === "profile") renderMyProfile();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (opts && opts.restoreScroll != null) {
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, opts.restoreScroll)));
+  } else if (!(opts && opts.keepScroll)) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (__uiRestored) saveUiState(true);
 }
 function setFeedTab(tab) {
   state.feedTab = tab;
@@ -2345,6 +2427,7 @@ function setFeedTab(tab) {
   $("feedForYou").setAttribute("aria-selected", tab === "foryou" ? "true" : "false");
   $("feedFollowing").setAttribute("aria-selected", tab === "following" ? "true" : "false");
   renderSocial();
+  if (__uiRestored) saveUiState(true);
 }
 
 function updateCreateFab() {
@@ -2379,6 +2462,7 @@ function selectCity(id, area) {
   } else {
     flyTo(city.x, city.y, 34, 1500);
   }
+  if (__uiRestored) saveUiState(true);
 }
 function selectArea(area) {
   state.area = area;
@@ -2391,6 +2475,7 @@ function selectArea(area) {
   } else {
     flyTo(city.x, city.y, 34, 1300);
   }
+  if (__uiRestored) saveUiState(true);
 }
 function goCountry() {
   state.city = null; state.area = null; state.selected = null;
@@ -2398,6 +2483,7 @@ function goCountry() {
   renderAll();
   flyTo(205, 262, 1, 1200);
   setExplore(true);
+  if (__uiRestored) saveUiState(true);
 }
 function selectBusiness(id, focus) {
   state.__mapStarted = true;
@@ -2408,6 +2494,12 @@ function selectBusiness(id, focus) {
   if (focus) focusBusiness(b);
 }
 function startCamera() {
+  if (state.__savedCamRatio) {
+    state.__mapStarted = true;
+    state.camK = kFit() * state.__savedCamRatio;
+    clampCam(); renderAll(); applyCamera(); syncMapSelects();
+    return;
+  }
   // Default: apna sheher, Pakistan map nahi. Logged-in -> profile/business city.
   // Logged-out -> Sialkot (deterministic first impression). Zoom out = country.
   const hash = location.hash.replace("#", "");
@@ -2435,7 +2527,8 @@ function fillSelect(select, values) {
 function syncAreaOptions() {
   const form = $("businessForm");
   const city = cityById(form.city.value) || state.cities[0];
-  fillSelect(form.area, city.areas.map((a) => ({ value: a, label: a })));
+  fillAreaSelect(form.area, city);
+  wireCustomPlaceArea(form);
 }
 
 function miniBuildingSvg(style, accent) {
@@ -2528,20 +2621,65 @@ function closeModal() { $("modalBackdrop").hidden = true; }
 async function startApp() {
   if (state.appStarted) { renderAll(); return; }
   state.appStarted = true;
-  [state.countries, state.cities, state.businesses, state.posts] = await Promise.all([Api.listCountries(), Api.listCities(), Api.listBusinesses(), Api.listPosts()]);
+  [state.countries, state.cities, state.places, state.businesses, state.posts] = await Promise.all([Api.listCountries(), Api.listCities(), Api.listPlaces ? Api.listPlaces() : Promise.resolve([]), Api.listBusinesses(), Api.listPosts()]);
   state.following = new Set(await Api.listFollowing());
   state.liked = new Set(await Api.listLiked());
   if (Api.listLikedComments) state.likedComments = new Set(await Api.listLikedComments());
   const form = $("businessForm");
-  fillSelect(form.city, state.cities.map((c) => ({ value: c.id, label: c.name })));
+  fillPlaceSelect(form.city, true); wireCustomPlaceArea(form);
   fillSelect(form.category, CATEGORIES.map((c) => ({ value: c, label: categoryIcon(c) + " " + c })));
   wireCustomCategory(form);
   syncAreaOptions();
   fillSocialSelects();
-  renderAll();
   const hash = location.hash.replace("#", "");
-  if (cityById(hash)) { state.__mapStarted = true; setView("map"); startCamera(); }
+  const sv = (__savedUi && typeof __savedUi === "object") ? __savedUi : null;
+  if (sv && !cityById(hash)) {
+    if (["foryou", "following"].includes(sv.feedTab)) state.feedTab = sv.feedTab;
+    if (sv.postCity === "all" || cityById(sv.postCity)) state.postCity = sv.postCity;
+    if (typeof sv.postCategory === "string" && sv.postCategory.length <= 40) state.postCategory = sv.postCategory;
+    if (["posts", "comments", "saved", "about"].includes(sv.profileTab)) state.profileTab = sv.profileTab;
+    if (cityById(sv.city)) {
+      state.city = sv.city;
+      const c = cityById(sv.city);
+      if (typeof sv.area === "string" && sv.area.length <= 40) state.area = sv.area;
+    }
+    if (sv.selected && businessById(sv.selected)) state.selected = sv.selected;
+    if (Number.isFinite(sv.orbit)) state.orbit = ((sv.orbit % 360) + 360) % 360;
+    if (sv.mode === "day" || sv.mode === "night") {
+      state.mode = sv.mode;
+      document.body.classList.toggle("day-mode", state.mode === "day");
+      const btn = $("dayNightBtn");
+      if (btn) { btn.textContent = state.mode === "day" ? "☾ Night" : "☀ Day"; btn.setAttribute("aria-pressed", state.mode === "day" ? "true" : "false"); }
+    }
+    if (Number.isFinite(sv.camX) && Number.isFinite(sv.camY) && Number.isFinite(sv.camRatio) && sv.camRatio > 0) {
+      state.camX = sv.camX; state.camY = sv.camY;
+      state.__savedCamRatio = sv.camRatio;
+      state.__mapStarted = true;
+    }
+  }
+  renderAll();
+  __uiRestored = true;
+  if (cityById(hash)) { state.__mapStarted = true; setView("map", { keepScroll: true }); startCamera(); }
+  else if (sv && ["map", "posts", "profile"].includes(sv.view)) {
+    if (sv.view === "map" && state.__savedCamRatio) {
+      state.__mapStarted = true;
+      setView("map", { keepScroll: true });
+      requestAnimationFrame(() => {
+        state.camK = kFit() * state.__savedCamRatio;
+        clampCam(); renderStage(); applyCamera(); syncMapSelects();
+      });
+    } else {
+      state.__restoreScrollY = Number.isFinite(sv.scrollY) ? sv.scrollY : 0;
+      setView(sv.view, { restoreScroll: state.__restoreScrollY });
+      setTimeout(() => { state.__restoreScrollY = null; saveUiState(true); }, 900);
+      if (state.__savedCamRatio) {
+        requestAnimationFrame(() => { state.camK = kFit() * state.__savedCamRatio; clampCam(); });
+      }
+    }
+    if (state.feedTab) setFeedTab(state.feedTab);
+  }
   else setView("posts");
+  saveUiState(true);
 }
 
 const PENDING_TYPES = new Set(["openModal", "follow", "like", "comment", "view"]);
@@ -2699,11 +2837,11 @@ let searchActive = -1;
 function searchIndex(q) {
   const needle = q.toLowerCase();
   const groups = [];
-  const cities = state.cities.filter((c) => c.name.toLowerCase().includes(needle))
+  const cities = allPlaces().filter((c) => c.name.toLowerCase().includes(needle) || (c.province || "").toLowerCase().includes(needle))
     .map((c) => ({ kind: "city", title: c.name, sub: countFor(c.id) + " buildings" + (countFor(c.id) ? " · Roshan" : ""), city: c.id }));
   if (cities.length) groups.push({ label: "Cities", items: cities });
   const areas = [];
-  state.cities.forEach((c) => c.areas.forEach((a) => {
+  allPlaces().forEach((c) => c.areas.forEach((a) => {
     if (a.toLowerCase().includes(needle)) {
       const n = state.businesses.filter((b) => b.city === c.id && b.area === a).length;
       areas.push({ kind: "area", title: a, sub: c.name + (n ? " · " + n + " buildings" : ""), city: c.id, area: a });
@@ -2919,6 +3057,8 @@ $("businessForm").addEventListener("submit", async (e) => {
   if (!/^\+?[\d\s-]{10,16}$/.test(whatsapp)) { err.textContent = "WhatsApp number theek likho, masalan +92 300 1234567."; return; }
   if (website && !safeUrl(website)) { err.textContent = "Website ka link https:// se shuru hona chahiye."; return; }
   if (!resolveCategory(f, err)) return;
+  const place = resolvePlace(f, err); if (!place) return;
+  const areaName = resolveArea(f, err); if (areaName == null) return;
   if (myBusinesses().length > 0 && !(f.multiAgree && f.multiAgree.checked)) {
     err.textContent = "You have multiple businesses? Pehle agree wala box tick karo, phir ye additional business add hoga.";
     const wrap = $("multiBizWrap"); if (wrap) { wrap.classList.add("shake"); setTimeout(() => wrap.classList.remove("shake"), 500); }
@@ -2926,14 +3066,14 @@ $("businessForm").addEventListener("submit", async (e) => {
     return;
   }
   err.textContent = "";
-  const regCity = cityById(f.city.value);
-  const areaIdx = regCity ? Math.max(0, regCity.areas.indexOf(f.area.value)) : 0;
+  const regCity = cityById(place.id);
+  const areaIdx = regCity ? Math.max(0, regCity.areas.indexOf(areaName)) : 0;
   const plotParts = state.pendingPlot ? state.pendingPlot.split(",").map(Number) : [0, 0];
   const regLat = regCity && typeof regCity.lat === "number" ? +(regCity.lat + Math.cos(areaIdx * 1.047) * 0.018 + (0 - plotParts[1]) * 0.0016).toFixed(6) : undefined;
   const regLng = regCity && typeof regCity.lng === "number" ? +(regCity.lng + Math.sin(areaIdx * 1.047) * 0.018 + (plotParts[0] - 0) * 0.0016).toFixed(6) : undefined;
   const b = await Api.createBusiness({
     lat: regLat, lng: regLng,
-    name, country: state.country, city: f.city.value, area: f.area.value, category: resolveCategory(f, err), username: state.session ? state.session.username : undefined, dp: state.session ? state.session.dp : undefined,
+    name, country: state.country, city: place.id, cityName: place.name, area: areaName, category: resolveCategory(f, err), username: state.session ? state.session.username : undefined, dp: state.session ? state.session.dp : undefined,
     website, whatsapp, phone: f.phone.value.trim(),
     showWebsite: f.showWebsite.checked, showWhatsapp: f.showWhatsapp.checked, showPhone: f.showPhone.checked,
     buildingStyle: state.pickerStyle, height: state.pickerHeight, accent: state.pickerAccent, boardName: f.boardName ? f.boardName.value.trim().slice(0, 32) : "", logo: state.boardLogo || undefined, ownerEmail: state.session ? state.session.email : "", ownerName: state.session ? state.session.name : "", userNumber: state.session ? state.session.userNumber : undefined, badges: state.session ? (state.session.badges || []) : [], displayBadge: state.session ? state.session.displayBadge : undefined,
@@ -2956,7 +3096,7 @@ $("postForm").addEventListener("submit", async (e) => {
   await Api.createPost({
     businessId: selBiz ? selBiz.id : null,
     city: f.city ? f.city.value : (state.city || "lahore"),
-    area: f.area ? f.area.value : "",
+    area: f.area ? (resolveArea(f, err) || "Other") : "",
     category: resolveCategory(f, err) || "Other",
     business: selBiz ? selBiz.name : "Kluzar Business",
     title: f.title.value.trim(), body: f.body.value.trim(),
@@ -2991,7 +3131,7 @@ function wireCustomCategory(form) {
 function resolveCategory(form, errEl) {
   if (!form || !form.category) return "Other";
   if (form.category.value !== "Other") return form.category.value;
-  const custom = form.customCategory ? form.customCategory.value.trim() : "";
+  const custom = sanitizePlaceText(form.customCategory ? form.customCategory.value : "");
   if (custom.length < 2) { if (errEl) errEl.textContent = "Other chuna hai to apni category ka naam likho."; if (form.customCategory) form.customCategory.focus(); return null; }
   return custom.slice(0, 40);
 }
@@ -2999,17 +3139,17 @@ function fillSocialSelects() {
   const composer = $("composerForm");
   if (composer) {
     fillSelect(composer.business, state.businesses.map((b) => ({ value: b.id, label: b.name })));
-    fillSelect(composer.city, state.cities.map((c) => ({ value: c.id, label: c.name })));
+    fillPlaceSelect(composer.city, false); wireCustomPlaceArea(composer);
     fillSelect(composer.category, CATEGORIES.map((c) => ({ value: c, label: categoryIcon(c) + " " + c })));
     wireCustomCategory(composer);
     const syncComposer = () => {
       const city = cityById(composer.city.value) || state.cities[0];
-      fillSelect(composer.area, city.areas.map((a) => ({ value: a, label: a })));
+      fillAreaSelect(composer.area, city);
       const biz = businessById(composer.business.value);
       if (biz) {
         composer.city.value = biz.city;
         const c2 = cityById(biz.city);
-        fillSelect(composer.area, c2.areas.map((a) => ({ value: a, label: a })));
+        fillAreaSelect(composer.area, c2);
         composer.area.value = biz.area;
         composer.category.value = biz.category;
         $("composerAvatar").textContent = biz.name.trim().charAt(0).toUpperCase();
@@ -3018,18 +3158,18 @@ function fillSocialSelects() {
     composer.business.addEventListener("change", syncComposer);
     composer.city.addEventListener("change", () => {
       const city = cityById(composer.city.value) || state.cities[0];
-      fillSelect(composer.area, city.areas.map((a) => ({ value: a, label: a })));
+      fillAreaSelect(composer.area, city);
     });
     syncComposer();
   }
   const pf = $("postForm");
   if (pf && pf.city) {
-    fillSelect(pf.city, state.cities.map((c) => ({ value: c.id, label: c.name })));
+    fillPlaceSelect(pf.city, false); wireCustomPlaceArea(pf);
     fillSelect(pf.category, CATEGORIES.map((c) => ({ value: c, label: categoryIcon(c) + " " + c })));
     wireCustomCategory(pf);
     const syncPost = () => {
       const city = cityById(pf.city.value) || state.cities[0];
-      fillSelect(pf.area, city.areas.map((a) => ({ value: a, label: a })));
+      fillAreaSelect(pf.area, city);
     };
     pf.city.addEventListener("change", syncPost);
     syncPost();
@@ -3063,7 +3203,7 @@ $("composerForm").addEventListener("submit", async (e) => {
   const p = await Api.createPost({
     businessId: biz ? biz.id : null,
     business: biz ? biz.name : "Kluzar Business",
-    city: f.city.value, area: f.area.value, category: resolveCategory(f, err) || "Other",
+    city: f.city.value, area: resolveArea(f, err) || "Other", category: resolveCategory(f, err) || "Other",
     title, body, image: !!state.postImage, imageUrl: state.postImage ? state.postImage.url : undefined
   });
   state.posts = [p].concat(state.posts);
@@ -3099,11 +3239,13 @@ $("dayNightBtn").addEventListener("click", () => {
   btn.setAttribute("aria-pressed", state.mode === "day" ? "true" : "false");
   try { localStorage.setItem("kb-mode", state.mode); } catch {}
   renderStage();
+  saveUiState(true);
 });
 let orbitAnim = null;
 let __orbitRaf = 0;
 function setOrbit(deg) {
   state.orbit = ((deg % 360) + 360) % 360;
+  if (__uiRestored) saveUiState();
   const ll = $("levelLabel"); if (ll && camRatio() >= 14) ll.textContent = zoomLevelName() + " · 360° " + Math.round(state.orbit) + "°";
   if (!__orbitRaf) __orbitRaf = requestAnimationFrame(() => { __orbitRaf = 0; renderStage(); });
   const sel = state.selected ? businessById(state.selected) : null;
@@ -3204,11 +3346,17 @@ function wireMapSelect(inputId, listId, getItems, onPick) {
   });
 }
 wireMapSelect("citySelectInput", "citySelectList",
-  () => state.cities.map((c) => ({ value: c.id, label: c.name, sub: countFor(c.id) + " buildings" })),
-  (it) => { setView("map"); selectCity(it.value); });
+  () => allPlaces().map((c) => ({ value: c.id, label: c.name, sub: (c.province ? c.province + " · " : "") + countFor(c.id) + " buildings" })).concat([{ value: "__other", label: "Other — apni jagah", sub: "List mein nahi hai" }]),
+  (it) => {
+    if (it.value === "__other") { openModal("business"); const f = $("businessForm"); if (f && f.city) { f.city.value = "__other"; syncAreaOptions(); if (f.customPlace) setTimeout(() => f.customPlace.focus(), 60); } return; }
+    setView("map"); selectCity(it.value);
+  });
 wireMapSelect("areaSelectInput", "areaSelectList",
-  () => { const c = state.city ? cityById(state.city) : null; return c ? c.areas.map((a) => ({ value: a, label: a, sub: c.name })) : []; },
-  (it) => { setView("map"); selectArea(it.value); });
+  () => { const c = state.city ? cityById(state.city) : null; return c ? c.areas.map((a) => ({ value: a, label: a, sub: c.name })).concat([{ value: "__other", label: "Other — apna area", sub: c.name }]) : []; },
+  (it) => {
+    if (it.value === "__other") { openModal("business"); const f = $("businessForm"); if (f && f.city && state.city) { f.city.value = state.city; syncAreaOptions(); f.area.value = "__other"; wireCustomPlaceArea(f); if (f.customArea) setTimeout(() => f.customArea.focus(), 60); } return; }
+    setView("map"); selectArea(it.value);
+  });
 const __resetBtn = $("mapSelectReset");
 if (__resetBtn) __resetBtn.addEventListener("click", () => { setView("map"); goCountry(); });
 
