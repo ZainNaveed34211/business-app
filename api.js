@@ -44,8 +44,8 @@ const BADGES = {
   first10: { id:"first10", label:"First 10", icon:"◆", title:"Pehle 10 users mein se ek — early member" },
   website: { id:"website", label:"Website", icon:"🌐", title:"Is business ki apni website hai" }
 };
-const seedBusinesses = []; // No demo buildings — Zain (Kluzar admin/founder) will add the first building himself.
-const seedPosts = []; // No demo posts — feed starts empty with a friendly empty state.
+const seedBusinesses = [];
+const seedPosts = [];
 
 const Api = (() => {
   let businesses = seedBusinesses.map((b) => Object.assign({}, b));
@@ -148,14 +148,7 @@ const Api = (() => {
     },
     listMentionables: (query) => {
       const q = String(query || "").toLowerCase();
-      const people = [
-        { name: "Zain", username: "zain", userNumber: 1, badges: ["founder", "first10"] },
-        { name: "Bilal S.", username: "bilalsialkot", userNumber: 8, badges: ["first10"] },
-        { name: "Fatima K.", username: "fatimalahore", userNumber: 9, badges: ["first10"] },
-        { name: "Usman R.", username: "usmankarachi", userNumber: 15 },
-        { name: "Ayesha M.", username: "ayeshadha", userNumber: 16 },
-        { name: "Hassan A.", username: "hassanclifton", userNumber: 17 }
-      ];
+      const people = [];
       const biz = businesses.filter((b) => b.username).map((b) => ({ name: b.name, username: b.username, userNumber: b.userNumber, badges: b.badges || [], displayBadge: b.displayBadge, dp: b.dp, city: b.city }));
       const seen = new Set(); const all = [];
       biz.concat(people).forEach((x) => { if (!seen.has(x.username)) { seen.add(x.username); all.push(x); } });
@@ -184,7 +177,7 @@ const Api = (() => {
     login: (email, password) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || "")) return Promise.reject(new Error("Email theek likho."));
       if (!password || password.length < 10) return Promise.reject(new Error("Password kam az kam 10 characters ka ho."));
-      const isFounder = /zain/i.test(email); const session = { email, username: isFounder ? "zain" : email.split("@")[0].replace(/[^a-z0-9_.]/g, ""), name: isFounder ? "Zain" : email.split("@")[0], userNumber: isFounder ? 1 : 14, badges: isFounder ? ["founder"] : [], token: "mock-session", at: Date.now() };
+      const session = { email, username: email.split("@")[0].replace(/[^a-z0-9_.]/g, ""), name: email.split("@")[0], userNumber: 14, badges: [], token: "mock-session", at: Date.now() };
       try { localStorage.setItem("kluzar-business-session", JSON.stringify(session)); } catch {}
       return delay(session);
     },

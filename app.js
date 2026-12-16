@@ -175,9 +175,7 @@ function renderCategories() {
 
 const PK_PATH = "M356.3 109.3 L357.0 114.8 L354.5 117.8 L355.0 119.9 L358.7 121.3 L360.4 125.7 L369.0 123.3 L369.4 127.1 L374.0 129.8 L380.0 143.5 L379.2 146.7 L373.5 148.5 L373.2 151.0 L370.9 153.0 L366.4 152.4 L360.1 155.0 L357.2 154.6 L351.7 159.1 L342.2 157.7 L339.2 155.5 L334.9 155.8 L318.6 152.3 L310.5 155.5 L310.6 157.5 L307.4 161.8 L312.1 166.4 L309.9 169.1 L310.4 171.3 L317.3 171.7 L318.3 173.0 L311.5 178.8 L311.7 181.0 L315.8 185.0 L314.4 189.2 L312.1 191.2 L312.3 193.1 L315.7 196.6 L319.2 197.8 L320.0 203.6 L325.0 204.0 L327.5 202.0 L326.3 208.2 L327.6 211.2 L335.0 211.3 L342.5 216.6 L341.0 219.5 L330.7 222.6 L324.3 228.2 L323.1 230.7 L326.0 237.2 L323.5 244.5 L326.9 246.8 L321.2 251.7 L319.4 251.7 L313.5 261.0 L309.0 265.0 L311.0 269.8 L306.5 273.4 L298.3 276.5 L295.2 286.5 L288.5 299.0 L275.7 306.2 L271.2 316.8 L265.8 322.4 L265.0 326.9 L250.6 329.9 L241.9 333.6 L239.2 332.6 L235.3 325.5 L231.0 325.6 L225.7 330.7 L223.3 336.9 L213.1 348.3 L211.5 356.5 L212.4 358.4 L219.3 362.3 L224.6 362.1 L226.9 363.6 L226.7 371.6 L224.8 377.7 L228.9 384.7 L237.9 385.6 L237.9 392.7 L242.3 398.7 L247.0 411.0 L244.6 413.5 L245.1 416.6 L247.2 418.2 L240.2 422.6 L236.4 421.9 L236.2 418.3 L235.0 417.6 L225.8 420.7 L222.8 424.3 L217.1 424.2 L213.7 421.4 L200.4 421.9 L199.1 420.3 L197.6 422.5 L195.6 420.0 L195.1 429.4 L186.3 429.4 L183.0 432.6 L182.5 431.0 L182.3 436.4 L180.4 435.6 L181.2 433.3 L179.3 430.1 L180.2 432.9 L179.3 434.5 L175.8 430.8 L175.2 433.4 L170.9 433.6 L171.2 430.2 L170.4 432.4 L167.4 431.3 L168.8 430.1 L166.8 428.8 L168.6 426.7 L164.6 426.7 L163.4 423.7 L163.1 420.1 L164.8 419.7 L162.8 419.1 L160.8 413.4 L162.4 413.4 L160.1 412.2 L162.4 409.3 L156.0 406.9 L149.1 407.0 L150.9 398.2 L146.7 393.5 L147.7 392.6 L146.3 389.6 L142.9 386.8 L139.1 387.7 L136.6 390.7 L142.0 388.7 L145.5 390.5 L145.6 392.6 L140.1 390.7 L126.8 394.0 L121.1 392.8 L117.5 393.4 L115.8 395.3 L106.6 394.6 L105.0 396.3 L105.9 398.3 L104.7 398.6 L102.7 395.9 L99.9 396.9 L92.2 394.3 L92.0 391.9 L93.6 391.4 L91.1 391.3 L89.6 392.3 L91.2 392.2 L91.4 394.0 L80.6 393.5 L78.3 395.5 L79.0 397.9 L71.1 396.2 L68.5 397.2 L57.4 396.1 L53.3 398.9 L54.1 400.6 L51.4 400.3 L52.3 398.1 L48.9 397.3 L47.0 398.7 L47.8 400.1 L43.0 400.2 L42.3 401.9 L39.7 402.3 L40.9 398.0 L36.5 397.7 L38.1 383.1 L40.2 381.8 L42.0 371.4 L48.4 367.6 L51.6 368.0 L52.2 364.4 L55.0 362.8 L62.4 360.7 L71.0 361.2 L72.1 355.5 L73.7 354.9 L73.0 349.9 L75.0 348.6 L71.8 344.9 L65.5 346.1 L62.2 344.7 L63.8 338.9 L62.0 326.0 L62.6 319.6 L58.5 320.0 L53.7 315.2 L43.3 312.0 L36.0 303.6 L30.9 293.2 L31.0 290.7 L20.0 278.2 L56.3 289.8 L80.5 287.5 L92.0 290.3 L93.9 287.8 L100.7 285.6 L113.1 286.4 L138.9 278.8 L142.1 275.7 L139.4 273.1 L141.3 268.3 L140.5 259.2 L142.7 250.9 L146.8 249.5 L150.0 243.9 L155.5 240.9 L157.1 241.0 L157.5 242.9 L164.4 243.6 L173.7 240.4 L173.9 238.8 L170.3 238.4 L169.4 235.4 L172.2 235.6 L178.2 232.6 L182.0 227.8 L190.0 230.3 L191.0 229.4 L188.3 228.9 L190.2 227.9 L194.0 229.1 L196.8 233.5 L202.1 231.7 L207.8 224.9 L206.4 211.4 L210.6 206.5 L209.5 203.5 L211.8 201.3 L212.0 196.9 L223.3 194.4 L229.9 189.5 L226.8 184.7 L227.3 181.4 L226.0 179.3 L222.5 178.3 L220.0 173.9 L220.6 171.6 L223.5 170.9 L235.0 173.6 L242.6 172.9 L247.0 170.6 L248.3 162.8 L244.7 158.3 L247.1 157.7 L247.4 154.7 L252.0 149.5 L256.0 147.6 L259.8 141.5 L257.4 138.6 L259.4 135.3 L258.6 131.9 L256.4 130.3 L257.2 128.8 L255.9 126.0 L249.3 119.5 L258.0 112.3 L259.2 108.9 L263.0 110.5 L262.8 108.4 L271.6 103.9 L271.6 102.4 L280.4 99.6 L304.3 97.7 L313.0 99.8 L315.1 97.6 L321.9 95.0 L324.2 96.0 L324.3 94.5 L327.0 93.6 L330.6 95.2 L331.6 97.4 L332.8 95.8 L336.7 95.2 L342.3 97.2 L344.1 102.1 L347.2 101.0 L350.7 102.1 L356.3 109.3 Z"; // Natural Earth boundary, simplified
 
-/* ===== Unified world map: ONE continuous transformable Pakistan =====
-   World units = real outline coordinates. Camera = centre (camX,camY) + scale camK (px per world unit).
-   City detail (plots/buildings) lives in the same world at each city's real position. */
+
 const DETAIL_SCALE = 0.0030;
 const PLOT_STEP = 2.35;
 function stageSize() { const st = $("stage"); return { w: st ? st.clientWidth : 1200, h: st ? st.clientHeight : 700 }; }
@@ -233,7 +231,6 @@ function applyCamera() {
   ["country", "province", "city", "area", "street"].forEach((l) => st.classList.toggle("lvl-" + l, band.toLowerCase() === l));
   st.classList.toggle("detail", r >= 16);
   st.classList.toggle("zoomed", r > 1.05);
-  // Counter-scaled labels/markers stay readable at every zoom (Google-Maps style).
   const inv = 1 / k;
   const invKey = Math.round(inv * 4000);
   (window.__counterScaled || []).forEach((m) => {
@@ -263,7 +260,6 @@ function applyCamera() {
   }
   const ownBtn = $("ownBuildingBtn");
   if (ownBtn) ownBtn.hidden = !(state.session && state.businesses.some((b) => b.ownerEmail === state.session.email));
-  // City detail LOD: only when zoomed in and the city is near the viewport.
   const viewR = Math.hypot(s.w, s.h) / 2 / k;
   (window.__cityDetails || []).forEach((d) => {
     const dist = Math.hypot(d.city.x - state.camX, d.city.y - state.camY);
@@ -271,7 +267,6 @@ function applyCamera() {
     d.g.style.display = show ? "" : "none";
     if (show && r >= 16) cullCityPlots(d, s);
   });
-  // Focus city derives from camera position — roaming updates breadcrumb/title/feed.
   if (!state.__flying) {
     const near = nearestCityCached();
     const focus = ((state.places || []).some((c) => c.id === state.city) && r >= 4) ? state.city : ((r >= 6 && near && near.dist < 26) ? near.city.id : (r < 4 ? null : state.city));
@@ -296,7 +291,6 @@ function applyCamera() {
   if (__uiRestored) saveUiState();
 }
 function cullCityPlots(d, s) {
-  // Render only plots/buildings inside (or near) the viewport; distant ones are display:none.
   const k = state.camK, margin = 260;
   d.items.forEach((it) => {
     const sx = s.w / 2 + (it.wx - state.camX) * k;
@@ -374,7 +368,6 @@ function renderUnified() {
   const counter = (g, x, y, rot, fade) => { window.__counterScaled.push({ g, x, y, rot: rot || 0, fade }); return g; };
   const fadeBetween = (a, b, c, d) => (r) => r < a ? 0 : r < b ? (r - a) / (b - a) : r < c ? 1 : r < d ? 1 - (r - c) / (d - c) : 0;
 
-  // Terrain + sea fill the whole world — no void, no cut edges at any zoom.
   svgEl("rect", { x: -500, y: -400, width: 1400, height: 1200, fill: state.mode === "day" ? "#c9c6b8" : "#101214" }, world);
   const sea = svgEl("g", { class: "sea-layer" }, world);
   svgEl("path", { d: "M-500 448 L900 448 L900 800 L-500 800 Z", fill: state.mode === "day" ? "#7dd3fc" : "#0b2536" }, sea);
@@ -392,7 +385,6 @@ function renderUnified() {
     const t = svgEl("text", { class: "neighbour-label" }, g);
     t.textContent = name;
   });
-  // Extruded slab sides + shadow (3D depth), then land.
   svgEl("path", { d: PK_PATH, transform: "translate(10 26)", fill: "rgba(0,0,0,.35)" }, world);
   for (let i = 6; i >= 1; i--) {
     svgEl("path", { d: PK_PATH, transform: "translate(0 " + i * 2.2 + ")", fill: i > 3 ? "#0c2e1a" : "#14532d" }, world);
@@ -405,7 +397,6 @@ function renderUnified() {
   const geo = svgEl("g", { "clip-path": "url(#pkClip)", class: "geo-layer" }, world);
   ["M238 150 L268 196 L252 252 L232 300 L206 352", "M268 196 L306 214 L300 268 L272 316 L238 352", "M206 352 L238 352 L272 316", "M300 150 L316 196 L306 214", "M252 252 L196 268 L150 292"]
     .forEach((d) => svgEl("path", { d, class: "province-boundary" }, geo));
-  // Real rivers: Natural Earth 10m river centerlines, projected + simplified, embedded (no runtime fetch).
   const RIVERS = {"Ravi": ["M374.6 214.1 L369.7 214.8 L366.5 211.0 L360.6 210.4 L357.8 206.6 L354.4 206.8 L352.5 209.7 L346.9 212.9 L341.0 218.6 L338.0 220.3 L334.7 220.1 L333.2 221.7 L330.4 221.9 L329.4 224.0 L327.5 223.8 L324.2 227.0 L322.6 230.2 L319.6 231.2 L316.5 235.4", "M316.6 235.4 L314.0 238.2 L313.0 237.5 L311.7 240.4 L310.7 239.9 L309.2 242.3 L307.4 241.6 L302.4 245.1 L301.9 244.1 L300.5 245.3 L298.9 245.1 L297.6 248.0 L292.9 250.6 L293.2 251.9 L292.1 251.8 L289.3 254.3 L287.3 254.3 L286.2 255.9 L284.6 255.5 L283.0 258.6 L278.7 257.8 L277.9 258.7 L271.6 259.1 L265.9 257.1 L262.7 258.1"], "Sutlej": ["M373.3 237.7 L372.6 240.3 L370.7 241.3 L366.0 237.4", "M366.0 237.4 L364.4 237.9 L364.7 239.5 L368.6 243.8 L369.3 246.2 L367.5 248.8 L354.6 247.6 L342.9 248.6 L338.6 246.9 L334.9 243.5 L330.6 244.1 L325.3 246.8 L320.9 251.0 L319.1 251.0 L315.6 256.8 L313.5 258.2 L313.3 260.3 L308.6 264.7 L302.9 265.6 L297.4 268.4 L296.1 270.6 L295.0 269.5 L293.0 271.7 L291.1 271.5 L288.4 274.4 L287.4 273.8 L281.8 276.7 L281.4 278.4 L275.7 278.1 L271.0 282.7 L271.4 284.7 L267.4 287.0 L261.5 288.2 L260.4 287.4 L258.8 289.7 L256.5 289.1 L255.9 290.2 L255.3 289.1 L254.2 290.2 L251.6 288.6 L250.4 289.7 L249.7 288.8 L246.1 290.2", "M391.3 238.1 L390.0 239.2 L386.6 239.0 L385.3 241.1 L381.5 242.1 L375.9 238.7 L375.9 237.6 L373.3 237.7"], "Chenab": ["M388.1 215.0 L378.3 209.3 L375.7 206.1 L369.8 203.2 L366.2 202.8 L365.8 195.6 L358.5 188.9 L350.8 187.1 L350.2 188.2 L351.9 192.7 L347.5 193.2 L342.2 193.2 L337.3 189.8 L335.5 192.6 L329.8 192.2 L329.3 199.1 L324.0 202.2 L319.5 206.8 L311.8 211.7 L304.9 213.6 L301.4 216.3 L298.7 216.7 L294.6 221.6 L292.3 226.9 L288.1 230.0 L282.3 231.1 L275.7 235.7 L273.3 238.9 L272.9 242.6 L270.8 243.5", "M270.8 243.5 L270.8 245.8 L264.6 254.1 L264.1 256.9 L259.9 259.2 L253.6 265.8 L249.4 277.1 L250.1 279.2 L249.4 281.9 L245.7 286.0 L246.6 288.7 L245.7 292.1 L244.2 294.0 L241.8 293.8 L238.9 298.7 L237.6 298.7"], "Jhelum": ["M325.2 161.4 L324.2 161.1 L323.8 163.4", "M303.1 188.6 L304.7 192.0 L304.1 193.2", "M323.8 163.4 L318.0 166.6 L310.1 168.5 L303.8 165.9 L299.9 162.5 L301.3 170.9 L302.7 173.4 L302.5 180.6 L303.8 182.5 L302.5 186.9 L303.1 188.6", "M342.3 185.4 L338.4 181.8 L333.8 172.4 L332.3 172.0 L325.9 164.7 L325.2 161.4", "M304.1 193.2 L304.0 194.2 L306.7 195.7 L306.9 197.4 L301.7 204.4 L288.4 208.6 L284.0 211.2 L281.3 211.3 L276.0 215.1 L273.0 222.4 L273.2 227.3 L271.4 230.3 L270.2 238.4 L270.8 243.5"], "Indus": ["M285.0 155.1 L286.6 163.7 L286.2 166.8 L283.4 168.9", "M283.4 168.9 L281.8 170.8 L278.1 170.6 L273.0 172.7 L272.9 177.1 L269.7 176.5 L268.2 177.6 L265.0 185.9 L261.6 187.7 L261.1 189.8 L262.3 192.1 L261.5 196.1 L255.5 199.7 L254.7 203.9 L252.8 206.2 L253.1 211.9 L243.3 230.0 L241.0 237.3 L240.4 241.8 L241.9 249.6 L240.0 254.0 L242.2 260.0 L240.6 265.8 L242.1 276.5 L237.5 284.2 L239.4 289.4 L237.8 294.1 L238.0 298.1 L233.7 301.8 L231.7 301.8 L229.5 305.0 L224.4 308.4 L224.1 310.0 L218.2 312.2 L214.0 318.9 L210.6 319.3 L209.7 321.4 L207.7 321.0 L204.2 323.9 L202.0 323.7 L201.3 326.0 L199.6 325.7 L200.2 328.7 L198.2 330.3 L200.3 331.9 L199.8 332.8 L196.6 333.9 L194.1 330.7 L193.4 332.7 L186.9 335.1 L185.6 336.7 L186.4 341.4 L183.8 341.7 L182.4 343.8 L183.6 345.5 L181.2 346.2 L181.6 348.6 L178.6 351.8 L177.2 351.9 L176.4 360.2 L177.5 363.9 L176.7 366.8 L177.8 369.8 L181.6 372.4 L182.1 375.1 L187.8 381.2 L186.3 383.6 L188.6 385.4 L187.8 388.3 L186.1 389.6 L186.9 395.2 L185.8 397.1 L187.3 398.8 L185.7 399.1 L184.9 403.2 L183.5 402.3 L182.1 403.9 L182.2 405.7 L180.1 405.8 L178.5 411.3 L179.4 413.0 L178.2 414.6 L178.5 416.7 L175.7 417.5 L176.2 419.2 L174.4 419.5 L175.2 421.6 L174.0 421.2 L173.3 423.6 L171.5 424.0 L171.7 425.4", "M391.6 168.9 L375.0 162.6 L369.6 156.9 L363.7 154.2 L361.2 151.6 L361.1 146.6 L354.6 141.2 L352.9 136.6 L348.3 137.3 L342.2 132.9 L341.3 130.4 L336.1 130.0 L331.4 127.1 L328.5 126.8 L328.1 123.8 L326.0 124.3 L326.0 131.9 L321.0 134.7 L315.6 135.0 L306.6 131.9 L296.8 131.5 L295.8 138.7 L287.5 144.5 L286.9 147.8 L289.5 149.9 L286.0 151.6 L285.0 155.1", "M179.7 429.8 L179.4 427.9 L178.2 428.1", "M171.4 429.9 L173.2 429.0 L172.8 426.4"], "Beas": ["M360.8 225.4 L358.2 223.7 L354.9 223.4", "M382.8 215.9 L381.1 224.1 L382.9 229.7 L377.1 230.0 L376.9 228.4 L371.4 225.1 L369.5 225.0 L363.4 228.1 L360.8 225.4", "M354.9 223.4 L349.8 221.2 L349.4 219.7 L347.2 220.5 L346.2 222.2 L345.9 229.9 L339.2 236.5 L334.2 243.7"], "Kabul": ["M247.3 168.0 L253.3 169.8 L258.4 170.6 L264.4 171.1 L267.3 170.9 L271.0 172.4 L275.7 177.0"]};
   Object.keys(RIVERS).forEach((name) => {
     RIVERS[name].forEach((d) => svgEl("path", { d, class: "river" + (name === "Indus" ? " river-main" : "") }, geo));
@@ -437,7 +428,6 @@ function renderUnified() {
       t.textContent = name;
     });
 
-  // Real roads: dark asphalt, white edge lines, dashed centre lane, shields + names along the road.
   const ll2 = (lat, lng) => [157 + (lng - 67.0011) * 22.15, 406 - (lat - 24.8608) * 25.7];
   const cityPt = (id) => { const c = cityById(id); return c ? [c.x, c.y] : null; };
   const ROUTES = [
@@ -474,8 +464,6 @@ function renderUnified() {
     const t = svgEl("text", { y: 3.5 }, g);
     t.textContent = name;
   });
-  // Har konay mein abaadi: 96 real towns (real lat/lng projected) with 3D block clusters,
-  // plus village scatter around towns and across the populated plains (clipped to Pakistan).
   const ll = (lat, lng) => [157 + (lng - 67.0011) * 22.15, 406 - (lat - 24.8608) * 25.7];
   const TOWNS = [["Bahawalpur", 29.4, 71.68, 2], ["Rahim Yar Khan", 28.42, 70.3, 2], ["Sahiwal", 30.67, 73.11, 2], ["Okara", 30.81, 73.45, 1], ["Sheikhupura", 31.71, 73.98, 2], ["Kasur", 31.12, 74.45, 2], ["Jhang", 31.27, 72.32, 2], ["Sargodha", 32.08, 72.67, 2], ["Gujrat", 32.57, 74.08, 2], ["Jhelum", 32.93, 73.73, 1], ["Attock", 33.77, 72.36, 1], ["Chakwal", 32.93, 72.85, 1], ["Mianwali", 32.58, 71.54, 1], ["Bhakkar", 31.63, 71.07, 1], ["Layyah", 30.96, 70.94, 1], ["Dera Ghazi Khan", 30.05, 70.63, 2], ["Rajanpur", 29.1, 70.33, 1], ["Khanewal", 30.3, 71.93, 1], ["Vehari", 30.04, 72.35, 1], ["Pakpattan", 30.34, 73.39, 1], ["Bahawalnagar", 29.99, 73.25, 1], ["Lodhran", 29.53, 71.63, 1], ["Muzaffargarh", 30.07, 71.19, 1], ["Toba Tek Singh", 30.97, 72.48, 1], ["Hafizabad", 32.07, 73.69, 1], ["Mandi Bahauddin", 32.59, 73.49, 1], ["Narowal", 32.1, 74.87, 1], ["Wazirabad", 32.44, 74.12, 1], ["Khushab", 32.3, 72.35, 1], ["Chiniot", 31.72, 72.98, 1], ["Nankana Sahib", 31.45, 73.71, 1], ["Murree", 33.91, 73.39, 1], ["Hyderabad", 25.4, 68.37, 3], ["Sukkur", 27.71, 68.86, 2], ["Larkana", 27.56, 68.22, 2], ["Nawabshah", 26.24, 68.41, 2], ["Mirpur Khas", 25.53, 69.01, 1], ["Jacobabad", 28.28, 68.45, 1], ["Shikarpur", 27.96, 68.64, 1], ["Khairpur", 27.53, 68.76, 1], ["Dadu", 26.73, 67.78, 1], ["Thatta", 24.75, 67.92, 1], ["Badin", 24.66, 68.84, 1], ["Sanghar", 26.05, 68.95, 1], ["Umerkot", 25.36, 69.74, 1], ["Mithi", 24.74, 69.8, 1], ["Ghotki", 28.0, 69.32, 1], ["Kashmore", 28.43, 69.58, 1], ["Tando Allahyar", 25.46, 68.72, 1], ["Kotri", 25.37, 68.31, 1], ["Mardan", 34.2, 72.05, 2], ["Mingora", 34.77, 72.36, 2], ["Abbottabad", 34.15, 73.22, 2], ["Mansehra", 34.33, 73.2, 1], ["Kohat", 33.59, 71.44, 2], ["Bannu", 32.99, 70.6, 1], ["Dera Ismail Khan", 31.83, 70.9, 2], ["Swabi", 34.12, 72.47, 1], ["Nowshera", 34.01, 71.98, 1], ["Charsadda", 34.15, 71.74, 1], ["Haripur", 33.99, 72.93, 1], ["Chitral", 35.85, 71.79, 1], ["Dir", 35.2, 71.87, 1], ["Tank", 32.22, 70.38, 1], ["Karak", 33.12, 71.1, 1], ["Hangu", 33.53, 71.06, 1], ["Gwadar", 25.12, 62.32, 2], ["Turbat", 26.0, 63.05, 1], ["Khuzdar", 27.8, 66.61, 1], ["Hub", 25.03, 66.88, 2], ["Chaman", 30.92, 66.45, 1], ["Zhob", 31.34, 69.45, 1], ["Loralai", 30.37, 68.6, 1], ["Sibi", 29.54, 67.88, 1], ["Mastung", 29.8, 66.85, 1], ["Kalat", 29.03, 66.59, 1], ["Panjgur", 26.97, 64.1, 1], ["Pasni", 25.27, 63.47, 1], ["Ormara", 25.21, 64.63, 1], ["Dera Bugti", 29.03, 69.16, 1], ["Nushki", 29.55, 66.02, 1], ["Dalbandin", 28.89, 64.41, 1], ["Kharan", 28.58, 65.42, 1], ["Uthal", 25.81, 66.62, 1], ["Barkhan", 29.9, 69.52, 1], ["Dera Allah Yar", 28.57, 68.21, 1], ["Dera Murad Jamali", 28.54, 68.23, 1], ["Gilgit", 35.92, 74.31, 2], ["Skardu", 35.3, 75.63, 1], ["Karimabad (Hunza)", 36.32, 74.65, 1], ["Chilas", 35.42, 74.1, 1], ["Muzaffarabad", 34.37, 73.47, 2], ["Mirpur", 33.15, 73.75, 2], ["Kotli", 33.51, 73.9, 1], ["Rawalakot", 33.86, 73.76, 1], ["Bagh", 33.98, 73.77, 1], ["Bhimber", 32.97, 74.07, 1]];
   const hab = svgEl("g", { id: "habitationLayer", "clip-path": "url(#pkClip)" }, world);
@@ -491,7 +479,6 @@ function renderUnified() {
       vpath += "M" + vx.toFixed(1) + " " + vy.toFixed(1) + " l.55 .4 l-.55 .4 l-.55 -.4 Z ";
     }
   });
-  // Plains villages: Punjab/Sindh/KP valley density (clipped to land).
   for (let i = 0; i < 900; i++) {
     const vx = 175 + vrand() * 185, vy = 150 + vrand() * 275;
     if (vx < 235 && vy > 300 && vrand() < .75) continue; // Thar / Cholistan sparse
@@ -531,14 +518,12 @@ function renderUnified() {
   svgEl("path", { d: townPaths.r, class: "town-block-r" }, hab);
   svgEl("path", { d: townPaths.t, class: "town-block-t" }, hab);
 
-  // City detail embedded in world space at each city's real location.
   state.cities.forEach((c) => {
     if (c.id === state.city) drawCityDetail(world, c);
   });
   const __town = (state.places || []).find((c) => c.id === state.city);
   if (__town) drawCityDetail(world, __town);
 
-  // City markers on top, counter-scaled; click flies camera there (no scene switch).
   state.cities.forEach((c) => {
     const g = svgEl("g", { class: "city-marker", tabindex: "0", role: "button", "aria-label": c.name + ", " + countFor(c.id) + " buildings, " + cityCapacity(c) + " plots" }, world);
     counter(g, c.x, c.y, 0, fadeBetween(0, 0.1, 13, 22));
@@ -647,13 +632,11 @@ function drawBuilding(parent, cx, cy, opt) {
   svgEl("line", { x1: tLeft[0], y1: tLeft[1], x2: left[0], y2: left[1], stroke: "rgba(0,0,0,.35)", "stroke-width": 1.2 }, g);
   faceWindows(g, tLeft, tBottom, h, rand, opt.lit, opt.dim);
   faceWindows(g, tBottom, tRight, h, rand, opt.lit, opt.dim);
-  // Floor slab lines + corner columns: proper building structure.
   for (let fy = 34; fy < h - 8; fy += 34) {
     svgEl("line", { x1: tLeft[0], y1: tLeft[1] + fy, x2: tBottom[0], y2: tBottom[1] + fy, stroke: "rgba(255,255,255,.13)", "stroke-width": 1.6 }, g);
     svgEl("line", { x1: tBottom[0], y1: tBottom[1] + fy, x2: tRight[0], y2: tRight[1] + fy, stroke: "rgba(255,255,255,.10)", "stroke-width": 1.6 }, g);
   }
   [tLeft, tRight].forEach((tp) => svgEl("line", { x1: tp[0], y1: tp[1], x2: tp[0], y2: tp[1] + h, stroke: "rgba(0,0,0,.4)", "stroke-width": 3 }, g));
-  // Entrance: steps + canopy at the front corner.
   svgEl("polygon", { points: pts([[bottom[0] - 30, bottom[1] + 4], [bottom[0] + 30, bottom[1] + 4], [bottom[0] + 40, bottom[1] + 14], [bottom[0] - 40, bottom[1] + 14]]), fill: "rgba(0,0,0,.45)" }, g);
   svgEl("polygon", { points: pts([[bottom[0] - 24, bottom[1] - 30], [bottom[0] + 24, bottom[1] - 30], [bottom[0] + 34, bottom[1] - 20], [bottom[0] - 34, bottom[1] - 20]]), fill: opt.accent || "#16a34a", opacity: .92 }, g);
   svgEl("rect", { x: bottom[0] - 11, y: bottom[1] - 30, width: 22, height: 30, fill: "#0d2b18", stroke: "rgba(74,222,128,.55)", "stroke-width": 1 }, g);
@@ -716,7 +699,6 @@ function drawBuilding(parent, cx, cy, opt) {
   }
   const accent = opt.accent || "#d97706";
   if (opt.boardName) {
-    // Name board on BOTH visible faces — parha jaye har angle se, plus rooftop billboard.
     const label = opt.boardName.length > 22 ? opt.boardName.slice(0, 21) + "…" : opt.boardName;
     [[tLeft, tBottom, 26.565], [tBottom, tRight, -26.565]].forEach(([pA, pB, ang]) => {
       const mid = lerp(pA, pB, .5);
@@ -912,8 +894,7 @@ const STYLE_DIMS = {
   shop: { a: 72, hMul: 1.35 }, restaurant: { a: 78, hMul: 1.1 }, salon: { a: 68, hMul: 1.4 },
   clinic: { a: 74, hMul: 1.5 }, office: { a: 64, hMul: 1.95 }, warehouse: { a: 92, hMul: .75 }
 };
-/* Procedural unlimited city grid: base capacity 132–208 plots per major city,
-   expanding outward automatically as plots fill. Slots generated on demand. */
+
 function cityBaseGrid(city) {
   if (city.id === "karachi" || city.id === "lahore") return { cols: 16, rows: 13 };
   if (["islamabad", "rawalpindi", "faisalabad", "multan", "peshawar"].includes(city.id)) return { cols: 14, rows: 12 };
@@ -962,8 +943,7 @@ function slotForBusiness(city, b) {
   return found || { gx: 0, gy: 0, key: plotKey(0, 0) };
 }
 
-/* Real famous areas at approx real relative positions (east/north km from centre)
-   with the real main road connecting them. Positions are approximate, not surveyed. */
+
 const AREA_GEO = {
   sialkot: { "Cantt": [2.6, 2.2, "Khawaja Safdar Road"], "Paris Road": [0.7, -0.2, "Paris Road"], "Saddar": [0, 0.4, "Saddar Bazaar Road"], "Kashmir Road": [-1.6, 1.2, "Kashmir Road"], "Daska Road": [-2.2, -2.6, "Daska Road"], "Model Town": [-2.4, 0.2, "Model Town Road"] },
   lahore: { "Walled City": [-4.2, 3.2, "Circular Road"], "Gulberg": [1.2, 0.2, "Main Boulevard Gulberg"], "Model Town": [-0.6, -4.2, "Model Town Link Road"], "Johar Town": [-3.4, -4.4, "Khayaban-e-Firdousi"], "DHA": [5.2, -3.0, "DHA Main Boulevard"], "Bahria Town": [6.8, -6.2, "Bahria Town Boulevard"] },
@@ -1020,7 +1000,6 @@ function drawCityDetail(world, city) {
   svgEl("polygon", { points: pts([corners[1], corners[2], [corners[2][0], corners[2][1] + 110], [corners[1][0], corners[1][1] + 110]]), fill: state.mode === "day" ? "#b8b4a8" : "#101214" }, g);
   svgEl("polygon", { points: pts(corners), fill: state.mode === "day" ? "#d6d3c8" : "#232a2e", stroke: "rgba(255,255,255,.16)", "stroke-width": 3 }, g);
 
-  // Streets: one path for the minor grid, avenues every 3 blocks.
   let minor = "", avenue = "";
   for (let col = 0; col <= cols; col++) {
     const gx = gxMin - PLOT_STEP / 2 + col * PLOT_STEP;
@@ -1040,7 +1019,6 @@ function drawCityDetail(world, city) {
   svgEl("path", { d: avenue, class: "street-avenue" }, g);
   svgEl("path", { d: minor, class: "street-centre" }, g);
   svgEl("path", { d: avenue, class: "avenue-centre" }, g);
-  // Zebra crossings at avenue intersections.
   let zebraPath = "";
   for (let col = 0; col <= cols; col += 3) for (let row = 0; row <= rows; row += 3) {
     const gx = gxMin - PLOT_STEP / 2 + col * PLOT_STEP, gy = gyMin - PLOT_STEP / 2 + row * PLOT_STEP;
@@ -1051,7 +1029,6 @@ function drawCityDetail(world, city) {
   }
   svgEl("path", { d: zebraPath, class: "crosswalk" }, g);
 
-  // Real main roads from city centre to each real area (approx positions).
   city.areas.forEach((area) => {
     const c = areaLocalCenter(city, area);
     const road = areaGeo(city, area)[2];
@@ -1068,7 +1045,6 @@ function drawCityDetail(world, city) {
       }
     }
   });
-  // Area districts at approx real positions.
   const tints = ["rgba(34,197,94,.10)", "rgba(245,158,11,.10)", "rgba(56,189,248,.10)", "rgba(244,114,182,.09)", "rgba(45,212,191,.10)", "rgba(250,204,21,.09)", "rgba(96,165,250,.10)"];
   city.areas.forEach((area, i) => {
     const center = areaLocalCenter(city, area);
@@ -1121,7 +1097,6 @@ function drawCityDetail(world, city) {
       node.addEventListener("click", () => selectBusiness(b.id, true));
       node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBusiness(b.id, true); } });
     } else {
-      // Empty plot: simple tile for most, full "Your Business Here" board occasionally.
       const area = nearestArea(city, c[0], c[1]);
       if (plotIndex % 14 === 0) {
         node = drawEmptyPlot(g, c[0], c[1], {
@@ -1272,7 +1247,7 @@ function renderProfile() {
   card.appendChild(actions);
 }
 
-/* Public profile: avatar/naam click -> user profile, About mein businesses + View in Map. */
+
 function openPublicProfile(ref) {
   if (!ref) return;
   if (state.session && ref.username && state.session.username === ref.username) { setView("profile"); return; }
@@ -1398,7 +1373,7 @@ function renderFeed() {
 }
 
 
-/* Social: posts page, likes, comments, shares, follow */
+
 function badgesFor(entity) {
   if (!entity) return [];
   const out = [];
@@ -1608,7 +1583,7 @@ function postCard(p) {
 }
 
 
-/* ===== Attractive comments: Instagram-style bottom sheet ===== */
+
 function countComments(p) {
   return (p.comments || []).reduce((n, c) => n + 1 + ((c.replies || []).length), 0);
 }
@@ -2500,8 +2475,6 @@ function startCamera() {
     clampCam(); renderAll(); applyCamera(); syncMapSelects();
     return;
   }
-  // Default: apna sheher, Pakistan map nahi. Logged-in -> profile/business city.
-  // Logged-out -> Sialkot (deterministic first impression). Zoom out = country.
   const hash = location.hash.replace("#", "");
   if (cityById(hash)) { selectCity(hash); return; }
   let startId = "sialkot";
